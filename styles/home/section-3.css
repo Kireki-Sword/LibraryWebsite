@@ -1,0 +1,5503 @@
+/* =========================================================
+   SECTION 3 — SEARCH, SAVE, AND ORGANIZE
+   Load this after your general site CSS.
+   ========================================================= */
+
+
+/* =========================================================
+   SECTION VARIABLES AND BACKGROUND
+   ========================================================= */
+
+.section-library-flow {
+  --nav-height: 64px;
+
+  --flow-font-body:
+    var(--font-body, Inter, system-ui, sans-serif);
+
+  --flow-font-display:
+    var(--font-display, Newsreader, Georgia, serif);
+
+  --flow-bg-0: #050611;
+  --flow-bg-1: #080d1f;
+  --flow-bg-2: #0b1024;
+
+  --flow-ink:
+    var(--ink, #f5f7ff);
+
+  --flow-ink-mid:
+    var(--ink-mid, #cbd3ea);
+
+  --flow-ink-light:
+    var(--ink-light, #9ca8c4);
+
+  --flow-ink-faint:
+    var(--ink-faint, #66708a);
+
+  --flow-purple:
+    var(--accent-purple, #9b7cff);
+
+  --flow-blue:
+    var(--accent-blue, #6d8bff);
+
+  --flow-cyan:
+    var(--accent-cyan, #74d7ff);
+
+  --flow-pink:
+    var(--accent-pink, #d28cff);
+
+  --flow-transition:
+    0.24s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --flow-card-bg:
+    radial-gradient(
+      circle at 14% 8%,
+      rgba(255, 255, 255, 0.08),
+      transparent 26%
+    ),
+    radial-gradient(
+      circle at 92% 10%,
+      rgba(124, 140, 255, 0.14),
+      transparent 34%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(16, 22, 36, 0.88),
+      rgba(10, 14, 29, 0.86) 54%,
+      rgba(21, 18, 39, 0.84)
+    );
+
+  box-sizing: border-box;
+
+  position: relative;
+  isolation: isolate;
+
+  /*
+    Increased section background above and below the content.
+  */
+  min-height:
+    calc(124svh - var(--nav-height));
+
+  padding:
+    clamp(5rem, 8vh, 7rem)
+    clamp(1.25rem, 4.25vw, 4.75rem)
+    clamp(4.5rem, 7vh, 6rem);
+
+  overflow: hidden;
+
+  color:
+    var(--flow-ink);
+
+  font-family:
+    var(--flow-font-body);
+
+  background:
+    radial-gradient(
+      circle at 82% 15%,
+      rgba(124, 140, 255, 0.25),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 15% 28%,
+      rgba(155, 124, 255, 0.16),
+      transparent 37%
+    ),
+    radial-gradient(
+      circle at 78% 78%,
+      rgba(116, 215, 255, 0.09),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 24% 92%,
+      rgba(210, 140, 255, 0.10),
+      transparent 38%
+    ),
+    linear-gradient(
+      135deg,
+      var(--flow-bg-0),
+      var(--flow-bg-1) 38%,
+      var(--flow-bg-2) 68%,
+      var(--flow-bg-0)
+    );
+}
+
+
+.section-library-flow *,
+.section-library-flow *::before,
+.section-library-flow *::after {
+  box-sizing: border-box;
+}
+
+
+.section-library-flow::before,
+.section-library-flow::after {
+  content: "";
+
+  position: absolute;
+  z-index: -2;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  filter: blur(18px);
+}
+
+
+.section-library-flow::before {
+  width: min(58vw, 800px);
+  aspect-ratio: 1;
+
+  right: -16%;
+  top: -22%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(124, 140, 255, 0.30),
+      rgba(155, 124, 255, 0.14) 34%,
+      rgba(124, 140, 255, 0.05) 58%,
+      transparent 74%
+    );
+}
+
+
+.section-library-flow::after {
+  width: min(50vw, 660px);
+  aspect-ratio: 1;
+
+  left: -18%;
+  bottom: -30%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(210, 140, 255, 0.16),
+      rgba(116, 215, 255, 0.075) 42%,
+      transparent 74%
+    );
+}
+
+
+.sr-only {
+  position: absolute !important;
+
+  width: 1px !important;
+  height: 1px !important;
+
+  padding: 0 !important;
+  margin: -1px !important;
+
+  overflow: hidden !important;
+
+  clip: rect(0, 0, 0, 0) !important;
+
+  white-space: nowrap !important;
+
+  border: 0 !important;
+}
+
+
+/* =========================================================
+   FIXED DESKTOP GRID
+
+   Fixed row heights prevent search results and library items
+   from moving the entire section up and down.
+   ========================================================= */
+
+.flow-grid {
+  position: relative;
+  z-index: 2;
+
+  width: min(100%, 1460px);
+  margin-inline: auto;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(500px, 0.94fr)
+    minmax(500px, 1.06fr);
+
+  grid-template-areas:
+    "copy search"
+    "library library";
+
+  /*
+    Top area and library area remain the same height.
+  */
+  grid-template-rows:
+    380px
+    430px;
+
+  column-gap:
+    clamp(3rem, 6vw, 7rem);
+
+  /*
+    More breathing room between the upper content and library.
+  */
+  row-gap:
+    clamp(1.8rem, 3vh, 2.6rem);
+
+  align-items: stretch;
+}
+
+
+/* =========================================================
+   SHARED GLASS CARD
+   ========================================================= */
+
+.flow-card {
+  position: relative;
+  isolation: isolate;
+
+  overflow: hidden;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.18);
+
+  border-radius: 20px;
+
+  background:
+    var(--flow-card-bg);
+
+  box-shadow:
+    0 26px 70px rgba(0, 0, 0, 0.34),
+    0 12px 30px rgba(0, 0, 0, 0.22),
+    0 0 0 1px rgba(184, 192, 255, 0.05),
+    0 0 56px rgba(124, 140, 255, 0.09);
+
+  backdrop-filter:
+    blur(18px) saturate(1.15);
+
+  -webkit-backdrop-filter:
+    blur(18px) saturate(1.15);
+}
+
+
+.flow-card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.055),
+      transparent 24%,
+      transparent 72%,
+      rgba(255, 255, 255, 0.025)
+    );
+}
+
+
+/* =========================================================
+   INTRODUCTION
+   ========================================================= */
+
+.flow-copy-card {
+  grid-area: copy;
+
+  min-width: 0;
+  max-width: 640px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+  justify-content: center;
+
+  align-self: stretch;
+}
+
+
+.flow-copy-card .section-label {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 0.5rem;
+
+  margin:
+    0 0 0.72rem;
+
+  color: #b8c0ff;
+
+  font-size:
+    clamp(0.66rem, 0.78vw, 0.76rem);
+
+  font-weight: 850;
+
+  letter-spacing: 0.15em;
+
+  line-height: 1;
+
+  text-transform: uppercase;
+}
+
+
+.flow-copy-card .section-label::before {
+  content: "";
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 999px;
+
+  background:
+    var(--flow-cyan);
+
+  box-shadow:
+    0 0 16px rgba(116, 215, 255, 0.65),
+    0 0 32px rgba(124, 140, 255, 0.25);
+}
+
+
+.flow-copy-card h2 {
+  max-width: 640px;
+
+  margin:
+    0 0 1.05rem;
+
+  color:
+    var(--flow-ink);
+
+  font-family:
+    var(--flow-font-display);
+
+  font-size:
+    clamp(3.25rem, 4.9vw, 5.15rem);
+
+  font-weight: 700;
+
+  line-height: 0.9;
+
+  letter-spacing: -0.064em;
+
+  text-shadow:
+    0 18px 55px rgba(0, 0, 0, 0.5),
+    0 0 42px rgba(124, 140, 255, 0.13);
+}
+
+
+.flow-title-line {
+  display: block;
+
+  color: #e7ecff;
+
+  white-space: nowrap;
+}
+
+
+.flow-title-line-primary {
+  color:
+    var(--flow-ink);
+}
+
+
+.flow-copy-card p {
+  max-width: 535px;
+
+  margin:
+    0 0 1.25rem;
+
+  color:
+    var(--flow-ink-light);
+
+  font-size:
+    clamp(0.9rem, 1vw, 1rem);
+
+  line-height: 1.7;
+}
+
+
+.flow-cta {
+  min-height: 40px;
+
+  padding:
+    0 1.12rem;
+
+  border-radius:
+    var(--radius-sm, 8px);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;
+
+  font-size:
+    clamp(0.76rem, 0.84vw, 0.86rem);
+
+  font-weight: 800;
+}
+
+
+.flow-cta::after {
+  content: "→";
+
+  margin-left: 0.56rem;
+
+  transition:
+    transform var(--flow-transition);
+}
+
+
+.flow-cta:hover::after {
+  transform:
+    translateX(4px);
+}
+
+
+/* =========================================================
+   FIXED SEARCH CARD
+
+   The outer card never changes height. Dynamic search content
+   scrolls inside it.
+   ========================================================= */
+
+.flow-search-card {
+  grid-area: search;
+
+  width:
+    min(100%, 620px);
+
+  height: 350px;
+  min-height: 350px;
+  max-height: 350px;
+
+  align-self: center;
+  justify-self: end;
+}
+
+
+.flow-card-header {
+  height: 42px;
+  min-height: 42px;
+
+  padding:
+    0.86rem 1rem 0;
+
+  display: flex;
+  align-items: center;
+
+  border-bottom:
+    1px solid rgba(184, 192, 255, 0.15);
+}
+
+
+.flow-window-controls {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+}
+
+
+.flow-window-controls span {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 999px;
+}
+
+
+.flow-window-controls span:nth-child(1) {
+  background:
+    var(--flow-pink);
+
+  box-shadow:
+    0 0 12px rgba(210, 140, 255, 0.48);
+}
+
+
+.flow-window-controls span:nth-child(2) {
+  background:
+    var(--flow-blue);
+
+  box-shadow:
+    0 0 12px rgba(124, 140, 255, 0.46);
+}
+
+
+.flow-window-controls span:nth-child(3) {
+  background:
+    var(--flow-cyan);
+
+  box-shadow:
+    0 0 12px rgba(116, 215, 255, 0.44);
+}
+
+
+.flow-search-body {
+  height:
+    calc(100% - 42px);
+
+  min-height: 0;
+
+  padding:
+    0.95rem 1rem 1rem;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+
+.flow-search-form {
+  flex:
+    0 0 auto;
+}
+
+
+.flow-search-form label,
+.flow-status-picker legend {
+  display: block;
+
+  margin:
+    0 0 0.56rem;
+
+  color:
+    var(--flow-ink-mid);
+
+  font-size:
+    clamp(0.7rem, 0.82vw, 0.8rem);
+
+  font-weight: 750;
+
+  line-height: 1.2;
+}
+
+
+.flow-search-bar {
+  position: relative;
+
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.2);
+
+  border-radius: 11px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.075),
+      rgba(255, 255, 255, 0.035)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 22px rgba(0, 0, 0, 0.22);
+
+  transition:
+    border-color var(--flow-transition),
+    box-shadow var(--flow-transition);
+}
+
+
+.flow-search-bar:focus-within {
+  border-color:
+    rgba(116, 215, 255, 0.55);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 3px rgba(116, 215, 255, 0.12),
+    0 0 28px rgba(124, 140, 255, 0.16);
+}
+
+
+.flow-search-bar input {
+  flex: 1;
+
+  min-width: 0;
+  height: 48px;
+
+  padding:
+    0 0.95rem;
+
+  color:
+    var(--flow-ink);
+
+  font:
+    500
+    clamp(0.76rem, 0.88vw, 0.9rem)
+    var(--flow-font-body);
+
+  background: transparent;
+
+  border: 0;
+
+  outline: 0;
+}
+
+
+.flow-search-bar input::placeholder {
+  color:
+    var(--flow-ink-faint);
+}
+
+
+.flow-search-bar button {
+  width: 48px;
+  height: 48px;
+
+  flex:
+    0 0 48px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+
+  border-left:
+    1px solid rgba(184, 192, 255, 0.13);
+
+  color:
+    var(--flow-ink);
+
+  font-size: 1.05rem;
+
+  cursor: pointer;
+
+  background:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(255, 255, 255, 0.22),
+      transparent 30%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(155, 124, 255, 0.42),
+      rgba(109, 139, 255, 0.32)
+    );
+
+  transition:
+    transform var(--flow-transition),
+    box-shadow var(--flow-transition);
+}
+
+
+.flow-search-bar button > i {
+  transition:
+    transform var(--flow-transition),
+    filter var(--flow-transition);
+}
+
+
+.flow-search-bar button:hover:not(:disabled),
+.flow-search-bar button:focus-visible:not(:disabled) {
+  color: #ffffff;
+
+  outline: none;
+
+  background:
+    radial-gradient(
+      circle at 28% 18%,
+      rgba(255, 255, 255, 0.36),
+      transparent 32%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(116, 215, 255, 0.92),
+      rgba(109, 139, 255, 0.95) 48%,
+      rgba(155, 124, 255, 0.95)
+    );
+
+  box-shadow:
+    0 0 0 3px rgba(116, 215, 255, 0.12),
+    0 9px 24px rgba(0, 0, 0, 0.24),
+    0 0 28px rgba(116, 215, 255, 0.28);
+
+  transform:
+    translateY(-1px);
+}
+
+
+.flow-search-bar button:hover:not(:disabled) > i,
+.flow-search-bar button:focus-visible:not(:disabled) > i {
+  transform:
+    rotate(-8deg)
+    scale(1.08);
+
+  filter:
+    drop-shadow(0 0 8px rgba(255, 255, 255, 0.44));
+}
+
+
+.flow-search-bar button:active:not(:disabled) {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(210, 140, 255, 0.96),
+      rgba(109, 139, 255, 0.98) 58%,
+      rgba(91, 95, 232, 0.98)
+    );
+
+  box-shadow:
+    0 0 0 2px rgba(210, 140, 255, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.26),
+    0 0 22px rgba(210, 140, 255, 0.24);
+
+  transform:
+    translateY(0)
+    scale(0.94);
+}
+
+
+.flow-search-bar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+
+/* Dynamic area inside fixed search card */
+
+.flow-search-content {
+  flex:
+    1 1 auto;
+
+  min-height: 0;
+
+  margin-top: 0.65rem;
+  padding-right: 0.25rem;
+  padding-bottom: 0.15rem;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    rgba(116, 215, 255, 0.36)
+    transparent;
+}
+
+
+.flow-search-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+
+.flow-search-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+.flow-search-content::-webkit-scrollbar-thumb {
+  background:
+    rgba(116, 215, 255, 0.36);
+
+  border-radius: 999px;
+}
+
+
+.flow-search-empty {
+  color:
+    var(--flow-ink-faint);
+
+  font-size:
+    clamp(0.68rem, 0.78vw, 0.78rem);
+
+  line-height: 1.5;
+}
+
+
+.flow-search-empty p {
+  margin: 0;
+}
+
+
+.section-library-flow.has-result
+.flow-search-empty {
+  display: none;
+}
+
+
+/* =========================================================
+   SEARCH SUGGESTIONS
+   ========================================================= */
+
+.flow-suggestions {
+  display: grid;
+
+  gap: 0.45rem;
+}
+
+
+.flow-suggestions[hidden] {
+  display: none !important;
+}
+
+
+.flow-suggestion {
+  width: 100%;
+  min-height: 52px;
+
+  padding: 0.48rem;
+
+  display: grid;
+
+  grid-template-columns:
+    34px minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 0.62rem;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.16);
+
+  border-radius: 12px;
+
+  color:
+    var(--flow-ink);
+
+  font: inherit;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.052),
+      rgba(255, 255, 255, 0.025)
+    );
+
+  transition:
+    transform var(--flow-transition),
+    border-color var(--flow-transition),
+    background var(--flow-transition);
+}
+
+
+.flow-suggestion:hover,
+.flow-suggestion:focus-visible {
+  transform:
+    translateY(-1px);
+
+  border-color:
+    rgba(116, 215, 255, 0.36);
+
+  outline: none;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(116, 215, 255, 0.11),
+      rgba(124, 140, 255, 0.09)
+    );
+}
+
+
+.flow-suggestion-cover {
+  width: 34px;
+
+  aspect-ratio: 2 / 3;
+
+  overflow: hidden;
+
+  border-radius: 7px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(124, 140, 255, 0.35),
+      rgba(210, 140, 255, 0.22)
+    );
+}
+
+
+.flow-suggestion-cover img,
+.flow-result-cover img,
+.flow-library-row-cover img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+
+.flow-suggestion-cover img[hidden],
+.flow-result-cover img[hidden],
+.flow-library-row-cover img[hidden] {
+  display: none !important;
+}
+
+
+.flow-suggestion-info {
+  min-width: 0;
+
+  display: grid;
+
+  gap: 0.12rem;
+}
+
+
+.flow-suggestion-info strong,
+.flow-suggestion-info small {
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+
+.flow-suggestion-info strong {
+  color:
+    var(--flow-ink);
+
+  font-family:
+    var(--flow-font-display);
+
+  font-size: 0.92rem;
+}
+
+
+.flow-suggestion-info small {
+  color:
+    var(--flow-ink-light);
+
+  font-size: 0.62rem;
+}
+
+
+/* =========================================================
+   SELECTED SEARCH RESULT
+   ========================================================= */
+
+.flow-result-area {
+  display: none;
+}
+
+
+.flow-result-area.has-result-card {
+  display: block;
+}
+
+
+.flow-result-card {
+  display: grid;
+
+  grid-template-columns:
+    58px minmax(0, 1fr) auto;
+
+  align-items: center;
+
+  gap: 0.82rem;
+
+  padding: 0.64rem;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.2);
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(124, 140, 255, 0.12),
+      rgba(255, 255, 255, 0.035) 48%,
+      rgba(116, 215, 255, 0.052)
+    );
+
+  animation:
+    flowResultIn
+    0.45s
+    cubic-bezier(0.2, 0.8, 0.2, 1)
+    both;
+}
+
+
+.flow-result-cover {
+  width: 58px;
+
+  aspect-ratio: 2 / 3;
+
+  overflow: hidden;
+
+  border-radius: 9px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(124, 140, 255, 0.38),
+      rgba(210, 140, 255, 0.24)
+    );
+}
+
+
+.flow-result-info {
+  min-width: 0;
+
+  overflow: hidden;
+}
+
+
+.flow-result-info h4,
+.flow-result-creator {
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+
+.flow-result-info h4 {
+  margin:
+    0 0 0.2rem;
+
+  color:
+    var(--flow-ink);
+
+  font:
+    700 1.08rem/1
+    var(--flow-font-display);
+
+  letter-spacing: -0.035em;
+}
+
+
+.flow-result-creator {
+  margin:
+    0 0 0.25rem;
+
+  color:
+    var(--flow-ink-light);
+
+  font-size: 0.68rem;
+}
+
+
+.flow-result-type {
+  width: fit-content;
+
+  margin: 0;
+
+  padding:
+    0.26rem 0.5rem;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.2);
+
+  border-radius: 999px;
+
+  color: #b8c0ff;
+
+  font-size: 0.55rem;
+
+  font-weight: 850;
+
+  letter-spacing: 0.07em;
+
+  text-transform: uppercase;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(124, 140, 255, 0.16),
+      rgba(155, 124, 255, 0.1)
+    );
+}
+
+
+.flow-add-button {
+  min-width: 108px;
+  min-height: 36px;
+
+  padding:
+    0 0.75rem;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.3);
+
+  border-radius: 9px;
+
+  color: #ffffff;
+
+  font:
+    850 0.68rem
+    var(--flow-font-body);
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  background:
+    linear-gradient(
+      145deg,
+      #9b7cff,
+      #6d8bff 58%,
+      #5b5fe8
+    );
+
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.25),
+    0 0 18px rgba(124, 140, 255, 0.15);
+
+  transition:
+    transform var(--flow-transition),
+    box-shadow var(--flow-transition);
+}
+
+
+.flow-add-button:hover {
+  transform:
+    translateY(-1px);
+
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.28),
+    0 0 22px rgba(124, 140, 255, 0.25);
+}
+
+
+.flow-add-button:active {
+  transform:
+    scale(0.97);
+}
+
+
+.flow-add-button.is-added {
+  pointer-events: none;
+
+  opacity: 0.72;
+}
+
+
+.flow-add-button.is-added::before {
+  content: "✓ ";
+}
+
+
+/* =========================================================
+   FILTER BUTTONS
+   ========================================================= */
+
+.flow-status-picker {
+  margin:
+    0.8rem 0 0;
+
+  padding: 0;
+
+  border: 0;
+}
+
+
+.flow-status-picker[hidden] {
+  display: none !important;
+}
+
+
+.flow-status-options,
+.flow-library-filters,
+.flow-library-status-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 0.46rem;
+}
+
+
+.flow-status-options label {
+  position: relative;
+
+  cursor: pointer;
+}
+
+
+.flow-status-options input {
+  position: absolute;
+
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+
+.flow-status-options span,
+.flow-filter,
+.flow-status-filter {
+  min-height: 31px;
+
+  padding:
+    0 0.74rem;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.16);
+
+  border-radius: 999px;
+
+  color:
+    var(--flow-ink-light);
+
+  font:
+    750 0.66rem
+    var(--flow-font-body);
+
+  cursor: pointer;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.055),
+      rgba(255, 255, 255, 0.028)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  transition:
+    transform var(--flow-transition),
+    color var(--flow-transition),
+    border-color var(--flow-transition),
+    background var(--flow-transition),
+    box-shadow var(--flow-transition);
+}
+
+
+.flow-status-options span:hover,
+.flow-status-options input:checked + span,
+.flow-filter:hover,
+.flow-status-filter:hover,
+.flow-filter.active,
+.flow-status-filter.active {
+  color: #ffffff;
+
+  border-color:
+    rgba(116, 215, 255, 0.42);
+
+  background:
+    radial-gradient(
+      circle at 25% 15%,
+      rgba(255, 255, 255, 0.14),
+      transparent 30%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(116, 215, 255, 0.18),
+      rgba(124, 140, 255, 0.23),
+      rgba(155, 124, 255, 0.16)
+    );
+
+  box-shadow:
+    0 7px 16px rgba(0, 0, 0, 0.20),
+    0 0 16px rgba(116, 215, 255, 0.08);
+
+  transform:
+    translateY(-1px);
+}
+
+
+/* =========================================================
+   FIXED LIBRARY CARD
+
+   It never grows when stories are added.
+   ========================================================= */
+
+.flow-library-card {
+  grid-area: library;
+
+  width: 100%;
+
+  height: 430px;
+  min-height: 430px;
+  max-height: 430px;
+
+  align-self: stretch;
+}
+
+
+.flow-library-header {
+  height: 74px;
+  min-height: 74px;
+
+  padding:
+    0.95rem 1.1rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1rem;
+
+  border-bottom:
+    1px solid rgba(184, 192, 255, 0.13);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06),
+      rgba(255, 255, 255, 0.018)
+    );
+}
+
+
+.flow-library-heading h3 {
+  margin:
+    0 0 0.18rem;
+
+  color:
+    var(--flow-ink);
+
+  font:
+    700
+    clamp(1.45rem, 1.8vw, 1.85rem)/1
+    var(--flow-font-display);
+
+  letter-spacing: -0.04em;
+}
+
+
+.flow-library-heading p {
+  margin: 0;
+
+  color:
+    var(--flow-ink-light);
+
+  font-size: 0.7rem;
+
+  line-height: 1.35;
+}
+
+
+.flow-library-count {
+  min-height: 34px;
+
+  padding:
+    0 0.86rem;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border:
+    1px solid rgba(116, 215, 255, 0.28);
+
+  border-radius: 999px;
+
+  color:
+    var(--flow-ink);
+
+  font-size: 0.72rem;
+
+  font-weight: 850;
+
+  white-space: nowrap;
+
+  background:
+    radial-gradient(
+      circle at 25% 18%,
+      rgba(255, 255, 255, 0.13),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(116, 215, 255, 0.15),
+      rgba(124, 140, 255, 0.11)
+    );
+
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+
+.flow-library-count
+[data-library-count] {
+  margin-right: 0.22rem;
+
+  color:
+    var(--flow-cyan);
+}
+
+
+/* =========================================================
+   LIBRARY BODY AND FIXED LIST VIEWPORT
+   ========================================================= */
+
+.flow-library-body {
+  width: 100%;
+  height:
+    calc(100% - 74px);
+
+  min-width: 0;
+  min-height: 0;
+
+  padding:
+    0.78rem 1rem 0.9rem;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr);
+
+  grid-template-rows:
+    auto
+    auto
+    26px
+    minmax(0, 1fr);
+
+  gap: 0.58rem;
+
+  overflow: hidden;
+}
+
+
+.flow-library-toolbar,
+.flow-library-status-row,
+.flow-library-list-header,
+.flow-library-viewport {
+  grid-column:
+    1 / -1;
+
+  width: 100%;
+  min-width: 0;
+}
+
+
+.flow-library-toolbar {
+  grid-row: 1;
+}
+
+
+.flow-library-status-row {
+  grid-row: 2;
+}
+
+
+.flow-library-list-header {
+  grid-row: 3;
+}
+
+
+.flow-library-viewport {
+  grid-row: 4;
+}
+
+
+.flow-library-toolbar,
+.flow-library-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1rem;
+}
+
+
+.flow-library-filters,
+.flow-library-status-filters {
+  min-width: 0;
+}
+
+
+/*
+  Fixed viewport for roughly three rows.
+
+  The card and section stay in the same position while this
+  internal viewport scrolls.
+*/
+
+.flow-library-viewport {
+  position: relative;
+
+  height: 100%;
+  min-height: 0;
+
+  overflow: hidden;
+
+  border-radius: 14px;
+}
+
+
+/* =========================================================
+   POLISHED SELECT CONTROLS
+   ========================================================= */
+
+.flow-sort-controls {
+  flex:
+    0 0 auto;
+
+  display: flex;
+  align-items: center;
+
+  gap: 0.55rem;
+}
+
+
+.flow-sort-controls > label,
+.flow-sort-label {
+  color:
+    var(--flow-ink-faint);
+
+  font-size: 0.61rem;
+
+  font-weight: 850;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+
+  white-space: nowrap;
+}
+
+
+.flow-select-shell {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  border:
+    1px solid rgba(116, 215, 255, 0.30);
+
+  border-radius: 12px;
+
+  background:
+    radial-gradient(
+      circle at 18% 12%,
+      rgba(255, 255, 255, 0.10),
+      transparent 28%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(19, 31, 58, 0.96),
+      rgba(14, 22, 45, 0.98)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 8px 20px rgba(0, 0, 0, 0.20),
+    0 0 18px rgba(116, 215, 255, 0.05);
+
+  transition:
+    border-color var(--flow-transition),
+    box-shadow var(--flow-transition),
+    transform var(--flow-transition);
+}
+
+
+.flow-select-shell:hover {
+  border-color:
+    rgba(116, 215, 255, 0.50);
+
+  transform:
+    translateY(-1px);
+}
+
+
+.flow-select-shell:focus-within {
+  border-color:
+    rgba(116, 215, 255, 0.72);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 3px rgba(116, 215, 255, 0.13),
+    0 0 24px rgba(116, 215, 255, 0.13);
+}
+
+
+.flow-select-shell > i {
+  position: absolute;
+  left: 0.78rem;
+  z-index: 2;
+
+  color:
+    var(--flow-cyan);
+
+  font-size: 0.88rem;
+
+  pointer-events: none;
+}
+
+
+.flow-select-shell::after {
+  content: "";
+
+  position: absolute;
+  right: 0.86rem;
+
+  width: 7px;
+  height: 7px;
+
+  border-right:
+    2px solid rgba(203, 211, 234, 0.85);
+
+  border-bottom:
+    2px solid rgba(203, 211, 234, 0.85);
+
+  transform:
+    rotate(45deg)
+    translateY(-2px);
+
+  pointer-events: none;
+}
+
+
+.flow-select-shell select {
+  width: 100%;
+  height: 100%;
+
+  padding:
+    0 2.35rem 0 2.35rem;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  color-scheme: dark;
+
+  color:
+    var(--flow-ink);
+
+  font-family:
+    var(--flow-font-body);
+
+  font-weight: 780;
+
+  background: transparent;
+
+  border: 0;
+
+  outline: 0;
+
+  cursor: pointer;
+}
+
+
+.flow-select-shell select option {
+  color:
+    #f5f7ff;
+
+  background:
+    #111a33;
+
+  font-weight: 700;
+}
+
+
+.flow-sort-select-shell {
+  width:
+    clamp(205px, 17vw, 270px);
+
+  height: 38px;
+}
+
+
+.flow-sort-select-shell select {
+  font-size: 0.68rem;
+}
+
+
+/* Custom sort dropdown: unlike a native select, the open panel can be
+   fully rounded and styled consistently in every browser. */
+
+.flow-library-toolbar {
+  position: relative;
+  z-index: 20;
+}
+
+
+.flow-sort-menu {
+  position: relative;
+  z-index: 30;
+
+  width:
+    clamp(220px, 18vw, 282px);
+}
+
+
+.flow-sort-trigger {
+  width: 100%;
+  height: 40px;
+
+  padding:
+    0 0.72rem 0 0.82rem;
+
+  display: grid;
+  grid-template-columns:
+    auto minmax(0, 1fr) auto;
+  align-items: center;
+
+  gap: 0.62rem;
+
+  border:
+    1px solid rgba(116, 215, 255, 0.34);
+
+  border-radius: 13px;
+
+  color:
+    var(--flow-ink);
+
+  font:
+    780 0.69rem
+    var(--flow-font-body);
+
+  text-align: left;
+
+  cursor: pointer;
+
+  background:
+    radial-gradient(
+      circle at 16% 10%,
+      rgba(255, 255, 255, 0.13),
+      transparent 30%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(20, 34, 64, 0.98),
+      rgba(13, 22, 44, 0.98) 58%,
+      rgba(17, 20, 45, 0.98)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 22px rgba(0, 0, 0, 0.22),
+    0 0 20px rgba(116, 215, 255, 0.06);
+
+  transition:
+    border-color var(--flow-transition),
+    box-shadow var(--flow-transition),
+    transform var(--flow-transition),
+    background var(--flow-transition);
+}
+
+
+.flow-sort-trigger:hover,
+.flow-sort-trigger:focus-visible,
+.flow-sort-menu.is-open .flow-sort-trigger {
+  border-color:
+    rgba(116, 215, 255, 0.70);
+
+  outline: none;
+
+  background:
+    radial-gradient(
+      circle at 16% 10%,
+      rgba(255, 255, 255, 0.16),
+      transparent 31%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(26, 45, 82, 0.99),
+      rgba(17, 28, 55, 0.99) 55%,
+      rgba(28, 24, 60, 0.99)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 0 0 3px rgba(116, 215, 255, 0.11),
+    0 12px 28px rgba(0, 0, 0, 0.26),
+    0 0 24px rgba(116, 215, 255, 0.13);
+
+  transform:
+    translateY(-1px);
+}
+
+
+.flow-sort-trigger > .ti-arrows-sort {
+  color:
+    var(--flow-cyan);
+
+  font-size: 0.9rem;
+}
+
+
+.flow-sort-trigger [data-sort-label] {
+  min-width: 0;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+
+.flow-sort-chevron {
+  color:
+    var(--flow-ink-light);
+
+  font-size: 0.86rem;
+
+  transition:
+    transform var(--flow-transition),
+    color var(--flow-transition);
+}
+
+
+.flow-sort-menu.is-open .flow-sort-chevron {
+  color:
+    var(--flow-cyan);
+
+  transform:
+    rotate(180deg);
+}
+
+
+.flow-sort-options {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+
+  width: 100%;
+
+  padding: 0.42rem;
+
+  overflow: hidden;
+
+  border:
+    1px solid rgba(116, 215, 255, 0.34);
+
+  border-radius: 15px;
+
+  background:
+    radial-gradient(
+      circle at 12% 4%,
+      rgba(124, 140, 255, 0.20),
+      transparent 34%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(17, 28, 53, 0.99),
+      rgba(9, 15, 32, 0.995) 62%,
+      rgba(20, 16, 42, 0.99)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 22px 46px rgba(0, 0, 0, 0.48),
+    0 0 34px rgba(116, 215, 255, 0.11);
+
+  backdrop-filter:
+    blur(18px) saturate(1.16);
+
+  -webkit-backdrop-filter:
+    blur(18px) saturate(1.16);
+
+  transform-origin:
+    top right;
+
+  animation:
+    flowSortMenuIn
+    0.18s
+    ease-out
+    both;
+}
+
+
+.flow-sort-options[hidden] {
+  display: none !important;
+}
+
+
+.flow-sort-option {
+  position: relative;
+
+  width: 100%;
+  min-height: 38px;
+
+  padding:
+    0.58rem 2rem 0.58rem 0.75rem;
+
+  display: flex;
+  align-items: center;
+
+  border: 0;
+  border-radius: 10px;
+
+  color:
+    var(--flow-ink-mid);
+
+  font:
+    720 0.68rem
+    var(--flow-font-body);
+
+  text-align: left;
+
+  cursor: pointer;
+
+  background: transparent;
+
+  transition:
+    color var(--flow-transition),
+    background var(--flow-transition),
+    transform var(--flow-transition);
+}
+
+
+.flow-sort-option::after {
+  content: "✓";
+
+  position: absolute;
+  right: 0.75rem;
+
+  color:
+    var(--flow-cyan);
+
+  font-size: 0.74rem;
+  font-weight: 900;
+
+  opacity: 0;
+
+  transform:
+    scale(0.7);
+
+  transition:
+    opacity var(--flow-transition),
+    transform var(--flow-transition);
+}
+
+
+.flow-sort-option:hover,
+.flow-sort-option:focus-visible {
+  color: #ffffff;
+
+  outline: none;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(116, 215, 255, 0.14),
+      rgba(124, 140, 255, 0.17),
+      rgba(155, 124, 255, 0.10)
+    );
+
+  transform:
+    translateX(2px);
+}
+
+
+.flow-sort-option.is-selected {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(116, 215, 255, 0.18),
+      rgba(124, 140, 255, 0.23),
+      rgba(155, 124, 255, 0.14)
+    );
+}
+
+
+.flow-sort-option.is-selected::after {
+  opacity: 1;
+
+  transform:
+    scale(1);
+}
+
+
+@keyframes flowSortMenuIn {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(-6px)
+      scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+
+.flow-status-select-shell {
+  width: 100%;
+  height: 38px;
+
+  border-radius: 11px;
+}
+
+
+.flow-status-select-shell select {
+  font-size: 0.68rem;
+}
+
+
+/* =========================================================
+   ACCOUNT NOTICE
+   ========================================================= */
+
+.flow-library-save-notice {
+  max-width: 330px;
+
+  padding:
+    0.5rem 0.72rem;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 0.38rem;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.15);
+
+  border-radius: 999px;
+
+  color:
+    var(--flow-ink-light);
+
+  font-size: 0.64rem;
+
+  font-weight: 700;
+
+  line-height: 1.3;
+
+  white-space: nowrap;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.055),
+      rgba(255, 255, 255, 0.028)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+
+.flow-library-save-notice i {
+  color:
+    var(--flow-cyan);
+}
+
+
+/* =========================================================
+   LIBRARY COLUMNS
+   ========================================================= */
+
+.flow-library-list-header,
+.flow-library-row {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(340px, 1fr)
+    minmax(170px, 230px)
+    minmax(160px, 185px)
+    minmax(112px, 130px);
+
+  align-items: center;
+
+  gap: 1rem;
+}
+
+
+.flow-library-list-header {
+  min-height: 26px;
+
+  padding:
+    0 0.82rem;
+
+  color:
+    var(--flow-ink-faint);
+
+  font-size: 0.57rem;
+
+  font-weight: 850;
+
+  letter-spacing: 0.09em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   FIXED EMPTY STATE
+   ========================================================= */
+
+.flow-library-empty {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 1rem;
+
+  border:
+    1px dashed rgba(184, 192, 255, 0.18);
+
+  border-radius: 14px;
+
+  color:
+    var(--flow-ink-faint);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.035),
+      rgba(255, 255, 255, 0.018)
+    );
+}
+
+
+.flow-empty-content {
+  max-width: 430px;
+
+  display: grid;
+  justify-items: center;
+
+  gap: 0.55rem;
+
+  text-align: center;
+}
+
+
+.flow-empty-content i {
+  color:
+    rgba(116, 215, 255, 0.65);
+
+  font-size: 1.4rem;
+}
+
+
+.flow-empty-content p {
+  margin: 0;
+
+  font-size: 0.76rem;
+
+  line-height: 1.5;
+}
+
+
+.flow-library-empty[hidden],
+.section-library-flow.has-library-item
+.flow-library-empty {
+  display: none !important;
+}
+
+
+/* =========================================================
+   FIXED SCROLLABLE STORY LIST
+   ========================================================= */
+
+.flow-library-list {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  display: grid;
+
+  /*
+    Every generated row remains the same height.
+  */
+  grid-auto-rows: 76px;
+  align-content: start;
+
+  gap: 0.52rem;
+
+  padding:
+    0 0.42rem 0.6rem 0;
+
+  scroll-padding-bottom: 0.6rem;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    rgba(116, 215, 255, 0.42)
+    rgba(255, 255, 255, 0.05);
+}
+
+
+.flow-library-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+
+.flow-library-list::-webkit-scrollbar-track {
+  background:
+    rgba(255, 255, 255, 0.05);
+
+  border-radius: 999px;
+}
+
+
+.flow-library-list::-webkit-scrollbar-thumb {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(116, 215, 255, 0.55),
+      rgba(124, 140, 255, 0.48)
+    );
+
+  border-radius: 999px;
+}
+
+
+/* =========================================================
+   STORY ROW
+   ========================================================= */
+
+.flow-library-row {
+  height: 76px;
+  min-height: 76px;
+  max-height: 76px;
+
+  padding:
+    0.55rem 0.82rem;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.20);
+
+  border-radius: 14px;
+
+  background:
+    radial-gradient(
+      circle at 8% 10%,
+      rgba(255, 255, 255, 0.065),
+      transparent 28%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(124, 140, 255, 0.11),
+      rgba(255, 255, 255, 0.034) 48%,
+      rgba(116, 215, 255, 0.05)
+    );
+
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  animation:
+    flowRowIn
+    0.4s
+    ease
+    both;
+}
+
+
+.flow-library-story-cell {
+  min-width: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    42px minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 0.75rem;
+}
+
+
+.flow-library-row-cover {
+  width: 42px;
+  height: 62px;
+
+  overflow: hidden;
+
+  border-radius: 8px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(124, 140, 255, 0.38),
+      rgba(210, 140, 255, 0.24)
+    );
+
+  box-shadow:
+    0 7px 14px rgba(0, 0, 0, 0.25),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+
+.flow-library-row-info {
+  min-width: 0;
+}
+
+
+.flow-library-row-info h4,
+.flow-library-row-info p {
+  max-width: 100%;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+
+.flow-library-row-info h4 {
+  margin:
+    0 0 0.18rem;
+
+  color:
+    var(--flow-ink);
+
+  font:
+    700 1rem/1.08
+    var(--flow-font-display);
+
+  letter-spacing: -0.03em;
+}
+
+
+.flow-library-row-info p {
+  margin: 0;
+
+  color:
+    var(--flow-ink-light);
+
+  font-size: 0.67rem;
+}
+
+
+/* =========================================================
+   FORMAT BADGES
+   ========================================================= */
+
+.flow-library-row-format {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 0.32rem;
+
+  overflow: hidden;
+}
+
+
+.flow-format-badge,
+.flow-format-more {
+  min-height: 25px;
+
+  padding:
+    0 0.52rem;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.20);
+
+  border-radius: 999px;
+
+  color: #cbd2ff;
+
+  font-size: 0.53rem;
+
+  font-weight: 850;
+
+  letter-spacing: 0.055em;
+
+  text-transform: uppercase;
+
+  white-space: nowrap;
+
+  background:
+    radial-gradient(
+      circle at 25% 15%,
+      rgba(255, 255, 255, 0.10),
+      transparent 30%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(124, 140, 255, 0.18),
+      rgba(155, 124, 255, 0.10)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+
+.flow-format-more {
+  color:
+    var(--flow-cyan);
+}
+
+
+/* =========================================================
+   PERSONAL RATING
+   ========================================================= */
+
+.flow-library-row-rating {
+  justify-self: stretch;
+}
+
+
+.flow-library-row-rating label {
+  width: 100%;
+  height: 38px;
+
+  padding:
+    0 0.62rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.28rem;
+
+  border:
+    1px solid rgba(116, 215, 255, 0.30);
+
+  border-radius: 11px;
+
+  background:
+    radial-gradient(
+      circle at 20% 15%,
+      rgba(255, 255, 255, 0.08),
+      transparent 28%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(19, 31, 58, 0.92),
+      rgba(14, 22, 45, 0.96)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 7px 16px rgba(0, 0, 0, 0.16);
+
+  transition:
+    border-color var(--flow-transition),
+    box-shadow var(--flow-transition);
+}
+
+
+.flow-library-row-rating label:focus-within {
+  border-color:
+    rgba(116, 215, 255, 0.72);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 0 3px rgba(116, 215, 255, 0.13);
+}
+
+
+.flow-library-row-rating label > i {
+  color:
+    #f0cf70;
+
+  font-size: 0.88rem;
+
+  filter:
+    drop-shadow(0 0 0 rgba(240, 207, 112, 0));
+
+  transform:
+    scale(1);
+
+  transition:
+    color var(--flow-transition),
+    filter var(--flow-transition),
+    transform var(--flow-transition);
+}
+
+
+.flow-library-row-rating label.has-rating > i {
+  color:
+    #ffd96a;
+
+  filter:
+    drop-shadow(0 0 8px rgba(255, 217, 106, 0.42));
+
+  transform:
+    scale(1.08);
+}
+
+
+.flow-library-row-rating label.has-rating > i.is-filled::before {
+  content: "★";
+
+  font-family:
+    Arial, sans-serif;
+
+  font-style: normal;
+  line-height: 1;
+}
+
+
+.flow-library-row-rating label.has-rating {
+  border-color:
+    rgba(255, 217, 106, 0.42);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 0 2px rgba(255, 217, 106, 0.06),
+    0 7px 18px rgba(0, 0, 0, 0.18);
+}
+
+
+.flow-library-row-rating input {
+  width: 48px;
+  min-width: 0;
+
+  padding: 0;
+
+  border: 0;
+
+  outline: 0;
+
+  color: #ffffff;
+
+  font:
+    850 0.92rem/1
+    var(--flow-font-body);
+
+  text-align: right;
+
+  background: transparent;
+
+  appearance: textfield;
+
+  -moz-appearance: textfield;
+}
+
+
+.flow-library-row-rating
+input::-webkit-outer-spin-button,
+.flow-library-row-rating
+input::-webkit-inner-spin-button {
+  margin: 0;
+
+  -webkit-appearance: none;
+}
+
+
+.flow-library-row-rating
+input::placeholder {
+  color:
+    var(--flow-ink-faint);
+
+  opacity: 1;
+}
+
+
+.flow-library-row-rating
+input[aria-invalid="true"] {
+  color: #ffb4c2;
+}
+
+
+.flow-rating-scale {
+  color:
+    var(--flow-ink-faint);
+
+  font-size: 0.61rem;
+
+  font-weight: 750;
+}
+
+
+/* =========================================================
+   GENERATED ITEM ANIMATIONS
+   ========================================================= */
+
+@keyframes flowResultIn {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(10px)
+      scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+
+@keyframes flowRowIn {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(8px)
+      scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+
+/* =========================================================
+   SECTION ENTRANCE ANIMATION
+   ========================================================= */
+
+.section-library-flow.flow-motion-ready
+[data-flow-motion] {
+  --flow-motion-x: 0px;
+  --flow-motion-y: 18px;
+  --flow-motion-scale: 0.99;
+  --flow-motion-delay: 0ms;
+  --flow-motion-duration: 760ms;
+
+  opacity: 0;
+
+  transform:
+    translate3d(
+      var(--flow-motion-x),
+      var(--flow-motion-y),
+      0
+    )
+    scale(var(--flow-motion-scale));
+
+  transition:
+    opacity
+    var(--flow-motion-duration)
+    cubic-bezier(0.16, 1, 0.3, 1)
+    var(--flow-motion-delay),
+
+    transform
+    var(--flow-motion-duration)
+    cubic-bezier(0.16, 1, 0.3, 1)
+    var(--flow-motion-delay);
+
+  will-change:
+    opacity,
+    transform;
+}
+
+
+.section-library-flow.flow-motion-ready
+[data-flow-motion="copy"] {
+  --flow-motion-x: -18px;
+  --flow-motion-y: 8px;
+  --flow-motion-delay: 0ms;
+  --flow-motion-duration: 720ms;
+}
+
+
+.section-library-flow.flow-motion-ready
+[data-flow-motion="search"] {
+  --flow-motion-x: 18px;
+  --flow-motion-y: 8px;
+  --flow-motion-scale: 0.985;
+  --flow-motion-delay: 180ms;
+  --flow-motion-duration: 800ms;
+}
+
+
+.section-library-flow.flow-motion-ready
+[data-flow-motion="library"] {
+  --flow-motion-y: 26px;
+  --flow-motion-delay: 430ms;
+  --flow-motion-duration: 900ms;
+}
+
+
+.section-library-flow.flow-motion-ready
+[data-flow-motion].is-motion-visible {
+  opacity: 1;
+
+  transform:
+    translate3d(0, 0, 0)
+    scale(1);
+}
+
+
+.section-library-flow.flow-motion-ready
+[data-flow-motion-item] {
+  --flow-item-delay: 0ms;
+
+  opacity: 0;
+
+  transform:
+    translate3d(0, 13px, 0);
+
+  transition:
+    opacity
+    540ms
+    ease-out
+    calc(
+      var(--flow-motion-delay, 0ms) +
+      var(--flow-item-delay)
+    ),
+
+    transform
+    660ms
+    cubic-bezier(0.16, 1, 0.3, 1)
+    calc(
+      var(--flow-motion-delay, 0ms) +
+      var(--flow-item-delay)
+    );
+
+  will-change:
+    opacity,
+    transform;
+}
+
+
+.section-library-flow.flow-motion-ready
+[data-flow-motion].is-motion-visible
+[data-flow-motion-item] {
+  opacity: 1;
+
+  transform:
+    translate3d(0, 0, 0);
+}
+
+
+.section-library-flow
+[data-flow-motion].motion-complete,
+.section-library-flow
+[data-flow-motion].motion-complete
+[data-flow-motion-item] {
+  will-change: auto;
+}
+
+
+/* =========================================================
+   MEDIUM DESKTOP
+   ========================================================= */
+
+@media (
+  max-width: 1280px
+) and (
+  min-width: 981px
+) {
+  .flow-grid {
+    grid-template-columns:
+      minmax(420px, 0.94fr)
+      minmax(450px, 1.06fr);
+
+    column-gap:
+      clamp(2.5rem, 4.5vw, 4.5rem);
+  }
+
+  .flow-search-card {
+    width:
+      min(100%, 560px);
+  }
+
+  .flow-library-list-header,
+  .flow-library-row {
+    grid-template-columns:
+      minmax(280px, 1fr)
+      minmax(140px, 185px)
+      minmax(145px, 165px)
+      115px;
+
+    gap: 0.75rem;
+  }
+}
+
+
+/* =========================================================
+   SHORT DESKTOP
+   ========================================================= */
+
+@media (
+  min-width: 981px
+) and (
+  max-height: 760px
+) {
+  .section-library-flow {
+    min-height:
+      calc(122svh - var(--nav-height));
+
+    padding:
+      3.5rem
+      clamp(1.5rem, 4vw, 4.25rem)
+      4rem;
+  }
+
+  .flow-grid {
+    grid-template-rows:
+      330px
+      410px;
+
+    row-gap:
+      1.6rem;
+  }
+
+  .flow-copy-card h2 {
+    font-size:
+      clamp(2.75rem, 4.55vw, 4.15rem);
+  }
+
+  .flow-search-card {
+    height: 310px;
+    min-height: 310px;
+    max-height: 310px;
+  }
+
+  .flow-library-card {
+    height: 410px;
+    min-height: 410px;
+    max-height: 410px;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 980px) {
+  .section-library-flow {
+    min-height: 112svh;
+
+    padding:
+      5.5rem 6% 4.5rem;
+
+    overflow: visible;
+  }
+
+  .flow-grid {
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+      "copy"
+      "search"
+      "library";
+
+    grid-template-rows: auto;
+
+    gap: 1.6rem;
+  }
+
+  .flow-copy-card {
+    max-width: 680px;
+  }
+
+  .flow-search-card {
+    width: 100%;
+    max-width: 620px;
+
+    height: 350px;
+    min-height: 350px;
+    max-height: 350px;
+
+    justify-self: stretch;
+  }
+
+  .flow-library-card {
+    height: 450px;
+    min-height: 450px;
+    max-height: 450px;
+  }
+
+  .flow-library-toolbar,
+  .flow-library-status-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .flow-sort-controls {
+    width: 100%;
+
+    justify-content: flex-start;
+  }
+
+  .flow-library-save-notice {
+    max-width: 100%;
+
+    white-space: normal;
+  }
+
+  .section-library-flow.flow-motion-ready
+  [data-flow-motion="copy"],
+
+  .section-library-flow.flow-motion-ready
+  [data-flow-motion="search"],
+
+  .section-library-flow.flow-motion-ready
+  [data-flow-motion="library"] {
+    --flow-motion-x: 0px;
+    --flow-motion-y: 15px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE LIBRARY ROW
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .flow-library-card {
+    height: 520px;
+    min-height: 520px;
+    max-height: 520px;
+  }
+
+  .flow-library-list-header {
+    display: none;
+  }
+
+  .flow-library-row {
+    height: 150px;
+    min-height: 150px;
+    max-height: 150px;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(120px, 155px);
+
+    grid-template-areas:
+      "story story"
+      "format format"
+      "status rating";
+
+    gap:
+      0.65rem 0.75rem;
+
+    padding: 0.78rem;
+  }
+
+  .flow-library-list {
+    grid-auto-rows: 150px;
+  }
+
+  .flow-library-story-cell {
+    grid-area: story;
+  }
+
+  .flow-library-row-format {
+    grid-area: format;
+  }
+
+  .flow-library-row-status {
+    grid-area: status;
+  }
+
+  .flow-library-row-rating {
+    grid-area: rating;
+  }
+}
+
+
+@media (max-width: 680px) {
+  .section-library-flow {
+    padding:
+      5.2rem 1rem 4.5rem;
+  }
+
+  .flow-copy-card h2 {
+    font-size:
+      clamp(2.68rem, 12.8vw, 4rem);
+
+    line-height: 0.92;
+  }
+
+  .flow-title-line {
+    white-space: normal;
+  }
+
+  .flow-result-card {
+    grid-template-columns:
+      58px minmax(0, 1fr);
+  }
+
+  .flow-add-button {
+    grid-column:
+      1 / -1;
+
+    width: 100%;
+
+    min-height: 42px;
+  }
+
+  .flow-library-header {
+    align-items: flex-start;
+  }
+
+  .flow-library-heading p {
+    max-width: 230px;
+  }
+
+  .flow-sort-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .flow-sort-select-shell,
+  .flow-sort-menu {
+    width: 100%;
+  }
+}
+
+
+@media (max-width: 460px) {
+  .flow-library-header {
+    flex-direction: column;
+
+    height: 104px;
+    min-height: 104px;
+  }
+
+  .flow-library-body {
+    height:
+      calc(100% - 104px);
+  }
+
+  .flow-library-row {
+    height: 205px;
+    min-height: 205px;
+    max-height: 205px;
+
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+      "story"
+      "format"
+      "status"
+      "rating";
+  }
+
+  .flow-library-list {
+    grid-auto-rows: 205px;
+  }
+
+  .flow-library-row-rating label {
+    max-width: 130px;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (
+  prefers-reduced-motion: reduce
+) {
+  .flow-result-card,
+  .flow-library-row {
+    animation: none;
+  }
+
+  .section-library-flow.flow-motion-ready
+  [data-flow-motion],
+
+  .section-library-flow.flow-motion-ready
+  [data-flow-motion].is-motion-visible,
+
+  .section-library-flow.flow-motion-ready
+  [data-flow-motion-item],
+
+  .section-library-flow.flow-motion-ready
+  [data-flow-motion].is-motion-visible
+  [data-flow-motion-item] {
+    opacity: 1;
+
+    transform: none;
+
+    transition: none;
+
+    will-change: auto;
+  }
+}
+
+/* =========================================================
+   SECTION 3 — FINAL COMPACT LAYOUT V6
+   Exact Section 2 handoff, compact search result, natural library.
+   Keep this as the only final override block.
+   ========================================================= */
+
+/* Exact values copied from the final Section 2 CSS. */
+.section-library-flow {
+  --flow-section-2-bottom: #070b18;
+  --flow-section-2-tail-blue: rgba(105, 180, 255, 0.055);
+  --flow-section-2-edge-left: rgba(3, 5, 14, 0.18);
+  --flow-section-2-edge-right: rgba(3, 5, 14, 0.24);
+
+  min-height: auto;
+
+  margin-top: -1px;
+
+  padding:
+    clamp(4.6rem, 6.5vh, 5.8rem)
+    clamp(1.25rem, 4.25vw, 4.75rem)
+    clamp(4.5rem, 7vh, 6rem);
+
+  border-top: 0 !important;
+
+  color: var(--flow-ink);
+
+  background-color:
+    var(--flow-section-2-bottom);
+
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--flow-section-2-edge-left) 0%,
+      transparent 22%,
+      transparent 78%,
+      var(--flow-section-2-edge-right) 100%
+    ),
+    radial-gradient(
+      ellipse 760px 520px at 50% -104px,
+      var(--flow-section-2-tail-blue) 0%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 780px 560px at 20% 31%,
+      rgba(159, 131, 255, 0.15) 0%,
+      rgba(159, 131, 255, 0.045) 48%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 930px 620px at 80% 32%,
+      rgba(114, 140, 255, 0.22) 0%,
+      rgba(114, 140, 255, 0.07) 49%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 820px 400px at 52% 78%,
+      rgba(126, 135, 255, 0.055) 0%,
+      transparent 76%
+    ),
+    radial-gradient(
+      rgba(255, 255, 255, 0.003) 0.7px,
+      transparent 0.7px
+    ),
+    linear-gradient(
+      180deg,
+      #070b18 0%,
+      #070b18 14%,
+      #081027 31%,
+      #0d1737 55%,
+      #0a1430 80%,
+      #070b18 100%
+    );
+
+  background-size:
+    auto,
+    auto,
+    auto,
+    auto,
+    auto,
+    6px 6px,
+    auto;
+
+  background-position:
+    center,
+    center,
+    center,
+    center,
+    center,
+    0 0,
+    center;
+
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    repeat,
+    no-repeat;
+}
+
+.section-library-flow::before,
+.section-library-flow::after {
+  content: none;
+}
+
+/*
+ * Zero-height bridge: it adds no whitespace. It repeats the exact
+ * Section 2 bottom surface at the boundary, then fades away.
+ */
+.section-2-to-3-transition {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 0;
+
+  height: 230px;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 5, 14, 0.18) 0%,
+      transparent 22%,
+      transparent 78%,
+      rgba(3, 5, 14, 0.24) 100%
+    ),
+    radial-gradient(
+      ellipse 760px 520px at 50% -104px,
+      rgba(105, 180, 255, 0.055) 0%,
+      transparent 74%
+    ),
+    radial-gradient(
+      rgba(255, 255, 255, 0.003) 0.7px,
+      transparent 0.7px
+    ),
+    linear-gradient(
+      180deg,
+      #070b18 0%,
+      rgba(7, 11, 24, 0.98) 34%,
+      rgba(7, 11, 24, 0.72) 65%,
+      transparent 100%
+    );
+
+  background-size:
+    auto,
+    auto,
+    6px 6px,
+    auto;
+
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    repeat,
+    no-repeat;
+}
+
+.section-library-flow .flow-grid {
+  position: relative;
+  z-index: 2;
+
+  width: min(100%, 1420px);
+
+  grid-template-columns:
+    minmax(460px, 0.92fr)
+    minmax(500px, 1.08fr);
+
+  grid-template-rows:
+    auto
+    auto;
+
+  column-gap:
+    clamp(3.2rem, 5.8vw, 6.5rem);
+
+  row-gap:
+    clamp(2.2rem, 3.4vh, 3rem);
+
+  align-items: center;
+}
+
+/* ---------------------------------------------------------
+   Search card — natural height, no nested scrollbar for one result.
+   --------------------------------------------------------- */
+
+.section-library-flow .flow-search-card {
+  width: min(100%, 620px);
+
+  height: auto;
+  min-height: 270px;
+  max-height: none;
+
+  align-self: center;
+}
+
+.section-library-flow .flow-search-body {
+  height: auto;
+  min-height: 228px;
+
+  overflow: visible;
+}
+
+.section-library-flow .flow-search-content {
+  min-height: 0;
+  max-height: none;
+
+  overflow: visible;
+
+  padding-top: 0.68rem;
+}
+
+.section-library-flow .flow-search-content::-webkit-scrollbar {
+  display: none;
+}
+
+.section-library-flow .flow-suggestions {
+  max-height: 216px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  padding-right: 0.18rem;
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    rgba(116, 215, 255, 0.42)
+    rgba(255, 255, 255, 0.045);
+}
+
+.section-library-flow .flow-suggestions::-webkit-scrollbar {
+  width: 7px;
+}
+
+.section-library-flow .flow-suggestions::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(116, 215, 255, 0.52),
+      rgba(124, 140, 255, 0.46)
+    );
+}
+
+.section-library-flow.has-result .flow-search-empty {
+  display: none !important;
+}
+
+.section-library-flow .flow-result-area {
+  margin-top: 0;
+}
+
+.section-library-flow .flow-result-card {
+  min-height: 102px;
+
+  grid-template-columns:
+    62px
+    minmax(0, 1fr)
+    minmax(190px, 224px);
+
+  align-items: center;
+
+  gap: 0.82rem;
+
+  padding: 0.72rem;
+
+  border-radius: 14px;
+}
+
+.section-library-flow .flow-result-cover {
+  width: 62px;
+  height: 88px;
+}
+
+.section-library-flow .flow-result-info {
+  min-width: 0;
+}
+
+.section-library-flow .flow-result-info h4 {
+  margin-bottom: 0.18rem;
+
+  font-size: 1.05rem;
+}
+
+.section-library-flow .flow-result-creator {
+  margin-bottom: 0.42rem;
+}
+
+.section-library-flow .flow-result-type {
+  width: fit-content;
+
+  margin: 0;
+
+  padding:
+    0.28rem 0.5rem;
+
+  border:
+    1px solid rgba(164, 182, 255, 0.27);
+
+  border-radius: 999px;
+
+  color: #dbe4ff;
+
+  font-size: 0.56rem;
+  font-weight: 850;
+
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(114, 140, 255, 0.18),
+      rgba(159, 131, 255, 0.09)
+    );
+}
+
+.section-library-flow .flow-result-actions {
+  min-width: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap: 0.55rem;
+}
+
+.section-library-flow .flow-result-status-control {
+  min-width: 0;
+
+  position: relative;
+}
+
+.section-library-flow .flow-result-status-control::after {
+  content: "⌄";
+
+  position: absolute;
+  right: 0.72rem;
+  top: 50%;
+
+  pointer-events: none;
+
+  color: #bdc7e3;
+
+  transform: translateY(-55%);
+}
+
+.section-library-flow .flow-result-status-control select {
+  width: 100%;
+  height: 40px;
+
+  padding:
+    0 2rem 0 0.78rem;
+
+  border:
+    1px solid rgba(116, 215, 255, 0.32);
+
+  border-radius: 11px;
+
+  outline: 0;
+
+  color: #eef4ff;
+
+  font:
+    750 0.68rem/1
+    var(--flow-font-body);
+
+  cursor: pointer;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(19, 31, 58, 0.98),
+      rgba(12, 21, 44, 0.99)
+    );
+
+  appearance: none;
+}
+
+.section-library-flow .flow-result-status-control select:focus-visible {
+  border-color:
+    rgba(116, 215, 255, 0.76);
+
+  box-shadow:
+    0 0 0 3px rgba(116, 215, 255, 0.12);
+}
+
+.section-library-flow .flow-add-button {
+  width: auto;
+  min-width: 96px;
+  height: 40px;
+  min-height: 40px;
+
+  padding:
+    0 0.82rem;
+
+  white-space: nowrap;
+}
+
+.section-library-flow .flow-add-button.is-added {
+  opacity: 0.74;
+
+  cursor: default;
+
+  border-color:
+    rgba(121, 217, 255, 0.34);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(71, 133, 204, 0.82),
+      rgba(87, 97, 206, 0.82)
+    );
+}
+
+.section-library-flow .flow-add-button.is-update {
+  border-color:
+    rgba(199, 181, 255, 0.48);
+
+  background:
+    linear-gradient(
+      145deg,
+      #9d7cff,
+      #7385ff 58%,
+      #6265e8
+    );
+}
+
+/* ---------------------------------------------------------
+   Library — compact toolbar and natural-height preview.
+   --------------------------------------------------------- */
+
+.section-library-flow .flow-library-card {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+
+  align-self: start;
+}
+
+.section-library-flow .flow-library-header {
+  height: auto;
+  min-height: 78px;
+
+  padding:
+    0.9rem 1.1rem;
+
+  align-items: center;
+}
+
+.section-library-flow .flow-library-meta {
+  min-width: 250px;
+
+  display: grid;
+  justify-items: end;
+
+  gap: 0.34rem;
+}
+
+.section-library-flow .flow-library-save-notice {
+  max-width: none;
+
+  padding: 0;
+
+  border: 0;
+
+  font-size: 0.61rem;
+
+  background: transparent;
+  box-shadow: none;
+}
+
+.section-library-flow .flow-library-body {
+  height: auto;
+  min-height: 0;
+
+  display: grid;
+
+  grid-template-rows:
+    auto
+    auto
+    auto;
+
+  gap: 0.72rem;
+
+  padding:
+    0.9rem 1rem 1rem;
+}
+
+.section-library-flow .flow-library-toolbar {
+  position: relative;
+  z-index: 30;
+
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    minmax(210px, 238px);
+
+  align-items: end;
+
+  gap:
+    1rem
+    clamp(1.2rem, 2vw, 2rem);
+
+  min-height: 0;
+
+  padding: 0;
+}
+
+.section-library-flow .flow-library-filter-group {
+  min-width: 0;
+
+  display: grid;
+
+  gap: 0.42rem;
+}
+
+.section-library-flow .flow-library-filter-group-status {
+  justify-self: start;
+}
+
+.section-library-flow .flow-filter-label {
+  width: auto;
+
+  color: #929ebb;
+
+  font-size: 0.59rem;
+  font-weight: 850;
+
+  letter-spacing: 0.1em;
+
+  line-height: 1;
+
+  text-transform: uppercase;
+}
+
+.section-library-flow .flow-library-filters {
+  display: inline-flex;
+  flex-wrap: nowrap;
+
+  gap: 0;
+
+  padding: 3px;
+
+  border:
+    1px solid rgba(184, 196, 255, 0.20);
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.045),
+      rgba(255, 255, 255, 0.016)
+    );
+}
+
+.section-library-flow
+.flow-library-filters
+.flow-filter {
+  min-width: 68px;
+  min-height: 36px;
+
+  padding:
+    0 0.76rem;
+
+  border: 0;
+  border-radius: 999px;
+
+  background: transparent;
+  box-shadow: none;
+}
+
+.section-library-flow
+.flow-library-filters
+.flow-filter.active {
+  color: #ffffff;
+
+  background:
+    radial-gradient(
+      circle at 24% 15%,
+      rgba(255, 255, 255, 0.14),
+      transparent 31%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(69, 132, 216, 0.40),
+      rgba(100, 104, 224, 0.29)
+    );
+
+  box-shadow:
+    0 6px 15px rgba(0, 0, 0, 0.18),
+    0 0 14px rgba(114, 140, 255, 0.09);
+}
+
+.section-library-flow .flow-library-status-filters {
+  justify-content: flex-start;
+
+  gap: 0.42rem;
+}
+
+.section-library-flow .flow-status-filter {
+  min-height: 36px;
+
+  padding:
+    0 0.72rem;
+}
+
+.section-library-flow
+.flow-library-status-filters
+.flow-status-filter.active {
+  color: #ffffff;
+
+  border-color:
+    rgba(199, 178, 255, 0.54);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(110, 104, 226, 0.30),
+      rgba(151, 111, 230, 0.24)
+    );
+}
+
+.section-library-flow .flow-sort-controls {
+  width: 100%;
+
+  align-self: end;
+  justify-self: end;
+}
+
+.section-library-flow .flow-sort-menu {
+  width: 100%;
+}
+
+.section-library-flow .flow-sort-trigger {
+  width: 100%;
+  height: 42px;
+
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap: 0.58rem;
+
+  white-space: nowrap;
+}
+
+.section-library-flow
+.flow-sort-trigger
+[data-sort-label] {
+  overflow: hidden;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.section-library-flow .flow-sort-chevron {
+  justify-self: end;
+}
+
+.section-library-flow .flow-library-list-header {
+  min-height: 26px;
+
+  padding:
+    0 0.82rem;
+}
+
+.section-library-flow .flow-library-viewport {
+  position: relative;
+
+  min-height: 0;
+  height: auto;
+
+  overflow: visible;
+}
+
+.section-library-flow .flow-library-empty {
+  position: static;
+
+  min-height: 158px;
+
+  padding: 1.2rem;
+}
+
+.section-library-flow .flow-library-list {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+
+  overflow: visible;
+
+  display: grid;
+
+  grid-auto-rows: 76px;
+  align-content: start;
+
+  gap: 0.52rem;
+
+  padding: 0;
+}
+
+.section-library-flow .flow-library-list::-webkit-scrollbar {
+  display: none;
+}
+
+.section-library-flow .flow-library-more {
+  width: fit-content;
+
+  margin:
+    0.82rem 0 0 auto;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 0.48rem;
+
+  color: #dce7ff;
+
+  font-size: 0.69rem;
+  font-weight: 800;
+
+  text-decoration: none;
+
+  transition:
+    color var(--flow-transition),
+    transform var(--flow-transition);
+}
+
+.section-library-flow .flow-library-more:hover,
+.section-library-flow .flow-library-more:focus-visible {
+  color: #ffffff;
+
+  transform: translateX(3px);
+}
+
+.section-library-flow .flow-library-more[hidden] {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------
+   Responsive.
+   --------------------------------------------------------- */
+
+@media (max-width: 1180px) {
+  .section-library-flow .flow-library-toolbar {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+  }
+
+  .section-library-flow .flow-sort-controls {
+    grid-column:
+      1 / -1;
+
+    width: min(100%, 238px);
+
+    justify-self: end;
+  }
+}
+
+@media (max-width: 980px) {
+  .section-library-flow .flow-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .section-library-flow .flow-search-card {
+    justify-self: stretch;
+
+    width: 100%;
+  }
+
+  .section-library-flow .flow-library-toolbar {
+    grid-template-columns: 1fr;
+
+    align-items: start;
+  }
+
+  .section-library-flow .flow-sort-controls {
+    grid-column: auto;
+
+    justify-self: stretch;
+
+    width: 100%;
+  }
+
+  .section-library-flow .flow-library-filter-group-status {
+    justify-self: stretch;
+  }
+}
+
+@media (max-width: 680px) {
+  .section-library-flow {
+    padding-inline: 1rem;
+  }
+
+  .section-library-flow .flow-result-card {
+    grid-template-columns:
+      54px
+      minmax(0, 1fr);
+
+    align-items: start;
+  }
+
+  .section-library-flow .flow-result-cover {
+    width: 54px;
+    height: 78px;
+  }
+
+  .section-library-flow .flow-result-actions {
+    grid-column:
+      1 / -1;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      auto;
+  }
+
+  .section-library-flow .flow-library-header {
+    align-items: flex-start;
+  }
+
+  .section-library-flow .flow-library-meta {
+    min-width: 0;
+  }
+
+  .section-library-flow .flow-library-status-filters {
+    justify-content: flex-start;
+  }
+
+  .section-library-flow
+  .flow-library-filters
+  .flow-filter,
+  .section-library-flow
+  .flow-status-filter {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 500px) {
+  .section-library-flow .flow-result-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .section-library-flow .flow-add-button {
+    width: 100%;
+  }
+
+  .section-library-flow .flow-library-meta {
+    justify-items: start;
+  }
+}
+
+/* =========================================================
+   SECTION 3 — FINAL V9 BACKGROUND TRANSITION
+
+   The top of Section 3 is the exact Section 2 bottom base:
+   #070b18.
+
+   No extra bridge element, no negative overlap, and no mask.
+   Blue and violet light begin lower in Section 3 so the first
+   visible area stays dark and then brightens gradually.
+   ========================================================= */
+
+.section-2-to-3-transition {
+  display: none !important;
+}
+
+.section-library-flow {
+  --flow-section-2-bottom: #070b18;
+
+  min-height: auto;
+
+  margin-top: -1px;
+
+  padding:
+    clamp(4.6rem, 6.5vh, 5.8rem)
+    clamp(1.25rem, 4.25vw, 4.75rem)
+    clamp(4.5rem, 7vh, 6rem);
+
+  border-top: 0 !important;
+  box-shadow: none !important;
+
+  /*
+   * The base gradient is deliberately the bottom-most layer.
+   * It stays exactly #070b18 across the first 18% of Section 3.
+   */
+  background-color:
+    var(--flow-section-2-bottom);
+
+  background-image:
+    /* Exact Section 2 side shading. */
+    linear-gradient(
+      90deg,
+      rgba(3, 5, 14, 0.18) 0%,
+      transparent 22%,
+      transparent 78%,
+      rgba(3, 5, 14, 0.24) 100%
+    ),
+
+    /*
+     * Purple light begins well below the top.
+     * Its transparent outer region prevents it from changing
+     * the first part of the section.
+     */
+    radial-gradient(
+      ellipse 900px 620px at 20% 58%,
+      rgba(159, 105, 255, 0.17) 0%,
+      rgba(159, 105, 255, 0.052) 46%,
+      transparent 72%
+    ),
+
+    /*
+     * Blue light begins lower behind the search card.
+     */
+    radial-gradient(
+      ellipse 1040px 680px at 80% 55%,
+      rgba(105, 132, 255, 0.22) 0%,
+      rgba(105, 132, 255, 0.068) 47%,
+      transparent 73%
+    ),
+
+    /*
+     * A softer cyan-blue lift develops around the lower content.
+     */
+    radial-gradient(
+      ellipse 880px 520px at 50% 82%,
+      rgba(105, 180, 255, 0.065) 0%,
+      rgba(105, 180, 255, 0.018) 52%,
+      transparent 76%
+    ),
+
+    /* Exact subtle Section 2 texture. */
+    radial-gradient(
+      rgba(255, 255, 255, 0.003) 0.7px,
+      transparent 0.7px
+    ),
+
+    /*
+     * Exact dark start, followed by a slow blue-violet rise.
+     * Repeating #070b18 at two stops creates a truly flat top
+     * rather than beginning the interpolation immediately.
+     */
+    linear-gradient(
+      180deg,
+      #070b18 0%,
+      #070b18 18%,
+      #081027 34%,
+      #0c1532 52%,
+      #111b42 72%,
+      #0d1737 88%,
+      #070b18 100%
+    );
+
+  background-size:
+    auto,
+    auto,
+    auto,
+    auto,
+    6px 6px,
+    auto;
+
+  background-position:
+    center,
+    center,
+    center,
+    center,
+    0 0,
+    center;
+
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    repeat,
+    no-repeat;
+}
+
+/*
+ * Remove every earlier full-section overlay. The old pseudo-elements
+ * were brightening the top before the base gradient could remain dark.
+ */
+.section-library-flow::before,
+.section-library-flow::after {
+  content: none !important;
+}
+
+/* Keep the compact search and Saved Stories layout from V6. */
+.section-library-flow .flow-grid {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 980px) {
+  .section-library-flow {
+    margin-top: -1px;
+
+    padding-top:
+      clamp(4.5rem, 7vh, 5.4rem);
+
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(3, 5, 14, 0.18) 0%,
+        transparent 22%,
+        transparent 78%,
+        rgba(3, 5, 14, 0.24) 100%
+      ),
+      radial-gradient(
+        ellipse 760px 560px at 18% 60%,
+        rgba(159, 105, 255, 0.15) 0%,
+        rgba(159, 105, 255, 0.045) 46%,
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 840px 600px at 82% 58%,
+        rgba(105, 132, 255, 0.19) 0%,
+        rgba(105, 132, 255, 0.058) 47%,
+        transparent 73%
+      ),
+      radial-gradient(
+        ellipse 720px 470px at 50% 84%,
+        rgba(105, 180, 255, 0.055) 0%,
+        rgba(105, 180, 255, 0.016) 52%,
+        transparent 76%
+      ),
+      radial-gradient(
+        rgba(255, 255, 255, 0.003) 0.7px,
+        transparent 0.7px
+      ),
+      linear-gradient(
+        180deg,
+        #070b18 0%,
+        #070b18 20%,
+        #081027 38%,
+        #0c1532 57%,
+        #111b42 76%,
+        #0d1737 90%,
+        #070b18 100%
+      );
+  }
+}
+
+
+/* ==========================================================================
+   JULY 2026 REFINEMENT — BRIGHTER ATMOSPHERE, BOUNDED LIBRARY, CUSTOM MENUS
+   ========================================================================== */
+
+.section-library-flow {
+  --flow-bg-0: #07091a;
+  --flow-bg-1: #0c1430;
+  --flow-bg-2: #11183a;
+  --flow-panel-deep: rgba(8, 13, 31, 0.88);
+  --flow-panel-light: rgba(24, 29, 61, 0.78);
+  --flow-library-border: rgba(145, 205, 255, 0.36);
+  --flow-library-border-bottom: rgba(187, 162, 255, 0.62);
+
+  background:
+    radial-gradient(
+      ellipse 940px 600px at 15% 21%,
+      rgba(91, 154, 255, 0.27) 0%,
+      rgba(91, 154, 255, 0.095) 48%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 860px 560px at 82% 17%,
+      rgba(196, 111, 255, 0.25) 0%,
+      rgba(196, 111, 255, 0.085) 50%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 920px 520px at 50% 66%,
+      rgba(122, 112, 255, 0.24) 0%,
+      rgba(122, 112, 255, 0.08) 52%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 680px 420px at 72% 92%,
+      rgba(255, 113, 191, 0.12) 0%,
+      transparent 72%
+    ),
+    linear-gradient(
+      135deg,
+      #07091a 0%,
+      #0b1230 32%,
+      #12183b 62%,
+      #090b1d 100%
+    );
+}
+
+.section-library-flow::before {
+  width:
+    min(64vw, 900px);
+  right: -18%;
+  top: -28%;
+
+  opacity: 0.92;
+
+  filter:
+    blur(34px);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(126, 166, 255, 0.34) 0%,
+      rgba(159, 113, 255, 0.21) 34%,
+      rgba(225, 119, 255, 0.08) 56%,
+      transparent 74%
+    );
+}
+
+.section-library-flow::after {
+  width:
+    min(58vw, 760px);
+  left: -19%;
+  bottom: -32%;
+
+  opacity: 0.82;
+
+  filter:
+    blur(38px);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(93, 190, 255, 0.2) 0%,
+      rgba(179, 113, 255, 0.14) 42%,
+      rgba(255, 120, 190, 0.055) 62%,
+      transparent 76%
+    );
+}
+
+.section-library-flow .flow-card {
+  border-color:
+    rgba(177, 196, 255, 0.28);
+
+  background:
+    radial-gradient(
+      circle at 13% 7%,
+      rgba(255, 255, 255, 0.105),
+      transparent 27%
+    ),
+    radial-gradient(
+      circle at 91% 10%,
+      rgba(130, 161, 255, 0.2),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(25, 31, 61, 0.86),
+      rgba(10, 16, 37, 0.9) 54%,
+      rgba(27, 20, 51, 0.86)
+    );
+
+  box-shadow:
+    0 30px 82px rgba(0, 0, 0, 0.3),
+    0 12px 32px rgba(0, 0, 0, 0.18),
+    0 0 0 1px rgba(194, 205, 255, 0.06),
+    0 0 72px rgba(119, 146, 255, 0.14);
+}
+
+.section-library-flow .flow-library-card {
+  overflow: hidden;
+
+  border:
+    1px solid rgba(177, 197, 255, 0.32);
+
+  border-bottom-color:
+    rgba(190, 162, 255, 0.66);
+
+  box-shadow:
+    0 30px 86px rgba(0, 0, 0, 0.31),
+    0 0 0 1px rgba(125, 208, 255, 0.05),
+    0 0 62px rgba(123, 138, 255, 0.15),
+    inset 0 -1px 0 rgba(210, 180, 255, 0.19);
+}
+
+.section-library-flow .flow-library-body {
+  min-height: 0;
+
+  grid-template-rows:
+    auto
+    auto
+    26px
+    minmax(0, 1fr);
+
+  overflow: hidden;
+}
+
+.section-library-flow .flow-library-list-header {
+  position: relative;
+  z-index: 2;
+}
+
+.section-library-flow .flow-library-viewport {
+  position: relative;
+
+  width: 100%;
+  height: 100% !important;
+  min-height: 0;
+
+  padding:
+    0.28rem 0.34rem 0.48rem;
+
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+
+  overscroll-behavior:
+    contain;
+
+  scrollbar-gutter:
+    stable;
+
+  border:
+    1px solid var(--flow-library-border);
+
+  border-bottom:
+    2px solid var(--flow-library-border-bottom);
+
+  border-radius:
+    14px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(7, 13, 31, 0.48),
+      rgba(7, 11, 28, 0.74)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    inset 0 -16px 30px rgba(55, 44, 106, 0.14),
+    0 8px 28px rgba(0, 0, 0, 0.12);
+
+  scrollbar-width:
+    thin;
+
+  scrollbar-color:
+    rgba(126, 199, 255, 0.8)
+    rgba(255, 255, 255, 0.06);
+}
+
+.section-library-flow .flow-library-viewport:focus-visible {
+  outline:
+    2px solid rgba(124, 215, 255, 0.74);
+
+  outline-offset:
+    3px;
+}
+
+.section-library-flow .flow-library-viewport::after {
+  content: "";
+
+  position: sticky;
+  left: 0;
+  bottom: -0.48rem;
+  z-index: 6;
+
+  display: block;
+
+  width: 100%;
+  height: 15px;
+
+  margin-top: -15px;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      180deg,
+      transparent,
+      rgba(13, 14, 40, 0.76)
+    );
+
+  opacity: 0;
+  transition:
+    opacity 180ms ease;
+}
+
+.section-library-flow
+.flow-library-viewport.is-scrollable::after {
+  opacity: 1;
+}
+
+.section-library-flow
+.flow-library-viewport::-webkit-scrollbar {
+  width: 10px;
+}
+
+.section-library-flow
+.flow-library-viewport::-webkit-scrollbar-track {
+  margin-block:
+    5px;
+
+  border-radius:
+    999px;
+
+  background:
+    rgba(255, 255, 255, 0.055);
+}
+
+.section-library-flow
+.flow-library-viewport::-webkit-scrollbar-thumb {
+  min-height: 44px;
+
+  border:
+    2px solid rgba(10, 14, 35, 0.76);
+
+  border-radius:
+    999px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(111, 210, 255, 0.9),
+      rgba(123, 142, 255, 0.86) 54%,
+      rgba(197, 123, 255, 0.78)
+    );
+
+  box-shadow:
+    0 0 14px rgba(117, 190, 255, 0.22);
+}
+
+.section-library-flow .flow-library-list {
+  width: 100%;
+  height: auto !important;
+  min-height: 0;
+
+  padding:
+    0 0.15rem 0.34rem 0;
+
+  overflow: visible !important;
+
+  align-content: start;
+}
+
+.section-library-flow
+.flow-library-list::-webkit-scrollbar {
+  display: none;
+}
+
+.section-library-flow .flow-library-row {
+  border-color:
+    rgba(178, 198, 255, 0.27);
+
+  background:
+    radial-gradient(
+      circle at 8% 8%,
+      rgba(255, 255, 255, 0.09),
+      transparent 29%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(120, 147, 255, 0.145),
+      rgba(255, 255, 255, 0.045) 48%,
+      rgba(158, 111, 255, 0.08)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 8px 20px rgba(0, 0, 0, 0.11);
+}
+
+.section-library-flow .flow-library-more {
+  display: none !important;
+}
+
+/* Custom sort panel can reverse direction when the lower edge is crowded. */
+.section-library-flow
+.flow-sort-menu.opens-up
+.flow-sort-options {
+  top: auto;
+  bottom:
+    calc(100% + 8px);
+
+  transform-origin:
+    bottom right;
+}
+
+/* Accessible custom status menu. The native select stays as the data source. */
+.flow-native-status-select {
+  position: absolute !important;
+
+  width: 1px !important;
+  height: 1px !important;
+
+  margin: -1px !important;
+  padding: 0 !important;
+
+  overflow: hidden !important;
+
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+
+  white-space: nowrap !important;
+
+  border: 0 !important;
+}
+
+.section-library-flow
+.flow-result-status-control.flow-custom-select::after,
+.section-library-flow
+.flow-select-shell.flow-custom-select::after {
+  display: none;
+}
+
+.section-library-flow .flow-custom-select {
+  position: relative;
+  min-width: 0;
+}
+
+.section-library-flow
+.flow-custom-select
+> .flow-native-select-icon {
+  display: none !important;
+}
+
+.section-library-flow .flow-status-trigger {
+  width: 100%;
+  height: 40px;
+  min-width: 0;
+
+  padding:
+    0 0.7rem;
+
+  display: grid;
+  grid-template-columns:
+    auto minmax(0, 1fr) auto;
+  align-items: center;
+
+  gap:
+    0.48rem;
+
+  border:
+    1px solid rgba(116, 215, 255, 0.38);
+
+  border-radius:
+    11px;
+
+  color:
+    #f2f5ff;
+
+  font:
+    760 0.68rem/1
+    var(--flow-font-body);
+
+  text-align:
+    left;
+
+  cursor:
+    pointer;
+
+  background:
+    radial-gradient(
+      circle at 16% 10%,
+      rgba(255, 255, 255, 0.13),
+      transparent 30%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(25, 42, 78, 0.98),
+      rgba(12, 22, 47, 0.99) 58%,
+      rgba(27, 23, 60, 0.98)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.075),
+    0 8px 20px rgba(0, 0, 0, 0.18);
+
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.section-library-flow
+.flow-status-trigger:hover,
+.section-library-flow
+.flow-status-trigger:focus-visible,
+.section-library-flow
+.flow-custom-select.is-open
+.flow-status-trigger {
+  outline:
+    none;
+
+  border-color:
+    rgba(116, 215, 255, 0.78);
+
+  background:
+    radial-gradient(
+      circle at 16% 10%,
+      rgba(255, 255, 255, 0.17),
+      transparent 31%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(31, 53, 94, 0.99),
+      rgba(17, 30, 61, 0.99) 58%,
+      rgba(39, 28, 78, 0.99)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 0 0 3px rgba(116, 215, 255, 0.12),
+    0 12px 26px rgba(0, 0, 0, 0.23);
+
+  transform:
+    translateY(-1px);
+}
+
+.section-library-flow
+.flow-status-trigger > .ti-progress-check {
+  color:
+    var(--flow-cyan);
+
+  font-size:
+    0.9rem;
+}
+
+.section-library-flow
+.flow-status-trigger-label {
+  min-width: 0;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.section-library-flow
+.flow-status-chevron {
+  color:
+    #c7d0e8;
+
+  transition:
+    transform 180ms ease,
+    color 180ms ease;
+}
+
+.section-library-flow
+.flow-custom-select.is-open
+.flow-status-chevron {
+  color:
+    var(--flow-cyan);
+
+  transform:
+    rotate(180deg);
+}
+
+.flow-status-options {
+  position: fixed;
+  z-index: 20000;
+
+  max-height:
+    min(280px, calc(100vh - 24px));
+
+  padding:
+    0.42rem;
+
+  overflow-y:
+    auto;
+
+  border:
+    1px solid rgba(130, 210, 255, 0.48);
+
+  border-radius:
+    14px;
+
+  color:
+    #f5f7ff;
+
+  background:
+    radial-gradient(
+      circle at 12% 4%,
+      rgba(132, 151, 255, 0.23),
+      transparent 36%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(23, 39, 72, 0.995),
+      rgba(8, 15, 34, 0.998) 62%,
+      rgba(33, 22, 63, 0.995)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 24px 52px rgba(0, 0, 0, 0.5),
+    0 0 38px rgba(111, 193, 255, 0.16);
+
+  backdrop-filter:
+    blur(18px) saturate(1.18);
+
+  -webkit-backdrop-filter:
+    blur(18px) saturate(1.18);
+
+  animation:
+    flowStatusMenuIn
+    170ms
+    ease-out
+    both;
+}
+
+.flow-status-options[hidden] {
+  display: none !important;
+}
+
+.flow-status-option {
+  position: relative;
+
+  width: 100%;
+  min-height: 39px;
+
+  padding:
+    0 0.72rem;
+
+  display: flex;
+  align-items: center;
+
+  border:
+    0;
+
+  border-radius:
+    10px;
+
+  color:
+    #dce5f8;
+
+  font:
+    740 0.68rem/1.2
+    var(--flow-font-body, Inter, system-ui, sans-serif);
+
+  text-align:
+    left;
+
+  cursor:
+    pointer;
+
+  background:
+    transparent;
+
+  transition:
+    color 150ms ease,
+    background 150ms ease,
+    transform 150ms ease;
+}
+
+.flow-status-option:hover,
+.flow-status-option:focus-visible {
+  outline:
+    none;
+
+  color:
+    #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(79, 145, 230, 0.35),
+      rgba(111, 99, 225, 0.25)
+    );
+
+  transform:
+    translateX(2px);
+}
+
+.flow-status-option.is-selected {
+  padding-right:
+    2rem;
+
+  color:
+    #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(82, 151, 239, 0.42),
+      rgba(112, 105, 231, 0.34)
+    );
+}
+
+.flow-status-option.is-selected::after {
+  content:
+    "✓";
+
+  position:
+    absolute;
+
+  right:
+    0.72rem;
+
+  color:
+    #83ddff;
+
+  font-size:
+    0.78rem;
+}
+
+@keyframes flowStatusMenuIn {
+  from {
+    opacity: 0;
+    transform:
+      translateY(-5px)
+      scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-status-options {
+    animation: none;
+  }
+
+  .section-library-flow
+  .flow-status-trigger,
+  .flow-status-option {
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   AUGUST 2026 LAYOUT FIX — FIXED SEARCH, QUIETER LIBRARY, CLEAR SCROLL FRAME
+   ========================================================================== */
+
+/* Use a restrained navy/indigo surface system. Violet stays an accent rather
+   than tinting every row, which gives the Saved stories area clearer hierarchy. */
+.section-library-flow {
+  --flow-library-border: rgba(136, 171, 235, 0.34);
+  --flow-library-border-bottom: rgba(143, 157, 232, 0.42);
+
+  background:
+    radial-gradient(
+      ellipse 900px 580px at 17% 21%,
+      rgba(75, 126, 222, 0.22) 0%,
+      rgba(75, 126, 222, 0.07) 50%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 900px 570px at 83% 22%,
+      rgba(93, 111, 214, 0.19) 0%,
+      rgba(93, 111, 214, 0.06) 52%,
+      transparent 77%
+    ),
+    radial-gradient(
+      ellipse 920px 500px at 50% 76%,
+      rgba(83, 128, 207, 0.10) 0%,
+      transparent 75%
+    ),
+    linear-gradient(
+      135deg,
+      #070b18 0%,
+      #0a1228 34%,
+      #101735 64%,
+      #080c1c 100%
+    );
+}
+
+.section-library-flow .flow-card {
+  border-color: rgba(169, 189, 239, 0.24);
+
+  background:
+    radial-gradient(
+      circle at 13% 7%,
+      rgba(255, 255, 255, 0.075),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 91% 11%,
+      rgba(105, 139, 220, 0.13),
+      transparent 36%
+    ),
+    linear-gradient(
+      138deg,
+      rgba(20, 29, 57, 0.94),
+      rgba(9, 15, 34, 0.95) 56%,
+      rgba(18, 22, 48, 0.94)
+    );
+
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.31),
+    0 10px 26px rgba(0, 0, 0, 0.18),
+    0 0 0 1px rgba(190, 205, 246, 0.045),
+    0 0 48px rgba(83, 119, 211, 0.10);
+}
+
+/* The search window has one stable footprint. Suggestions and selected-result
+   content scroll inside it instead of changing the section geometry. */
+.section-library-flow .flow-search-card {
+  width: min(100%, 620px);
+  height: 318px;
+  min-height: 318px;
+  max-height: 318px;
+  align-self: center;
+  overflow: hidden;
+}
+
+.section-library-flow .flow-search-body {
+  height: calc(100% - 42px);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.section-library-flow .flow-search-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: 0.68rem;
+  padding-right: 0.28rem;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(116, 151, 224, 0.78) rgba(255, 255, 255, 0.04);
+}
+
+.section-library-flow .flow-search-content::-webkit-scrollbar {
+  display: block;
+  width: 7px;
+}
+
+.section-library-flow .flow-search-content::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.section-library-flow .flow-search-content::-webkit-scrollbar-thumb {
+  border: 2px solid rgba(8, 14, 31, 0.72);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #79a8e8, #777fe0);
+}
+
+.section-library-flow .flow-suggestions {
+  max-height: none;
+  overflow: visible;
+  padding-right: 0;
+  scrollbar-width: auto;
+}
+
+.section-library-flow .flow-suggestions::-webkit-scrollbar {
+  display: none;
+}
+
+.section-library-flow .flow-suggestion-card {
+  border-color: rgba(155, 181, 235, 0.22);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(34, 46, 82, 0.68),
+      rgba(15, 22, 48, 0.84)
+    );
+}
+
+.section-library-flow .flow-suggestion-card:hover,
+.section-library-flow .flow-suggestion-card:focus-visible {
+  border-color: rgba(126, 178, 237, 0.56);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(43, 61, 105, 0.82),
+      rgba(19, 29, 61, 0.92)
+    );
+}
+
+.section-library-flow .flow-library-card {
+  overflow: hidden;
+  border: 1px solid rgba(154, 181, 233, 0.30);
+  border-bottom-color: rgba(143, 157, 232, 0.44);
+
+  background:
+    radial-gradient(
+      circle at 16% 3%,
+      rgba(255, 255, 255, 0.065),
+      transparent 25%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(25, 34, 66, 0.94),
+      rgba(9, 15, 34, 0.96) 58%,
+      rgba(17, 22, 48, 0.95)
+    );
+
+  box-shadow:
+    0 30px 78px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(139, 181, 236, 0.04),
+    0 0 48px rgba(79, 112, 204, 0.10),
+    inset 0 -1px 0 rgba(151, 163, 226, 0.16);
+}
+
+.section-library-flow .flow-library-viewport {
+  min-height: 190px;
+  padding: 0.3rem 0.36rem 0.48rem;
+
+  border: 1px solid rgba(129, 163, 224, 0.35);
+  border-bottom: 1px solid rgba(143, 157, 232, 0.46);
+  border-radius: 13px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(7, 13, 29, 0.54),
+      rgba(7, 11, 25, 0.82)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    inset 0 -14px 24px rgba(30, 45, 83, 0.16),
+    0 7px 22px rgba(0, 0, 0, 0.13);
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(115, 151, 221, 0.86) rgba(255, 255, 255, 0.045);
+}
+
+.section-library-flow .flow-library-viewport:focus-visible {
+  outline: 2px solid rgba(119, 180, 235, 0.82);
+  outline-offset: 3px;
+}
+
+.section-library-flow .flow-library-viewport::after {
+  background: linear-gradient(180deg, transparent, rgba(8, 12, 28, 0.86));
+}
+
+.section-library-flow .flow-library-viewport::-webkit-scrollbar {
+  width: 8px;
+}
+
+.section-library-flow .flow-library-viewport::-webkit-scrollbar-track {
+  margin-block: 6px;
+  border: 1px solid rgba(147, 171, 221, 0.07);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.section-library-flow .flow-library-viewport::-webkit-scrollbar-thumb {
+  min-height: 46px;
+  border: 2px solid rgba(8, 13, 29, 0.78);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #78a8e4, #727ed8 62%, #8177d1);
+  box-shadow: none;
+}
+
+.section-library-flow .flow-library-row {
+  border-color: rgba(151, 176, 226, 0.24);
+
+  background:
+    radial-gradient(
+      circle at 8% 8%,
+      rgba(255, 255, 255, 0.055),
+      transparent 28%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(39, 54, 94, 0.62),
+      rgba(16, 24, 50, 0.86) 52%,
+      rgba(25, 29, 62, 0.76)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 7px 18px rgba(0, 0, 0, 0.10);
+}
+
+.section-library-flow .flow-library-row:hover,
+.section-library-flow .flow-library-row:focus-within {
+  border-color: rgba(125, 175, 231, 0.44);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(48, 68, 116, 0.75),
+      rgba(20, 31, 62, 0.92) 52%,
+      rgba(30, 35, 72, 0.84)
+    );
+}
+
+@media (max-width: 980px) {
+  .section-library-flow .flow-search-card {
+    height: auto;
+    min-height: 318px;
+    max-height: none;
+  }
+}
+
+/* ========================================================================== 
+   FINAL ATMOSPHERE PASS — SECTION 3
+
+   Brighter blue/violet/pink light fields add depth without tinting the text
+   layer. Opaque navy surfaces remain behind all small copy for legibility.
+   ========================================================================== */
+
+.section-library-flow {
+  --flow-atmosphere-blue: rgba(83, 146, 255, 0.28);
+  --flow-atmosphere-violet: rgba(155, 104, 255, 0.24);
+  --flow-atmosphere-pink: rgba(241, 111, 202, 0.14);
+  --flow-atmosphere-cyan: rgba(82, 213, 255, 0.13);
+
+  background:
+    radial-gradient(
+      ellipse 920px 620px at 12% 20%,
+      var(--flow-atmosphere-blue) 0%,
+      rgba(83, 146, 255, 0.08) 48%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 880px 620px at 88% 18%,
+      var(--flow-atmosphere-violet) 0%,
+      rgba(155, 104, 255, 0.07) 50%,
+      transparent 77%
+    ),
+    radial-gradient(
+      ellipse 820px 520px at 76% 72%,
+      var(--flow-atmosphere-cyan) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 820px 470px at 22% 92%,
+      var(--flow-atmosphere-pink) 0%,
+      transparent 73%
+    ),
+    linear-gradient(
+      138deg,
+      #070b1a 0%,
+      #0c1530 34%,
+      #151a42 61%,
+      #0a1026 82%,
+      #060a18 100%
+    );
+}
+
+.section-library-flow::before {
+  width: min(66vw, 920px);
+  right: -20%;
+  top: -30%;
+  opacity: 0.88;
+  filter: blur(30px);
+  background:
+    radial-gradient(
+      circle,
+      rgba(111, 159, 255, 0.34) 0%,
+      rgba(153, 112, 255, 0.16) 38%,
+      transparent 73%
+    );
+}
+
+.section-library-flow::after {
+  width: min(58vw, 780px);
+  left: -22%;
+  bottom: -38%;
+  opacity: 0.82;
+  filter: blur(34px);
+  background:
+    radial-gradient(
+      circle,
+      rgba(238, 114, 203, 0.18) 0%,
+      rgba(93, 191, 255, 0.10) 43%,
+      transparent 74%
+    );
+}
+
+.section-library-flow .flow-grid::before,
+.section-library-flow .flow-grid::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(28px);
+}
+
+.section-library-flow .flow-grid::before {
+  width: min(760px, 52vw);
+  height: 310px;
+  right: -4%;
+  top: 4%;
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(116, 153, 255, 0.19),
+      rgba(156, 111, 255, 0.08) 48%,
+      transparent 74%
+    );
+}
+
+.section-library-flow .flow-grid::after {
+  width: min(980px, 68vw);
+  height: 360px;
+  left: 4%;
+  bottom: -5%;
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(91, 179, 255, 0.12),
+      rgba(227, 111, 211, 0.065) 52%,
+      transparent 76%
+    );
+}
+
+.section-library-flow .flow-card {
+  border-color: rgba(181, 200, 255, 0.31);
+  background:
+    radial-gradient(
+      circle at 12% 5%,
+      rgba(255, 255, 255, 0.105),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 92% 8%,
+      rgba(119, 158, 255, 0.18),
+      transparent 38%
+    ),
+    linear-gradient(
+      140deg,
+      rgba(27, 37, 76, 0.96),
+      rgba(10, 17, 39, 0.97) 55%,
+      rgba(29, 22, 61, 0.95)
+    );
+  box-shadow:
+    0 30px 78px rgba(0, 0, 0, 0.34),
+    0 0 0 1px rgba(203, 214, 255, 0.055),
+    0 0 58px rgba(94, 137, 255, 0.13),
+    0 0 84px rgba(183, 105, 255, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(22px) saturate(1.18);
+  -webkit-backdrop-filter: blur(22px) saturate(1.18);
+}
+
+.section-library-flow .flow-search-card::after,
+.section-library-flow .flow-library-card::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  z-index: 4;
+  height: 2px;
+  pointer-events: none;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(91, 215, 255, 0.86) 18%,
+      rgba(112, 141, 255, 0.98) 45%,
+      rgba(174, 112, 255, 0.92) 70%,
+      rgba(239, 119, 208, 0.68) 84%,
+      transparent
+    );
+  box-shadow:
+    0 0 14px rgba(108, 157, 255, 0.52),
+    0 0 32px rgba(177, 107, 255, 0.20);
+}
+
+.section-library-flow .flow-search-input-row,
+.section-library-flow .flow-library-viewport {
+  border-color: rgba(148, 184, 244, 0.42);
+  background:
+    radial-gradient(
+      circle at 14% 10%,
+      rgba(255, 255, 255, 0.045),
+      transparent 32%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(16, 27, 58, 0.92),
+      rgba(7, 13, 31, 0.96)
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    inset 0 -1px 0 rgba(133, 161, 231, 0.14),
+    0 12px 30px rgba(0, 0, 0, 0.16);
+}
+
+.section-library-flow .flow-library-empty {
+  border-color: rgba(148, 181, 241, 0.30);
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(101, 166, 255, 0.12),
+      rgba(158, 112, 255, 0.055) 38%,
+      transparent 68%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(17, 27, 58, 0.72),
+      rgba(7, 13, 30, 0.86)
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 -20px 38px rgba(75, 104, 181, 0.08);
+}
+
+.section-library-flow .flow-empty-content {
+  position: relative;
+  isolation: isolate;
+  padding: 1.1rem 1.35rem;
+}
+
+.section-library-flow .flow-empty-content::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  z-index: -1;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      rgba(94, 189, 255, 0.15),
+      rgba(159, 111, 255, 0.07) 45%,
+      transparent 72%
+    );
+  filter: blur(10px);
+  transform: translate(-50%, -50%);
+}
+
+.section-library-flow .flow-empty-content i {
+  color: #82ddff;
+  text-shadow:
+    0 0 16px rgba(104, 205, 255, 0.46),
+    0 0 32px rgba(142, 112, 255, 0.22);
+}
+
+.section-library-flow .flow-library-row {
+  border-color: rgba(160, 188, 242, 0.29);
+  background:
+    radial-gradient(
+      circle at 8% 8%,
+      rgba(255, 255, 255, 0.07),
+      transparent 30%
+    ),
+    linear-gradient(
+      136deg,
+      rgba(43, 61, 108, 0.72),
+      rgba(16, 25, 54, 0.91) 52%,
+      rgba(34, 30, 75, 0.82)
+    );
+  box-shadow:
+    inset 3px 0 0 rgba(104, 183, 255, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 9px 22px rgba(0, 0, 0, 0.13);
+}
+
+.section-library-flow .flow-library-row:hover,
+.section-library-flow .flow-library-row:focus-within {
+  border-color: rgba(139, 191, 247, 0.54);
+  box-shadow:
+    inset 3px 0 0 rgba(115, 214, 255, 0.66),
+    0 12px 28px rgba(0, 0, 0, 0.18),
+    0 0 30px rgba(99, 151, 255, 0.10);
+}
+
+@media (prefers-contrast: more) {
+  .section-library-flow .flow-card,
+  .section-library-flow .flow-library-viewport,
+  .section-library-flow .flow-library-row {
+    border-color: rgba(213, 224, 255, 0.58);
+  }
+}
+
+/* ========================================================================== 
+   FINAL LIBRARY HEIGHT FIX
+
+   The Saved Stories card stays the same height after titles are added.
+   Exactly two 76px rows fit in the viewport; a third row creates the internal
+   scrollbar instead of increasing the section height.
+   ========================================================================== */
+
+@media (min-width: 1200px) and (min-height: 700px) {
+  .section-library-flow .flow-library-card {
+    height: 400px !important;
+    min-height: 400px !important;
+    max-height: 400px !important;
+  }
+
+  .section-library-flow .flow-library-body {
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .section-library-flow .flow-library-viewport {
+    height: 190px !important;
+    min-height: 190px !important;
+    max-height: 190px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-gutter: auto !important;
+  }
+
+  .section-library-flow .flow-library-list {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Do not reserve a scrollbar channel until a third row creates overflow. */
+  .section-library-flow
+  .flow-library-viewport:not(.is-scrollable)::-webkit-scrollbar {
+    width: 0;
+  }
+
+  .section-library-flow
+  .flow-library-viewport.is-scrollable::-webkit-scrollbar {
+    width: 10px;
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1199px) and (min-height: 700px) {
+  .section-library-flow .flow-library-card {
+    height: 428px !important;
+    min-height: 428px !important;
+    max-height: 428px !important;
+  }
+
+  .section-library-flow .flow-library-viewport {
+    height: 190px !important;
+    min-height: 190px !important;
+    max-height: 190px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-gutter: auto !important;
+  }
+}
+
+
+/* ========================================================================== 
+   EXACT TWO-ROW LIBRARY VIEWPORT
+
+   Two saved titles remain fully visible. The third title turns on the internal
+   scrollbar; zero, one, or two titles never reserve a scrollbar channel.
+   ========================================================================== */
+
+.section-library-flow .flow-library-viewport:not(.is-scrollable) {
+  overflow-y: hidden !important;
+  scrollbar-width: none !important;
+}
+
+.section-library-flow
+.flow-library-viewport:not(.is-scrollable)::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.section-library-flow .flow-library-viewport.is-scrollable {
+  overflow-y: auto !important;
+  scrollbar-width: thin !important;
+}
+
+.section-library-flow
+.flow-library-viewport.is-scrollable::-webkit-scrollbar {
+  width: 10px !important;
+}

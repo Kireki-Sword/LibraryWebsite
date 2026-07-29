@@ -1,0 +1,937 @@
+/* ========================================================================== 
+   INKWELL — ONE MASTER PINNED HOME-PAGE JOURNEY (V6)
+
+   Import this file LAST, after section-1.css through section-4.css.
+   It coordinates the fixed viewport and only overrides layout while the
+   desktop master journey is active.
+   ========================================================================== */
+
+:root {
+  --journey-nav-height: 64px;
+  --journey-stage-height: calc(100svh - var(--journey-nav-height));
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+.home-journey-shell,
+.home-journey-stage {
+  position: relative;
+  width: 100%;
+}
+
+body.journey-preparing {
+  overflow-x: clip;
+  overflow-y: hidden;
+}
+
+body.journey-ready {
+  overflow-x: clip;
+}
+
+body:is(.journey-preparing, .journey-ready) nav {
+  z-index: 10000 !important;
+}
+
+body:is(.journey-preparing, .journey-ready) .home-journey-shell {
+  height: var(--journey-stage-height);
+  min-height: 636px;
+  margin: 0;
+  padding: 0;
+  isolation: isolate;
+}
+
+body:is(.journey-preparing, .journey-ready) .home-journey-stage {
+  height: 100%;
+  min-height: inherit;
+  overflow: hidden;
+  isolation: isolate;
+  background: #070a18;
+}
+
+body:is(.journey-preparing, .journey-ready)
+.home-journey-stage > section {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  will-change: opacity, transform;
+}
+
+body.journey-preparing .home-journey-stage > section {
+  opacity: 0;
+  visibility: hidden;
+}
+
+body.journey-preparing .home-journey-stage > .hero {
+  z-index: 5;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+body.journey-preparing:not(.journey-hero-mounted) .hero-left > *,
+body.journey-preparing:not(.journey-hero-mounted) .hero-right {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+body:is(.journey-preparing, .journey-ready) .hero-animate-up,
+body:is(.journey-preparing, .journey-ready) .hero-animate-right {
+  animation: none !important;
+}
+
+body.journey-ready
+.home-journey-stage > .journey-scene.is-journey-active {
+  pointer-events: auto;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 1
+   -------------------------------------------------------------------------- */
+
+body:is(.journey-preparing, .journey-ready)
+.home-journey-stage > .hero {
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+body:is(.journey-preparing, .journey-ready)
+.hero-left.hero-exiting,
+body:is(.journey-preparing, .journey-ready)
+.hero-right.hero-exiting {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 2
+
+   JavaScript measures the actual stage and persistent card and writes the
+   --s2-managed-* variables. Evidence is kept in a dedicated upper zone and
+   the persistent card is kept in a dedicated lower zone, so the two cannot
+   overlap on common 700–1000px desktop heights.
+   -------------------------------------------------------------------------- */
+
+body:is(.journey-preparing, .journey-ready)
+#section-2-empty-shelf {
+  --s2-managed-evidence-top: 8px;
+  --s2-managed-evidence-height: 438px;
+  --s2-managed-quote-top: 4px;
+  --s2-managed-quote-height: 430px;
+  --s2-managed-thought-top: 8px;
+  --s2-managed-thought-height: 438px;
+
+  padding:
+    clamp(1.7rem, 3.8vh, 3rem)
+    max(1.5rem, calc((100vw - 1220px) / 2 + 1.5rem))
+    clamp(0.65rem, 1.2vh, 1rem) !important;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-2-empty-shelf .section-2-header {
+  margin-bottom: clamp(0.8rem, 1.45vh, 1.25rem);
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-2-empty-shelf .section-2-header .section-label {
+  margin-bottom: 0.58rem;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-2-empty-shelf .section-2-header h2 {
+  font-size: clamp(2.65rem, 4.55vw, 4.3rem);
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-2-empty-shelf .section-2-header p {
+  margin-top: clamp(0.48rem, 0.9vh, 0.72rem);
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-2-empty-shelf .empty-shelf-scroll,
+body:is(.journey-preparing, .journey-ready)
+#section-2-empty-shelf.is-js-ready .stage-viewport {
+  height: 100%;
+  min-height: 100%;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-2-empty-shelf.is-js-ready .scroll-stage {
+  top: var(--s2-managed-evidence-top) !important;
+  height: var(--s2-managed-evidence-height) !important;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-2-empty-shelf.is-js-ready
+.scroll-stage[data-stage="quotes-fall"] {
+  top: var(--s2-managed-quote-top) !important;
+  height: var(--s2-managed-quote-height) !important;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-2-empty-shelf.is-js-ready
+.scroll-stage[data-stage="thoughts-appear"] {
+  top: var(--s2-managed-thought-top) !important;
+  height: var(--s2-managed-thought-height) !important;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-2-empty-shelf.is-js-ready .falling-quotes {
+  height: 100% !important;
+  max-height: none !important;
+  font-size: clamp(0.79rem, 0.16vw + 0.72rem, 0.9rem);
+  line-height: 1.34;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-2-empty-shelf.is-js-ready .moving-moments,
+body:is(.journey-preparing, .journey-ready)
+#section-2-empty-shelf.is-js-ready .character-cloud,
+body:is(.journey-preparing, .journey-ready)
+#section-2-empty-shelf.is-js-ready .notes-cloud {
+  max-height: 100%;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-2-empty-shelf.is-js-ready .thoughts-cloud {
+  width: min(940px, 82vw);
+  min-height: 0;
+  height: 100%;
+  padding: clamp(1.25rem, 1.8vw, 1.75rem);
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-2-empty-shelf .card-wrap {
+  transform-origin: center bottom;
+}
+
+body.journey-ready .depth-button-proxy {
+  z-index: 9500;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 3
+
+   Section 3 already has a natural IntersectionObserver entrance. During the
+   master journey GSAP owns the entrance, so the natural CSS motion state must
+   not keep the copy parent at opacity: 0.
+   -------------------------------------------------------------------------- */
+
+body:is(.journey-preparing, .journey-ready)
+#section-3-library-flow {
+  height: 100% !important;
+  min-height: 0 !important;
+  padding:
+    clamp(1.2rem, 2.6vh, 2.25rem)
+    clamp(1.25rem, 4.25vw, 4.75rem)
+    clamp(0.9rem, 1.9vh, 1.6rem) !important;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-3-library-flow .flow-grid {
+  height: 100%;
+  min-height: 0;
+  grid-template-rows:
+    minmax(245px, 0.84fr)
+    minmax(300px, 1fr);
+  row-gap: clamp(0.85rem, 1.55vh, 1.35rem);
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-3-library-flow.flow-motion-ready [data-flow-motion],
+body:is(.journey-preparing, .journey-ready)
+#section-3-library-flow.flow-motion-ready [data-flow-motion-item] {
+  transition: none !important;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-3-library-flow.flow-motion-ready [data-flow-motion] {
+  opacity: 1;
+  transform: none;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-3-library-flow .flow-copy-card,
+body:is(.journey-preparing, .journey-ready)
+#section-3-library-flow .flow-search-card,
+body:is(.journey-preparing, .journey-ready)
+#section-3-library-flow .flow-library-card {
+  min-height: 0;
+  will-change: opacity, transform;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-3-library-flow .flow-library-card,
+body:is(.journey-preparing, .journey-ready)
+#section-3-library-flow .flow-library-body,
+body:is(.journey-preparing, .journey-ready)
+#section-3-library-flow .flow-library-viewport {
+  min-height: 0;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 4
+
+   The top shared card is intentionally a little wider and is docked higher.
+   JavaScript calculates --s4-intro-top, --s4-compare-top and
+   --s4-compare-scale from the real content height.
+   -------------------------------------------------------------------------- */
+
+body:is(.journey-preparing, .journey-ready) #section-4,
+body:is(.journey-preparing, .journey-ready) #section-4 .s4-stage {
+  width: 100%;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-4 .s4-shared-card-wrap {
+  width: min(760px, calc(100vw - 44px));
+  transform-origin: top center;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-4 .s4-shared-card {
+  min-height: 170px;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-4 .s4-card-cover {
+  width: 96px;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-4 .s4-content-intro {
+  width: min(760px, calc(100vw - 44px));
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-4 .s4-content-intro p {
+  margin-top: 0.18rem;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-4 .s4-compare-stage {
+  width: min(1320px, calc(100vw - 34px));
+  scale: var(--s4-compare-scale, 1);
+  transform-origin: top center;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-4 .s4-reader-side {
+  padding: 7px;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 5
+
+   Section 5 is the fifth scene in the same pinned stage. Its own script
+   publishes a paused child timeline; it must not create a second pin while
+   the desktop master journey is active.
+   -------------------------------------------------------------------------- */
+
+body:is(.journey-preparing, .journey-ready) #section-5-social,
+body:is(.journey-preparing, .journey-ready)
+#section-5-social .social-cinema__pin {
+  width: 100%;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-5-social .social-cinema__layout {
+  width: min(1420px, calc(100vw - 72px));
+  height: 100%;
+  min-height: 0;
+  padding: clamp(1.25rem, 2.8vh, 2.4rem) 0;
+}
+
+body:is(.journey-preparing, .journey-ready)
+#section-5-social .social-cinema__viewport {
+  height: min(700px, calc(100% - 20px));
+  min-height: 0;
+}
+
+/* --------------------------------------------------------------------------
+   NATURAL FALLBACK
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1099px), (max-height: 699px) {
+  .home-journey-shell,
+  .home-journey-stage {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-journey-shell,
+  .home-journey-stage {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+}
+
+/* ========================================================================== 
+   FINAL SECTION 2 + SECTION 4 MANAGED-LAYOUT CORRECTIONS
+
+   This file is loaded after the section styles, so these rules are the single
+   authoritative desktop overrides for the pinned home journey.
+   ========================================================================== */
+
+@media
+  (min-width: 1100px)
+  and (min-height: 700px)
+  and (prefers-reduced-motion: no-preference) {
+
+  /* Section 2 opening: lower the persistent Vagabond card without using a
+     transform, because GSAP owns transform during the timeline. */
+  body:is(.journey-preparing, .journey-ready)
+  #section-2-empty-shelf .section-2-header {
+    margin-bottom: clamp(1.45rem, 2.7vh, 2.15rem) !important;
+  }
+
+  body:is(.journey-preparing, .journey-ready)
+  #section-2-empty-shelf .card-wrap {
+    position: relative;
+    top: clamp(72px, 8vh, 92px);
+  }
+
+  /* Section 2 quotes: keep the whole composition centered and let
+     section-2.css own the text sizing and per-card row distribution. */
+  body:is(.journey-preparing, .journey-ready)
+  #section-2-empty-shelf.is-js-ready
+  .scroll-stage[data-stage="quotes-fall"] {
+    left: 50% !important;
+    width: min(1500px, calc(100vw - 88px)) !important;
+    max-width: 1500px !important;
+    transform: translateX(-50%) !important;
+  }
+
+  body:is(.journey-preparing, .journey-ready)
+  #section-2-empty-shelf.is-js-ready .falling-quotes {
+    width: 100% !important;
+    max-width: none !important;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  /* Section 4 ending: widen the comparison canvas. The active layer is
+     remeasured by section-4.js, so the final cards keep their intended size. */
+  body:is(.journey-preparing, .journey-ready)
+  #section-4 .s4-compare-stage {
+    width: min(1450px, calc(100vw - 64px));
+  }
+}
+
+
+/* ========================================================================== 
+   FINAL MANAGED-JOURNEY SECTION 3 SIZE FIX
+
+   homeScroll.css loads after section-3.css, so the fixed library row must also
+   be declared here. This prevents the master grid from stretching the Saved
+   Stories card when a third or fourth title is rendered.
+   ========================================================================== */
+
+@media (min-width: 1200px) and (min-height: 700px) {
+  body:is(.journey-preparing, .journey-ready)
+  #section-3-library-flow .flow-grid {
+    grid-template-rows:
+      minmax(245px, 1fr)
+      400px !important;
+  }
+
+  body:is(.journey-preparing, .journey-ready)
+  #section-3-library-flow .flow-library-card {
+    height: 400px !important;
+    min-height: 400px !important;
+    max-height: 400px !important;
+  }
+
+  body:is(.journey-preparing, .journey-ready)
+  #section-3-library-flow .flow-library-viewport {
+    height: 190px !important;
+    min-height: 190px !important;
+    max-height: 190px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1199px) and (min-height: 700px) {
+  body:is(.journey-preparing, .journey-ready)
+  #section-3-library-flow .flow-grid {
+    grid-template-rows:
+      minmax(245px, 1fr)
+      428px !important;
+  }
+
+  body:is(.journey-preparing, .journey-ready)
+  #section-3-library-flow .flow-library-card {
+    height: 428px !important;
+    min-height: 428px !important;
+    max-height: 428px !important;
+  }
+}
+
+
+/* Keep the slightly taller Saved Stories card higher in the pinned frame. */
+@media (min-width: 1101px) and (min-height: 700px) {
+  body:is(.journey-preparing, .journey-ready)
+  #section-3-library-flow .flow-grid {
+    row-gap: clamp(0.68rem, 1.05vh, 0.95rem) !important;
+  }
+
+  body:is(.journey-preparing, .journey-ready)
+  #section-3-library-flow .flow-library-viewport:not(.is-scrollable) {
+    overflow-y: hidden !important;
+    scrollbar-width: none !important;
+  }
+
+  body:is(.journey-preparing, .journey-ready)
+  #section-3-library-flow
+  .flow-library-viewport:not(.is-scrollable)::-webkit-scrollbar {
+    width: 0 !important;
+  }
+
+  body:is(.journey-preparing, .journey-ready)
+  #section-3-library-flow .flow-library-viewport.is-scrollable {
+    overflow-y: auto !important;
+    scrollbar-width: thin !important;
+  }
+}
+/* ========================================================================== 
+   INKWELL CHAPTER INDEX — COMPACT SECTION NAVIGATION (V12)
+
+   A transparent chapter index with five evenly-spaced stops. The 44px button
+   hit areas remain generous, while the visible dots and line stay subtle.
+   ========================================================================== */
+
+.journey-section-rail {
+  --journey-progress: 0;
+
+  position: fixed !important;
+  top: calc(50% + (var(--journey-nav-height, 64px) / 2)) !important;
+  right: clamp(10px, 1.15vw, 20px) !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: 9700 !important;
+
+  display: block !important;
+  width: 48px !important;
+  height: clamp(244px, 35vh, 292px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(10px, -50%);
+  transition:
+    opacity 180ms ease,
+    visibility 180ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.journey-ready.journey-section-rail-ready.journey-section-rail-in-range .journey-section-rail {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+
+.journey-section-rail__surface {
+  position: relative;
+  width: 48px;
+  height: 100%;
+  padding: 20px 0;
+  background: transparent;
+}
+
+.journey-section-rail__track,
+.journey-section-rail__progress,
+.journey-section-rail__stops {
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 50%;
+}
+
+.journey-section-rail__track,
+.journey-section-rail__progress {
+  width: 1px;
+  margin-left: -0.5px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.journey-section-rail__track {
+  background: rgba(186, 197, 235, 0.2);
+}
+
+.journey-section-rail__progress {
+  z-index: 1;
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(
+    180deg,
+    rgba(142, 227, 255, 0.95),
+    rgba(130, 151, 255, 0.92) 55%,
+    rgba(179, 146, 255, 0.9)
+  );
+  box-shadow: 0 0 10px rgba(121, 217, 255, 0.28);
+  transform: scaleY(var(--journey-progress));
+  transform-origin: center top;
+  will-change: transform;
+}
+
+.journey-section-rail__stops {
+  z-index: 2;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.journey-section-rail__stop {
+  position: absolute;
+  top: calc(var(--journey-stop-progress, 0) * 100%);
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.journey-section-rail__button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  color: #f7f4ff;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.journey-section-rail__button::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  background: transparent;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.journey-section-rail__button:hover::before,
+.journey-section-rail__button:focus-visible::before {
+  border-color: rgba(168, 190, 255, 0.24);
+  background: rgba(11, 17, 39, 0.34);
+}
+
+.journey-section-rail__button:focus-visible {
+  outline: 2px solid #aee9ff;
+  outline-offset: 1px;
+}
+
+.journey-section-rail__dot {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(207, 216, 255, 0.54);
+  border-radius: 999px;
+  background: #0b1128;
+  box-shadow: 0 0 0 3px rgba(5, 8, 20, 0.72);
+  transition:
+    width 190ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 190ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 190ms ease;
+}
+
+.journey-section-rail__dot-core {
+  width: 2px;
+  height: 2px;
+  border-radius: inherit;
+  background: rgba(230, 235, 255, 0.66);
+}
+
+.journey-section-rail__button.is-reached .journey-section-rail__dot {
+  border-color: rgba(142, 227, 255, 0.74);
+  background: rgba(91, 115, 218, 0.46);
+}
+
+.journey-section-rail__button.is-current .journey-section-rail__dot {
+  width: 14px;
+  height: 14px;
+  border-color: rgba(229, 244, 255, 0.96);
+  background: #8ddfff;
+  box-shadow:
+    0 0 0 3px rgba(5, 9, 22, 0.86),
+    0 0 0 5px rgba(128, 163, 255, 0.14),
+    0 0 15px rgba(121, 217, 255, 0.48);
+}
+
+.journey-section-rail__button.is-current .journey-section-rail__dot-core {
+  width: 4px;
+  height: 4px;
+  background: #ffffff;
+}
+
+.journey-section-rail__label {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 6px);
+  z-index: 4;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  width: max-content;
+  min-width: 160px;
+  max-width: min(216px, calc(100vw - 88px));
+  padding: 0.58rem 0.68rem;
+  border: 1px solid rgba(185, 198, 255, 0.24);
+  border-radius: 12px;
+  color: #f7f4ff;
+  background: rgba(8, 12, 29, 0.92);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(7px, -50%) scale(0.98);
+  transform-origin: right center;
+  transition:
+    opacity 140ms ease,
+    visibility 140ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.journey-section-rail__button:hover .journey-section-rail__label,
+.journey-section-rail__button:focus-visible .journey-section-rail__label {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%) scale(1);
+}
+
+.journey-section-rail__number {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(151, 177, 255, 0.26);
+  border-radius: 8px;
+  color: #cceeff;
+  background: rgba(112, 139, 255, 0.1);
+  font: 850 0.62rem/1 var(--font-body, system-ui, sans-serif);
+  letter-spacing: 0.08em;
+}
+
+.journey-section-rail__copy {
+  display: grid;
+  gap: 0.16rem;
+  min-width: 0;
+  text-align: left;
+}
+
+.journey-section-rail__copy small {
+  color: #aeb9df;
+  font: 780 0.58rem/1.1 var(--font-body, system-ui, sans-serif);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.journey-section-rail__copy strong {
+  color: #f8f5ff;
+  font: 760 0.84rem/1.15 var(--font-display, Georgia, serif);
+}
+
+.journey-section-rail__status {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  border: 0 !important;
+}
+
+body.journey-scene-transitioning .home-journey-stage {
+  pointer-events: none !important;
+}
+
+/*
+ * A dedicated curtain hides the instantaneous playhead jump used by the
+ * chapter buttons. Because it sits above every scene, Sections 2 and 3 never
+ * flash during a direct Section 1 -> 4 navigation.
+ */
+.journey-jump-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 20000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 72% 58% at 50% 46%,
+      rgba(87, 108, 205, 0.22),
+      transparent 72%
+    ),
+    linear-gradient(
+      115deg,
+      #090d21 0%,
+      #11183a 48%,
+      #07101f 100%
+    );
+  will-change: opacity;
+}
+
+body.journey-scene-transitioning .journey-jump-curtain {
+  visibility: visible;
+}
+
+@media (max-width: 1250px) {
+  .journey-section-rail {
+    right: 6px !important;
+  }
+}
+
+@media (max-width: 1099px), (max-height: 699px) {
+  .journey-section-rail {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-section-rail,
+  .journey-section-rail *,
+  .journey-section-rail *::before,
+  .journey-section-rail *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .journey-section-rail__track {
+    background: CanvasText;
+  }
+
+  .journey-section-rail__progress,
+  .journey-section-rail__dot-core {
+    background: Highlight;
+  }
+
+  .journey-section-rail__dot,
+  .journey-section-rail__button.is-current .journey-section-rail__dot {
+    border-color: CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  .journey-section-rail__button:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* ========================================================================== 
+   CHAPTER BUTTONS — PLAY THE REAL SECTION ENTRANCE (V13)
+
+   The short curtain is only used while the playhead is repositioned to the
+   start of the selected hand-off. It then clears before the real adjacent
+   section transition plays, so intermediate sections never flash and the
+   destination never appears as a static frame.
+   ========================================================================== */
+
+body.journey-section-entrance-playing .journey-section-rail__button {
+  pointer-events: none;
+}
+
+body.journey-section-entrance-playing .journey-section-rail__button.is-current {
+  pointer-events: auto;
+}
+
+/* ========================================================================== 
+   CHAPTER BUTTON TRANSITION — EMPTY STAGE, REAL DESTINATION ENTRANCE (V16)
+
+   The overlay contains no replacement cards or decorative section symbols.
+   It briefly creates an empty stage while the master timeline is repositioned,
+   then fades away as the selected section's real opening elements animate in.
+   ========================================================================== */
+
+.journey-jump-curtain {
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse 78% 62% at 50% 44%,
+      rgba(85, 103, 183, 0.11),
+      transparent 70%
+    ),
+    #070a18;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-jump-curtain {
+    background: #070a18;
+  }
+}
+
+/* ========================================================================== 
+   HOME JOURNEY V19 — SCENE HIT / FOCUS ISOLATION
+   The active-scene class is the only source of pointer ownership. This also
+   overrides stale inline pointer-events values left by direct chapter jumps.
+   ========================================================================== */
+
+body.journey-ready .home-journey-stage > .journey-scene,
+body.journey-ready .home-journey-stage > .journey-scene[aria-hidden="true"],
+body.journey-ready .home-journey-stage > .journey-scene[inert] {
+  pointer-events: none !important;
+}
+
+body.journey-ready .home-journey-stage > .journey-scene.is-journey-active,
+body.journey-ready .home-journey-stage > .journey-scene.is-journey-active[aria-hidden="false"] {
+  pointer-events: auto !important;
+}
+
+body.journey-scene-transitioning .home-journey-stage,
+body.journey-scene-transitioning .home-journey-stage > .journey-scene {
+  pointer-events: none !important;
+}

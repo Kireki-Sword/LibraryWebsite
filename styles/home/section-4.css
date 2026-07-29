@@ -1,0 +1,6816 @@
+/* ==========================================================================
+   SECTION 4 — SAME STORY, DIFFERENT SOULS
+   Complete replacement stylesheet.
+   ========================================================================== */
+
+.section-cover-rain {
+  --s4-nav-height: 58px;
+  --s4-card-width: min(700px, calc(100vw - 56px));
+  --s4-layout-width: min(1280px, calc(100vw - 64px));
+  --s4-intro-top: 205px;
+  --s4-compare-top: 252px;
+
+  --s4-text-primary: #f5f1ff;
+  --s4-text-secondary: #c9cde2;
+  --s4-text-muted: #8f96b3;
+  --s4-text-subtle: #626c8b;
+  --s4-border: rgba(170, 183, 255, 0.18);
+  --s4-border-strong: rgba(198, 207, 255, 0.5);
+  --s4-purple: #9b7cff;
+  --s4-blue: #718cff;
+  --s4-cyan: #78d8ff;
+  --s4-gold: #c8a46b;
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100svh;
+
+  overflow: hidden;
+
+  color: var(--s4-text-primary);
+
+  background:
+    radial-gradient(
+      circle at 50% 8%,
+      rgba(89, 101, 205, 0.2),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 16% 54%,
+      rgba(124, 90, 196, 0.13),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 84% 56%,
+      rgba(80, 132, 210, 0.11),
+      transparent 38%
+    ),
+    linear-gradient(
+      180deg,
+      #080b18,
+      #121934 46%,
+      #070b17
+    );
+}
+
+.section-cover-rain *,
+.section-cover-rain *::before,
+.section-cover-rain *::after {
+  box-sizing: border-box;
+}
+
+.section-cover-rain::before,
+.section-cover-rain::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.section-cover-rain::before {
+  z-index: 0;
+
+  opacity: 0.18;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.024) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px
+    );
+
+  background-size: 44px 44px;
+
+  -webkit-mask-image:
+    radial-gradient(
+      circle at 50% 35%,
+      #000,
+      transparent 78%
+    );
+
+  mask-image:
+    radial-gradient(
+      circle at 50% 35%,
+      #000,
+      transparent 78%
+    );
+}
+
+.section-cover-rain::after {
+  z-index: 0;
+
+  opacity: 0.07;
+
+  background-image:
+    radial-gradient(
+      rgba(255, 255, 255, 0.14) 0.65px,
+      transparent 0.65px
+    );
+
+  background-size: 4px 4px;
+}
+
+.section-cover-rain > * {
+  position: relative;
+  z-index: 1;
+}
+
+.s4-status {
+  position: absolute !important;
+
+  width: 1px !important;
+  height: 1px !important;
+
+  padding: 0 !important;
+  margin: -1px !important;
+
+  overflow: hidden !important;
+  white-space: nowrap !important;
+
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+
+  border: 0 !important;
+}
+
+
+/* ==========================================================================
+   STAGE
+   ========================================================================== */
+
+.s4-stage {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  height: 100svh;
+  min-height: 760px;
+
+  overflow: hidden;
+}
+
+.s4-section-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.5rem;
+
+  color: #b9c2ff;
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size:
+    clamp(0.62rem, 0.72vw, 0.75rem);
+
+  font-weight: 850;
+  line-height: 1;
+
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.s4-section-label::before {
+  content: "";
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 999px;
+
+  background: var(--s4-cyan);
+
+  box-shadow:
+    0 0 18px rgba(120, 216, 255, 0.7),
+    0 0 34px rgba(113, 140, 255, 0.32);
+}
+
+
+/* ==========================================================================
+   COVER IMAGE SHELLS
+   ========================================================================== */
+
+[data-cover-shell],
+.s4-cover-handoff {
+  position: relative;
+
+  overflow: hidden;
+
+  margin: 0;
+
+  background:
+    radial-gradient(
+      circle at 28% 18%,
+      rgba(255, 255, 255, 0.17),
+      transparent 30%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(124, 140, 255, 0.42),
+      rgba(155, 124, 255, 0.16)
+    );
+}
+
+[data-cover-shell] > img,
+.s4-cover-handoff > img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center top;
+
+  color: transparent;
+  font-size: 0;
+}
+
+[data-cover-shell] > img[hidden],
+.s4-cover-handoff > img[hidden],
+.s4-cover-fallback[hidden] {
+  display: none !important;
+}
+
+.s4-cover-fallback {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0.7rem;
+
+  color: rgba(255, 255, 255, 0.96);
+
+  font-family:
+    var(--font-display, Georgia, serif);
+
+  font-size:
+    clamp(0.64rem, 0.85vw, 0.92rem);
+
+  font-weight: 800;
+  line-height: 1.05;
+
+  text-align: center;
+
+  background:
+    radial-gradient(
+      circle at 30% 18%,
+      rgba(255, 255, 255, 0.22),
+      transparent 30%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(124, 140, 255, 0.66),
+      rgba(155, 124, 255, 0.3),
+      rgba(5, 6, 17, 0.96)
+    );
+}
+
+
+/* ==========================================================================
+   OPENING COPY
+   ========================================================================== */
+
+.s4-cinematic-copy {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+  z-index: 6;
+
+  width: min(760px, 72vw);
+
+  text-align: center;
+
+  transform:
+    translate(-50%, -50%);
+
+  will-change:
+    transform,
+    opacity;
+}
+
+.s4-cinematic-copy h2 {
+  margin:
+    0.9rem 0 0;
+
+  color: var(--s4-text-primary);
+
+  font-family:
+    var(--font-display, Georgia, serif);
+
+  font-size:
+    clamp(4rem, 8vw, 8.5rem);
+
+  font-weight: 800;
+  line-height: 0.87;
+
+  letter-spacing: -0.07em;
+
+  text-shadow:
+    0 28px 75px rgba(0, 0, 0, 0.55),
+    0 0 48px rgba(124, 140, 255, 0.16);
+}
+
+.s4-cinematic-copy h2 span {
+  display: block;
+
+  color: #e7ebff;
+}
+
+.s4-cinematic-copy p {
+  width: min(560px, 94%);
+
+  margin:
+    1.1rem auto 0;
+
+  color: var(--s4-text-muted);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size:
+    clamp(0.86rem, 1vw, 1rem);
+
+  font-weight: 650;
+  line-height: 1.65;
+}
+
+.s4-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 0.55rem;
+
+  margin-top: 1.55rem;
+
+  color: rgba(203, 208, 231, 0.72);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.s4-scroll-cue::before {
+  content: "";
+
+  width: 1px;
+  height: 26px;
+
+  background:
+    linear-gradient(
+      transparent,
+      rgba(184, 192, 255, 0.85)
+    );
+}
+
+
+/* ==========================================================================
+   COVER RAIN
+   ========================================================================== */
+
+.s4-rain-lane {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+
+  width:
+    clamp(270px, 23vw, 410px);
+
+  pointer-events: none;
+}
+
+.s4-rain-lane-left {
+  left:
+    clamp(8px, 1.6vw, 28px);
+}
+
+.s4-rain-lane-right {
+  right:
+    clamp(8px, 1.6vw, 28px);
+}
+
+.s4-rain-item {
+  position: absolute;
+  top: 0;
+
+  width:
+    var(--s4-rain-width, 100px);
+
+  max-width: 108px;
+
+  aspect-ratio: 2 / 3;
+
+  opacity: 0;
+  visibility: hidden;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.12);
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.46),
+    0 0 24px rgba(124, 140, 255, 0.1);
+
+  transform-origin: center;
+
+  will-change:
+    transform,
+    opacity;
+}
+
+.s4-rain-item::after,
+.s4-card-cover::after,
+.s4-cover-handoff::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      130deg,
+      rgba(255, 255, 255, 0.12),
+      transparent 26%,
+      transparent 72%,
+      rgba(255, 255, 255, 0.05)
+    );
+}
+
+.s4-rain-item.is-chosen-story {
+  z-index: 30 !important;
+}
+
+.s4-selection-copy {
+  position: absolute;
+
+  left: 50%;
+
+  top:
+    calc(
+      50% +
+      clamp(142px, 19vw, 205px)
+    );
+
+  z-index: 32;
+
+  display: grid;
+
+  gap: 0.28rem;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  text-align: center;
+
+  transform:
+    translateX(-50%);
+
+  will-change:
+    transform,
+    opacity;
+}
+
+.s4-selection-copy span {
+  color: var(--s4-text-muted);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.61rem;
+  font-weight: 850;
+
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.s4-selection-copy strong {
+  color: #f0d6a3;
+
+  font-family:
+    var(--font-display, Georgia, serif);
+
+  font-size:
+    clamp(1rem, 1.4vw, 1.35rem);
+}
+
+
+/* ==========================================================================
+   COVER HANDOFF
+   ========================================================================== */
+
+.s4-cover-handoff {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+  z-index: 42;
+
+  width: 100px;
+
+  aspect-ratio: 2 / 3;
+
+  margin: 0;
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+
+  border:
+    1px solid rgba(225, 229, 255, 0.78);
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 30px 74px rgba(0, 0, 0, 0.58),
+    0 0 58px rgba(155, 124, 255, 0.34),
+    0 0 0 2px rgba(255, 255, 255, 0.08);
+
+  transform-origin: center;
+
+  will-change:
+    transform,
+    width,
+    height,
+    opacity;
+}
+
+
+/* ==========================================================================
+   SHARED STORY CARD
+   ========================================================================== */
+
+.s4-shared-card-wrap {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+  z-index: 20;
+
+  width:
+    var(--s4-card-width);
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transform: none;
+
+  transform-origin:
+    center top;
+
+  will-change:
+    top,
+    transform,
+    opacity;
+}
+
+.s4-shared-card {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 164px;
+
+  margin: 0;
+
+  padding:
+    11px 13px;
+
+  display: grid;
+
+  grid-template-columns:
+    92px
+    minmax(0, 1fr)
+    auto;
+
+  grid-template-areas:
+    "cover info score"
+    "cover meta score"
+    "cover layers layers";
+
+  grid-template-rows:
+    minmax(42px, 1fr)
+    auto
+    auto;
+
+  column-gap: 0.85rem;
+  row-gap: 0.22rem;
+
+  align-items: center;
+
+  overflow: hidden;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.25);
+
+  border-radius: 19px;
+
+  background:
+    radial-gradient(
+      circle at 76% 48%,
+      rgba(124, 140, 255, 0.16),
+      transparent 38%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(18, 25, 49, 0.99),
+      rgba(8, 13, 28, 0.99)
+    );
+
+  box-shadow:
+    0 34px 82px rgba(0, 0, 0, 0.5),
+    0 0 52px rgba(124, 140, 255, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 240ms ease,
+    background 220ms ease;
+}
+
+.s4-shared-card::before,
+.s4-profile-card::before,
+.s4-evidence-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: -70%;
+  left: -58%;
+  z-index: 0;
+
+  width: 38%;
+  height: 250%;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      105deg,
+      transparent,
+      rgba(255, 255, 255, 0.11),
+      transparent
+    );
+
+  transform:
+    rotate(10deg);
+
+  transition:
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+
+.s4-shared-card:hover::before,
+.s4-shared-card:focus-visible::before,
+.s4-profile-card:hover::before,
+.s4-profile-card:focus-visible::before,
+.s4-evidence-card:hover::before,
+.s4-evidence-card:focus-within::before {
+  opacity: 1;
+
+  transform:
+    translateX(480%)
+    rotate(10deg);
+}
+
+.s4-shared-card:hover,
+.s4-shared-card:focus-visible {
+  transform:
+    translateY(-3px);
+
+  border-color:
+    rgba(205, 213, 255, 0.58);
+
+  background:
+    radial-gradient(
+      circle at 76% 48%,
+      rgba(124, 140, 255, 0.22),
+      transparent 40%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(23, 31, 59, 0.99),
+      rgba(9, 14, 30, 0.99)
+    );
+
+  box-shadow:
+    0 42px 100px rgba(0, 0, 0, 0.58),
+    0 0 66px rgba(124, 140, 255, 0.19),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+.s4-shared-card:focus-visible,
+.s4-card-score:focus-visible,
+.s4-layer-button:focus-visible,
+.s4-profile-card:focus-visible,
+.s4-compare-both:focus-visible,
+.s4-detail-button:focus-visible,
+.s4-detail-close:focus-visible {
+  outline:
+    2px solid rgba(190, 200, 255, 0.72);
+
+  outline-offset: 4px;
+}
+
+.s4-card-cover,
+.s4-card-info,
+.s4-card-score,
+.s4-card-meta,
+.s4-card-layers {
+  position: relative;
+  z-index: 1;
+}
+
+.s4-card-cover {
+  grid-area: cover;
+
+  width: 92px;
+
+  aspect-ratio: 2 / 3;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.24);
+
+  border-radius: 13px;
+
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease;
+}
+
+.s4-shared-card:hover
+.s4-card-cover {
+  transform:
+    translateY(-2px)
+    rotate(-1deg);
+
+  box-shadow:
+    0 22px 44px rgba(0, 0, 0, 0.48),
+    0 0 26px rgba(124, 140, 255, 0.13);
+}
+
+.s4-card-info {
+  grid-area: info;
+
+  align-self: end;
+
+  min-width: 0;
+
+  display: grid;
+
+  gap: 0.14rem;
+}
+
+.s4-card-eyebrow {
+  color:
+    rgba(184, 192, 255, 0.7);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.5rem;
+  font-weight: 900;
+
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.s4-card-info h3 {
+  margin: 0;
+
+  overflow: hidden;
+
+  color: var(--s4-text-primary);
+
+  font-family:
+    var(--font-display, Georgia, serif);
+
+  font-size:
+    clamp(1.55rem, 2vw, 2rem);
+
+  line-height: 0.98;
+
+  letter-spacing: -0.05em;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.s4-card-info p {
+  margin:
+    0.08rem 0 0;
+
+  color: var(--s4-text-secondary);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.s4-card-score {
+  grid-area: score;
+  grid-row: 1 / 3;
+
+  align-self: center;
+  justify-self: end;
+
+  min-width: 82px;
+  height: 39px;
+
+  padding:
+    0 0.76rem;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--s4-text-primary);
+
+  border:
+    1px solid rgba(184, 192, 255, 0.34);
+
+  border-radius: 999px;
+
+  background:
+    rgba(124, 140, 255, 0.13);
+
+  cursor: default;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.s4-card-score:hover {
+  border-color:
+    rgba(205, 213, 255, 0.56);
+
+  background:
+    rgba(124, 140, 255, 0.2);
+
+  box-shadow:
+    0 0 34px rgba(124, 140, 255, 0.18);
+}
+
+.s4-card-score span {
+  font-family:
+    var(--font-display, Georgia, serif);
+
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.s4-card-score::after {
+  content:
+    attr(data-score-tooltip);
+
+  position: absolute;
+
+  right:
+    calc(100% + 10px);
+
+  top: 50%;
+
+  width:
+    min(300px, 32vw);
+
+  padding:
+    0.68rem 0.72rem;
+
+  color: var(--s4-text-secondary);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.46;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.34);
+
+  border-radius: 13px;
+
+  background:
+    rgba(9, 14, 29, 0.98);
+
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.42);
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform:
+    translateY(-50%)
+    translateX(6px);
+
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.s4-card-score:hover::after,
+.s4-card-score:focus-visible::after {
+  opacity: 1;
+
+  transform:
+    translateY(-50%)
+    translateX(0);
+}
+
+.s4-card-meta {
+  grid-area: meta;
+
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 0.3rem;
+
+  margin-top: 0.3rem;
+}
+
+.s4-card-meta span,
+.s4-layer-button {
+  min-height: 25px;
+
+  padding:
+    0 0.58rem;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--s4-text-secondary);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.59rem;
+  font-weight: 820;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.27);
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(124, 140, 255, 0.16),
+      rgba(124, 140, 255, 0.08)
+    );
+}
+
+.s4-card-layers {
+  grid-area: layers;
+
+  width: 100%;
+
+  margin-top: 0.22rem;
+  padding-top: 0.32rem;
+
+  border-top:
+    1px solid rgba(184, 192, 255, 0.14);
+}
+
+.s4-layers-label {
+  display: block;
+
+  margin-bottom: 0.26rem;
+
+  color: var(--s4-text-muted);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.5rem;
+  font-weight: 850;
+
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.s4-layer-buttons {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 0.3rem;
+}
+
+.s4-layer-button {
+  cursor: pointer;
+
+  transition:
+    transform 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.s4-layer-button:hover,
+.s4-layer-button.is-active {
+  color: var(--s4-text-primary);
+
+  border-color:
+    rgba(184, 192, 255, 0.52);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(124, 140, 255, 0.29),
+      rgba(124, 140, 255, 0.14)
+    );
+
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.26),
+    0 0 24px rgba(124, 140, 255, 0.13);
+
+  transform:
+    translateY(-1px);
+}
+
+.s4-layer-button.is-empty,
+.s4-layer-button:disabled {
+  color:
+    rgba(143, 152, 184, 0.34);
+
+  border-color:
+    rgba(143, 152, 184, 0.1);
+
+  background:
+    rgba(255, 255, 255, 0.02);
+
+  box-shadow: none;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+
+/* ==========================================================================
+   FINAL CONTENT INTRO
+   ========================================================================== */
+
+.s4-content-intro {
+  position: absolute;
+
+  left: 50%;
+
+  top:
+    var(--s4-intro-top);
+
+  z-index: 15;
+
+  width:
+    min(700px, calc(100vw - 48px));
+
+  margin: 0;
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+
+  text-align: center;
+
+  transform:
+    translateX(-50%);
+}
+
+.s4-content-intro
+.s4-section-label {
+  font-size: 0.53rem;
+}
+
+.s4-content-intro p {
+  margin:
+    0.26rem 0 0;
+
+  color: var(--s4-text-muted);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.66rem;
+  line-height: 1.35;
+}
+
+
+/* ==========================================================================
+   COMPARISON LAYOUT
+   This layout is never scaled down by JavaScript.
+   ========================================================================== */
+
+.s4-compare-stage {
+  position: absolute;
+
+  left: 50%;
+
+  top:
+    var(--s4-compare-top);
+
+  z-index: 14;
+
+  width:
+    var(--s4-layout-width);
+
+  margin: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    52px
+    minmax(0, 1fr);
+
+  gap: 13px;
+
+  align-items: start;
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transform:
+    translateX(-50%);
+
+  transform-origin:
+    top center;
+
+  will-change:
+    transform,
+    opacity;
+
+  transition:
+    grid-template-columns
+    320ms
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.s4-compare-stage[data-focus="left"] {
+  grid-template-columns:
+    minmax(0, 1.18fr)
+    52px
+    minmax(260px, 0.82fr);
+}
+
+.s4-compare-stage[data-focus="right"] {
+  grid-template-columns:
+    minmax(260px, 0.82fr)
+    52px
+    minmax(0, 1.18fr);
+}
+
+.s4-reader-side {
+  position: relative;
+
+  align-self: start;
+
+  width: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  height: auto;
+
+  padding: 9px;
+
+  overflow: visible;
+
+  border:
+    1px solid rgba(176, 188, 255, 0.13);
+
+  border-radius: 17px;
+
+  background:
+    radial-gradient(
+      circle at 16% 4%,
+      rgba(124, 140, 255, 0.09),
+      transparent 34%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(10, 15, 32, 0.82),
+      rgba(5, 9, 21, 0.68)
+    );
+
+  box-shadow:
+    0 20px 52px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+  transition:
+    opacity 260ms ease,
+    filter 260ms ease,
+    transform 260ms ease,
+    border-color 260ms ease;
+}
+
+.s4-reader-side-right {
+  background:
+    radial-gradient(
+      circle at 84% 4%,
+      rgba(95, 187, 230, 0.08),
+      transparent 34%
+    ),
+    linear-gradient(
+      205deg,
+      rgba(10, 15, 32, 0.82),
+      rgba(5, 9, 21, 0.68)
+    );
+}
+
+.s4-compare-stage[data-focus="left"]
+.s4-reader-side-right,
+.s4-compare-stage[data-focus="right"]
+.s4-reader-side-left {
+  opacity: 0.46;
+
+  filter:
+    saturate(0.72);
+
+  transform:
+    scale(0.992);
+}
+
+.s4-compare-stage[data-focus="left"]
+.s4-reader-side-right
+.s4-reader-content,
+.s4-compare-stage[data-focus="right"]
+.s4-reader-side-left
+.s4-reader-content {
+  pointer-events: none;
+}
+
+
+/* ==========================================================================
+   PROFILE CARDS
+   ========================================================================== */
+
+.s4-profile-card {
+  position: relative;
+
+  width: 100%;
+  min-height: 54px;
+
+  padding:
+    6px 8px;
+
+  display: grid;
+
+  grid-template-columns:
+    40px
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap: 0.58rem;
+
+  overflow: hidden;
+
+  color: var(--s4-text-secondary);
+
+  text-align: left;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.18);
+
+  border-radius: 14px;
+
+  background:
+    radial-gradient(
+      circle at 16% 10%,
+      rgba(255, 255, 255, 0.06),
+      transparent 28%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(18, 24, 46, 0.92),
+      rgba(8, 12, 27, 0.88)
+    );
+
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  cursor: pointer;
+
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.s4-profile-card:hover,
+.s4-profile-card[aria-pressed="true"] {
+  transform:
+    translateY(-2px);
+
+  border-color:
+    rgba(190, 200, 255, 0.5);
+
+  background:
+    radial-gradient(
+      circle at 16% 10%,
+      rgba(255, 255, 255, 0.09),
+      transparent 28%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(27, 35, 66, 0.98),
+      rgba(10, 15, 32, 0.95)
+    );
+
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.34),
+    0 0 26px rgba(124, 140, 255, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.s4-profile-avatar {
+  position: relative;
+  z-index: 1;
+
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+
+  color: #ffffff;
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.7rem;
+  font-weight: 900;
+
+  border:
+    1px solid rgba(190, 200, 255, 0.25);
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(155, 124, 255, 0.9),
+      rgba(109, 139, 255, 0.72)
+    );
+
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+.s4-reader-side-right
+.s4-profile-avatar {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(116, 215, 255, 0.82),
+      rgba(109, 139, 255, 0.72)
+    );
+}
+
+.s4-profile-card:hover
+.s4-profile-avatar,
+.s4-profile-card[aria-pressed="true"]
+.s4-profile-avatar {
+  transform:
+    rotate(-2deg)
+    scale(1.05);
+
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.32),
+    0 0 22px rgba(124, 140, 255, 0.2);
+}
+
+.s4-profile-avatar img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.s4-profile-avatar img[hidden] {
+  display: none;
+}
+
+.s4-profile-text,
+.s4-profile-command {
+  position: relative;
+  z-index: 1;
+}
+
+.s4-profile-text {
+  min-width: 0;
+}
+
+.s4-profile-text strong,
+.s4-profile-text small {
+  display: block;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+.s4-profile-text strong {
+  color: var(--s4-text-primary);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.76rem;
+  font-weight: 900;
+
+  white-space: nowrap;
+}
+
+.s4-profile-text small {
+  margin-top: 0.12rem;
+
+  color: var(--s4-text-muted);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.57rem;
+  line-height: 1.25;
+}
+
+.s4-profile-command {
+  padding:
+    0.28rem 0.5rem;
+
+  color: var(--s4-text-subtle);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.44rem;
+  font-weight: 900;
+
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.18);
+
+  border-radius: 999px;
+}
+
+.s4-profile-card[aria-pressed="true"]
+.s4-profile-command {
+  color: #ffffff;
+
+  border-color:
+    rgba(190, 200, 255, 0.4);
+
+  background:
+    rgba(124, 140, 255, 0.16);
+}
+
+
+/* ==========================================================================
+   COMPARE DIVIDER
+   ========================================================================== */
+
+.s4-compare-divider {
+  align-self: stretch;
+
+  height: 100%;
+
+  display: grid;
+
+  grid-template-rows:
+    minmax(34px, 1fr)
+    auto
+    minmax(34px, 1fr);
+
+  justify-items: center;
+
+  gap: 0.4rem;
+}
+
+.s4-divider-line {
+  width: 1px;
+  min-height: 70px;
+
+  background:
+    linear-gradient(
+      transparent,
+      rgba(184, 192, 255, 0.26),
+      rgba(200, 164, 107, 0.28),
+      rgba(184, 192, 255, 0.26),
+      transparent
+    );
+}
+
+.s4-compare-both {
+  width: 48px;
+  min-height: 48px;
+
+  padding: 0.4rem;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--s4-text-secondary);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.47rem;
+  font-weight: 900;
+  line-height: 1.05;
+
+  letter-spacing: 0.03em;
+
+  text-align: center;
+  text-transform: uppercase;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.3);
+
+  border-radius: 999px;
+
+  background:
+    rgba(124, 140, 255, 0.08);
+
+  cursor: pointer;
+
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.s4-compare-both:hover,
+.s4-compare-both[aria-pressed="true"] {
+  color: #ffffff;
+
+  border-color:
+    rgba(190, 200, 255, 0.46);
+
+  background:
+    rgba(124, 140, 255, 0.16);
+
+  box-shadow:
+    0 0 22px rgba(124, 140, 255, 0.14);
+
+  transform:
+    scale(1.04);
+}
+
+
+/* ==========================================================================
+   READER CONTENT
+   ========================================================================== */
+
+.s4-reader-content {
+  min-height: 0;
+
+  margin-top: 0.58rem;
+}
+
+.s4-evidence-header {
+  margin-bottom: 0.58rem;
+
+  padding:
+    0 0.08rem 0.48rem;
+
+  border-bottom:
+    1px solid rgba(184, 192, 255, 0.1);
+}
+
+.s4-evidence-header span,
+.s4-card-theme,
+.s4-character-rank,
+.s4-detail-eyebrow {
+  color:
+    rgba(184, 192, 255, 0.72);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.5rem;
+  font-weight: 900;
+  line-height: 1;
+
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.s4-evidence-header h4 {
+  margin:
+    0.28rem 0 0;
+
+  color: var(--s4-text-primary);
+
+  font-family:
+    var(--font-display, Georgia, serif);
+
+  font-size:
+    clamp(1rem, 1.25vw, 1.25rem);
+
+  font-weight: 700;
+  line-height: 1.05;
+
+  letter-spacing: -0.035em;
+}
+
+.s4-quote-grid,
+.s4-character-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+
+  align-items: stretch;
+}
+
+.s4-evidence-card {
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  border:
+    1px solid var(--s4-border);
+
+  border-radius: 15px;
+
+  background:
+    radial-gradient(
+      circle at 90% 8%,
+      rgba(124, 140, 255, 0.07),
+      transparent 30%
+    ),
+    linear-gradient(
+      165deg,
+      rgba(15, 21, 41, 0.99),
+      rgba(7, 12, 27, 0.99)
+    );
+
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.32),
+    0 0 24px rgba(124, 140, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.s4-evidence-card:hover,
+.s4-evidence-card:focus-within {
+  z-index: 2;
+
+  transform:
+    translateY(-2px);
+
+  border-color:
+    rgba(190, 200, 255, 0.46);
+
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.41),
+    0 0 34px rgba(124, 140, 255, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+
+/* ==========================================================================
+   QUOTES
+   Full quote text is visible. Nothing is line-clamped.
+   ========================================================================== */
+
+.s4-quote-card {
+  min-height: 174px;
+
+  padding:
+    15px 17px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.s4-quote-card.is-featured {
+  grid-column:
+    1 / -1;
+
+  min-height: 238px;
+}
+
+.s4-quote-card blockquote {
+  position: relative;
+  z-index: 1;
+
+  margin:
+    0.56rem 0 0;
+
+  overflow: visible;
+
+  color: var(--s4-text-primary);
+
+  font-family:
+    var(--font-display, Georgia, serif);
+
+  font-weight: 700;
+
+  text-wrap: pretty;
+}
+
+.s4-quote-card blockquote p {
+  margin: 0;
+}
+
+.s4-quote-card blockquote p + p {
+  margin-top: 0.28rem;
+}
+
+.s4-quote-card.quote-long
+blockquote {
+  font-size:
+    clamp(0.82rem, 0.78vw, 0.91rem);
+
+  line-height: 1.34;
+}
+
+.s4-quote-card.quote-medium
+blockquote {
+  font-size:
+    clamp(0.88rem, 0.86vw, 0.98rem);
+
+  line-height: 1.36;
+}
+
+.s4-quote-card.quote-short
+blockquote {
+  font-size:
+    clamp(1.12rem, 1.22vw, 1.3rem);
+
+  line-height: 1.24;
+}
+
+.s4-quote-card cite {
+  position: relative;
+  z-index: 1;
+
+  margin-top: 0.54rem;
+
+  color: var(--s4-text-secondary);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.65rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.s4-card-actions {
+  position: relative;
+  z-index: 2;
+
+  margin-top: auto;
+  padding-top: 0.5rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.s4-detail-button {
+  min-height: 28px;
+
+  padding:
+    0 0.68rem;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.3rem;
+
+  color: var(--s4-text-primary);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.56rem;
+  font-weight: 850;
+
+  border:
+    1px solid rgba(190, 200, 255, 0.34);
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(124, 140, 255, 0.24),
+      rgba(124, 140, 255, 0.11)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  cursor: pointer;
+
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.s4-detail-button::after {
+  content: "↗";
+
+  font-size: 0.62rem;
+}
+
+.s4-detail-button:hover {
+  transform:
+    translateY(-1px);
+
+  border-color:
+    rgba(205, 213, 255, 0.58);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(124, 140, 255, 0.34),
+      rgba(124, 140, 255, 0.17)
+    );
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.23),
+    0 0 22px rgba(124, 140, 255, 0.11);
+}
+
+
+/* ==========================================================================
+   CHARACTERS
+   ========================================================================== */
+
+.s4-character-card {
+  min-height: 174px;
+
+  padding: 11px;
+
+  display: grid;
+
+  grid-template-columns:
+    76px
+    minmax(0, 1fr);
+
+  gap: 0.68rem;
+
+  align-items: stretch;
+}
+
+.s4-character-card.is-featured {
+  grid-column:
+    1 / -1;
+
+  min-height: 226px;
+
+  grid-template-columns:
+    110px
+    minmax(0, 1fr);
+}
+
+.s4-character-portrait {
+  position: relative;
+  z-index: 1;
+
+  min-height: 0;
+
+  margin: 0;
+
+  overflow: hidden;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.19);
+
+  border-radius: 12px;
+
+  background:
+    rgba(124, 140, 255, 0.08);
+}
+
+.s4-character-portrait img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.s4-character-card:hover
+.s4-character-portrait img {
+  transform:
+    scale(1.045);
+}
+
+.s4-character-rank-badge {
+  position: absolute;
+
+  left: 0.45rem;
+  bottom: 0.45rem;
+
+  padding:
+    0.24rem 0.4rem;
+
+  color: #ffffff;
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.52rem;
+  font-weight: 900;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.22);
+
+  border-radius: 999px;
+
+  background:
+    rgba(7, 11, 24, 0.82);
+
+  backdrop-filter:
+    blur(10px);
+}
+
+.s4-character-copy {
+  position: relative;
+  z-index: 1;
+
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.s4-character-copy h5 {
+  margin:
+    0.36rem 0 0;
+
+  color: var(--s4-text-primary);
+
+  font-family:
+    var(--font-display, Georgia, serif);
+
+  font-size:
+    clamp(1rem, 1.28vw, 1.26rem);
+
+  font-weight: 760;
+  line-height: 1.04;
+
+  letter-spacing: -0.035em;
+}
+
+.s4-character-copy p {
+  margin:
+    0.46rem 0 0;
+
+  color: var(--s4-text-secondary);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.64rem;
+  line-height: 1.48;
+}
+
+
+/* ==========================================================================
+   THOUGHTS
+   ========================================================================== */
+
+.s4-thought-card {
+  width: 100%;
+  min-height: 300px;
+
+  padding:
+    1.05rem 1.15rem;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.s4-thought-card h4 {
+  position: relative;
+  z-index: 1;
+
+  max-width: 28ch;
+
+  margin:
+    0.5rem 0 0;
+
+  color: var(--s4-text-primary);
+
+  font-family:
+    var(--font-display, Georgia, serif);
+
+  font-size:
+    clamp(1.2rem, 1.55vw, 1.52rem);
+
+  font-weight: 700;
+  line-height: 1.1;
+
+  letter-spacing: -0.04em;
+}
+
+.s4-thought-copy {
+  position: relative;
+  z-index: 1;
+
+  margin-top: 0.78rem;
+}
+
+.s4-thought-copy p {
+  max-width: 72ch;
+
+  margin: 0;
+
+  color: var(--s4-text-secondary);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.72rem;
+  line-height: 1.66;
+}
+
+
+/* ==========================================================================
+   CENTERED DETAIL DIALOG
+   Uses inset: 0 and margin: auto.
+   There is no left/top/inset conflict.
+   ========================================================================== */
+
+.s4-detail-dialog {
+  position: fixed;
+
+  inset: 0;
+
+  width:
+    min(760px, calc(100vw - 32px));
+
+  max-width: 760px;
+
+  max-height:
+    min(80svh, 720px);
+
+  margin: auto;
+  padding: 0;
+
+  overflow: hidden;
+
+  color: var(--s4-text-primary);
+
+  border:
+    1px solid rgba(204, 212, 255, 0.3);
+
+  border-radius: 23px;
+
+  background: transparent;
+
+  box-shadow:
+    0 42px 120px rgba(0, 0, 0, 0.72),
+    0 0 80px rgba(124, 140, 255, 0.18);
+}
+
+.s4-detail-dialog:not([open]) {
+  display: none;
+}
+
+.s4-detail-dialog::backdrop {
+  background:
+    rgba(2, 5, 14, 0.72);
+
+  backdrop-filter:
+    blur(14px)
+    saturate(0.78);
+}
+
+.s4-detail-dialog[open] {
+  animation:
+    s4-dialog-in
+    250ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+@keyframes s4-dialog-in {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(18px)
+      scale(0.965);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+.s4-detail-window {
+  overflow: hidden;
+
+  border-radius: inherit;
+
+  background:
+    radial-gradient(
+      circle at 80% 8%,
+      rgba(124, 140, 255, 0.16),
+      transparent 32%
+    ),
+    linear-gradient(
+      160deg,
+      rgba(18, 24, 45, 0.995),
+      rgba(7, 11, 25, 0.995)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.s4-detail-toolbar {
+  min-height: 52px;
+
+  padding:
+    0 14px;
+
+  display: grid;
+
+  grid-template-columns:
+    1fr
+    auto
+    1fr;
+
+  align-items: center;
+
+  gap: 1rem;
+
+  border-bottom:
+    1px solid rgba(184, 192, 255, 0.14);
+
+  background:
+    rgba(255, 255, 255, 0.025);
+}
+
+.s4-window-dots {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+}
+
+.s4-window-dots span {
+  width: 11px;
+  height: 11px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(255, 255, 255, 0.18);
+}
+
+.s4-window-dots span:nth-child(1) {
+  background: #ff605c;
+}
+
+.s4-window-dots span:nth-child(2) {
+  background: #ffbd44;
+}
+
+.s4-window-dots span:nth-child(3) {
+  background: #00ca4e;
+}
+
+.s4-detail-toolbar-title {
+  color: var(--s4-text-muted);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.64rem;
+  font-weight: 800;
+
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.s4-detail-close {
+  justify-self: end;
+
+  width: 31px;
+  height: 31px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--s4-text-secondary);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 1.25rem;
+  line-height: 1;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.18);
+
+  border-radius: 999px;
+
+  background:
+    rgba(255, 255, 255, 0.035);
+
+  cursor: pointer;
+
+  transition:
+    transform 180ms ease,
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.s4-detail-close:hover {
+  color: #ffffff;
+
+  border-color:
+    rgba(205, 213, 255, 0.46);
+
+  background:
+    rgba(124, 140, 255, 0.16);
+
+  transform:
+    rotate(4deg)
+    scale(1.05);
+}
+
+.s4-detail-scroll {
+  max-height:
+    calc(
+      min(80svh, 720px) -
+      52px
+    );
+
+  padding:
+    clamp(1.25rem, 3vw, 2rem);
+
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    rgba(137, 151, 224, 0.42)
+    transparent;
+}
+
+.s4-detail-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.s4-detail-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+
+  background:
+    rgba(137, 151, 224, 0.35);
+}
+
+.s4-detail-dialog h3 {
+  margin:
+    0.5rem 0 0;
+
+  color: var(--s4-text-primary);
+
+  font-family:
+    var(--font-display, Georgia, serif);
+
+  font-size:
+    clamp(1.65rem, 4vw, 2.7rem);
+
+  font-weight: 760;
+  line-height: 1.02;
+
+  letter-spacing: -0.045em;
+}
+
+.s4-detail-body {
+  margin-top: 1.2rem;
+
+  color: var(--s4-text-secondary);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.92rem;
+  line-height: 1.72;
+}
+
+.s4-detail-body p {
+  margin: 0;
+}
+
+.s4-detail-body p + p {
+  margin-top: 0.95rem;
+}
+
+.s4-detail-character {
+  display: grid;
+
+  grid-template-columns:
+    minmax(145px, 200px)
+    minmax(0, 1fr);
+
+  gap: 1.25rem;
+
+  align-items: start;
+}
+
+.s4-detail-character figure {
+  margin: 0;
+
+  overflow: hidden;
+
+  aspect-ratio: 3 / 4;
+
+  border:
+    1px solid rgba(184, 192, 255, 0.22);
+
+  border-radius: 17px;
+
+  background:
+    rgba(124, 140, 255, 0.08);
+}
+
+.s4-detail-character img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+.s4-detail-character h4 {
+  margin: 0;
+
+  color: var(--s4-text-primary);
+
+  font-family:
+    var(--font-display, Georgia, serif);
+
+  font-size:
+    clamp(1.35rem, 2.4vw, 1.9rem);
+
+  line-height: 1.08;
+}
+
+.s4-detail-character-copy p {
+  margin-top: 0.75rem;
+}
+
+
+/* ==========================================================================
+   ERROR
+   ========================================================================== */
+
+.s4-empty {
+  position: absolute !important;
+
+  inset: 0;
+  z-index: 50 !important;
+
+  place-content: center;
+
+  padding: 2rem;
+
+  text-align: center;
+
+  background:
+    rgba(5, 6, 17, 0.97);
+}
+
+.s4-empty:not([hidden]) {
+  display: grid;
+}
+
+.s4-empty h3 {
+  margin:
+    0.9rem 0 0;
+
+  color: var(--s4-text-primary);
+
+  font-family:
+    var(--font-display, Georgia, serif);
+
+  font-size:
+    clamp(2rem, 5vw, 4rem);
+
+  line-height: 1;
+}
+
+.s4-empty p {
+  max-width: 620px;
+
+  margin:
+    1rem auto 0;
+
+  color: var(--s4-text-muted);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  line-height: 1.6;
+}
+
+
+/* ==========================================================================
+   STATIC AND RESPONSIVE FALLBACK
+   ========================================================================== */
+
+.section-cover-rain.is-static {
+  overflow: visible;
+}
+
+.section-cover-rain.is-static
+.s4-stage {
+  height: auto;
+  min-height: 100svh;
+
+  padding:
+    calc(var(--s4-nav-height) + 14px)
+    0
+    42px;
+
+  overflow: visible;
+}
+
+.section-cover-rain.is-static
+.s4-rain-lane,
+.section-cover-rain.is-static
+.s4-cinematic-copy,
+.section-cover-rain.is-static
+.s4-selection-copy,
+.section-cover-rain.is-static
+.s4-cover-handoff {
+  display: none;
+}
+
+.section-cover-rain.is-static
+.s4-shared-card-wrap,
+.section-cover-rain.is-static
+.s4-content-intro,
+.section-cover-rain.is-static
+.s4-compare-stage {
+  position: relative;
+
+  left: auto;
+  top: auto;
+
+  width:
+    min(1280px, calc(100vw - 28px));
+
+  margin-inline: auto;
+
+  opacity: 1;
+  visibility: visible;
+
+  pointer-events: auto;
+
+  transform:
+    none !important;
+}
+
+.section-cover-rain.is-static
+.s4-shared-card-wrap {
+  width:
+    min(700px, calc(100vw - 28px));
+}
+
+.section-cover-rain.is-static
+.s4-card-cover {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.section-cover-rain.is-static
+.s4-content-intro {
+  margin-top: 0.72rem;
+}
+
+.section-cover-rain.is-static
+.s4-compare-stage {
+  margin-top: 0.82rem;
+}
+
+.section-cover-rain.is-static
+.s4-card-layers {
+  height: auto !important;
+
+  margin-top:
+    0.22rem !important;
+
+  padding-top:
+    0.32rem !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+@media (max-width: 1099px), (max-height: 759px) {
+  .section-cover-rain {
+    overflow: visible;
+  }
+
+  .s4-stage {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .s4-compare-stage,
+  .s4-compare-stage[data-focus="left"],
+  .s4-compare-stage[data-focus="right"] {
+    grid-template-columns: 1fr;
+
+    align-items: stretch;
+  }
+
+  .s4-compare-divider {
+    min-height: 0;
+    height: auto;
+
+    grid-template-columns:
+      1fr
+      auto
+      1fr;
+
+    grid-template-rows: auto;
+
+    align-items: center;
+  }
+
+  .s4-divider-line {
+    width: 100%;
+    height: 1px;
+    min-height: 0;
+
+    background:
+      linear-gradient(
+        90deg,
+        transparent,
+        rgba(184, 192, 255, 0.26),
+        rgba(200, 164, 107, 0.28),
+        rgba(184, 192, 255, 0.26),
+        transparent
+      );
+  }
+}
+
+@media (max-width: 680px) {
+  .section-cover-rain {
+    --s4-nav-height: 56px;
+
+    --s4-card-width:
+      calc(100vw - 24px);
+
+    --s4-layout-width:
+      calc(100vw - 24px);
+  }
+
+  .s4-cinematic-copy {
+    width:
+      min(92vw, 520px);
+  }
+
+  .s4-cinematic-copy h2 {
+    font-size:
+      clamp(3.2rem, 16vw, 5.5rem);
+  }
+
+  .s4-rain-lane {
+    width: 39vw;
+  }
+
+  .s4-rain-item {
+    width:
+      min(
+        var(--s4-rain-width, 84px),
+        88px
+      );
+  }
+
+  .s4-shared-card {
+    min-height: 0;
+
+    padding: 0.8rem;
+
+    grid-template-columns:
+      82px
+      minmax(0, 1fr);
+
+    grid-template-areas:
+      "cover info"
+      "cover score"
+      "meta meta"
+      "layers layers";
+
+    grid-template-rows:
+      auto
+      auto
+      auto
+      auto;
+  }
+
+  .s4-card-cover {
+    width: 82px;
+  }
+
+  .s4-card-score {
+    grid-row: auto;
+
+    justify-self: start;
+  }
+
+  .s4-card-score::after {
+    display: none;
+  }
+
+  .s4-card-info h3 {
+    font-size:
+      clamp(1.35rem, 8vw, 1.9rem);
+  }
+
+  .s4-layer-buttons {
+    display: grid;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .s4-layer-button {
+    width: 100%;
+
+    padding-inline: 0.4rem;
+  }
+
+  .s4-profile-card {
+    grid-template-columns:
+      40px
+      minmax(0, 1fr);
+  }
+
+  .s4-profile-command {
+    display: none;
+  }
+
+  .s4-quote-grid,
+  .s4-character-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .s4-quote-card.is-featured,
+  .s4-character-card.is-featured {
+    grid-column: auto;
+  }
+
+  .s4-quote-card,
+  .s4-quote-card.is-featured {
+    min-height: 0;
+
+    padding: 1rem;
+  }
+
+  .s4-quote-card.quote-long
+  blockquote,
+  .s4-quote-card.quote-medium
+  blockquote {
+    font-size: 0.94rem;
+  }
+
+  .s4-character-card,
+  .s4-character-card.is-featured {
+    min-height: 210px;
+
+    grid-template-columns:
+      86px
+      minmax(0, 1fr);
+  }
+
+  .s4-thought-card {
+    min-height: 0;
+
+    padding: 1rem;
+  }
+
+  .s4-thought-card h4,
+  .s4-thought-copy p {
+    max-width: none;
+  }
+
+  .s4-detail-dialog {
+    width:
+      calc(100vw - 18px);
+
+    max-height: 88svh;
+
+    border-radius: 20px;
+  }
+
+  .s4-detail-scroll {
+    max-height:
+      calc(88svh - 52px);
+
+    padding: 1.1rem;
+  }
+
+  .s4-detail-character {
+    grid-template-columns: 1fr;
+  }
+
+  .s4-detail-character figure {
+    width:
+      min(205px, 70%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-cover-rain *,
+  .section-cover-rain *::before,
+  .section-cover-rain *::after {
+    animation-duration:
+      0.001ms !important;
+
+    animation-iteration-count:
+      1 !important;
+
+    transition-duration:
+      0.001ms !important;
+  }
+
+  .s4-shared-card::before,
+  .s4-profile-card::before,
+  .s4-evidence-card::before {
+    display: none !important;
+  }
+
+  .s4-shared-card:hover,
+  .s4-profile-card:hover,
+  .s4-evidence-card:hover,
+  .s4-character-card:hover
+  .s4-character-portrait img {
+    transform:
+      none !important;
+  }
+}
+
+
+/* ==========================================================================
+   QUOTE CARDS — AUTOMATIC TEXT FITTING
+   ========================================================================== */
+
+/*
+ * Both reader panels stretch to the height of the taller panel.
+ * This keeps the left and right sides visually aligned without scrollbars.
+ */
+
+.s4-compare-stage {
+  align-items: stretch;
+}
+
+.s4-reader-side {
+  height: 100%;
+  max-height: none;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: visible;
+}
+
+.s4-reader-content {
+  flex: 1;
+
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+ * Every side uses the same structure:
+ *
+ * ┌──────────────────────────────┐
+ * │ Featured quote               │
+ * ├──────────────┬───────────────┤
+ * │ Quote 02     │ Quote 03      │
+ * └──────────────┴───────────────┘
+ */
+
+.s4-quote-grid {
+  flex: 1;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  grid-template-rows:
+    minmax(205px, auto)
+    minmax(218px, auto);
+
+  gap: 10px;
+
+  align-items: stretch;
+}
+
+.s4-quote-card {
+  min-width: 0;
+  min-height: 218px;
+  height: 100%;
+
+  padding:
+    16px 17px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+.s4-quote-card.is-featured {
+  grid-column:
+    1 / -1;
+
+  min-height: 205px;
+}
+
+/*
+ * Quote text is always fully visible.
+ * No line clamping is used.
+ */
+
+.s4-quote-card blockquote,
+.s4-quote-card.is-featured blockquote,
+.s4-quote-card:not(.is-featured) blockquote {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+
+  margin:
+    0.56rem 0 0;
+
+  overflow: visible;
+
+  color: var(--s4-text-primary);
+
+  font-family:
+    var(--font-display, Georgia, serif);
+
+  font-weight: 700;
+
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: initial;
+
+  line-clamp: unset;
+}
+
+.s4-quote-card blockquote p {
+  margin: 0;
+}
+
+.s4-quote-card blockquote p + p {
+  margin-top: 0.28rem;
+}
+
+/*
+ * JavaScript assigns one of these classes by counting the words.
+ *
+ * This means replacing a short quote with a long quote no longer leaves
+ * the old large-font styling attached to it.
+ */
+
+/* More than 75 words. */
+
+.s4-quote-card.quote-fit--very-long {
+  padding:
+    14px 16px;
+}
+
+.s4-quote-card.quote-fit--very-long
+blockquote {
+  font-size:
+    clamp(0.77rem, 0.69vw, 0.84rem);
+
+  line-height: 1.3;
+}
+
+/* Between 51 and 75 words. */
+
+.s4-quote-card.quote-fit--long
+blockquote {
+  font-size:
+    clamp(0.84rem, 0.77vw, 0.92rem);
+
+  line-height: 1.33;
+}
+
+/* Between 29 and 50 words. */
+
+.s4-quote-card.quote-fit--medium
+blockquote {
+  font-size:
+    clamp(0.92rem, 0.88vw, 1rem);
+
+  line-height: 1.36;
+}
+
+/* Twenty-eight words or fewer. */
+
+.s4-quote-card.quote-fit--short
+blockquote {
+  font-size:
+    clamp(1.12rem, 1.2vw, 1.3rem);
+
+  line-height: 1.25;
+}
+
+/*
+ * Featured cards have more horizontal space, so their typography can be
+ * slightly larger than a bottom card containing the same number of words.
+ */
+
+.s4-quote-card.is-featured.quote-fit--very-long
+blockquote {
+  font-size:
+    clamp(0.83rem, 0.78vw, 0.92rem);
+}
+
+.s4-quote-card.is-featured.quote-fit--long
+blockquote {
+  font-size:
+    clamp(0.91rem, 0.86vw, 1rem);
+}
+
+.s4-quote-card.is-featured.quote-fit--medium
+blockquote {
+  font-size:
+    clamp(1rem, 0.96vw, 1.08rem);
+}
+
+.s4-quote-card.is-featured.quote-fit--short
+blockquote {
+  font-size:
+    clamp(1.22rem, 1.38vw, 1.48rem);
+}
+
+.s4-quote-card cite {
+  position: relative;
+  z-index: 1;
+
+  margin-top: 0.52rem;
+
+  color: var(--s4-text-secondary);
+
+  font-family:
+    var(--font-body, system-ui, sans-serif);
+
+  font-size: 0.64rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/*
+ * Keeps every button aligned at the bottom-right of its card.
+ */
+
+.s4-quote-card
+.s4-card-actions {
+  margin-top: auto;
+
+  padding-top: 0.56rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.s4-quote-card
+.s4-detail-button {
+  min-height: 28px;
+
+  padding:
+    0 0.67rem;
+
+  font-size: 0.55rem;
+}
+
+/*
+ * When the second quote is much longer than the third quote, both cards
+ * remain the same height because they occupy the same grid row.
+ */
+
+.s4-quote-grid
+.s4-quote-card:nth-child(2),
+.s4-quote-grid
+.s4-quote-card:nth-child(3) {
+  align-self: stretch;
+}
+
+
+/* ==========================================================================
+   QUOTE RESPONSIVENESS
+   ========================================================================== */
+
+@media (max-width: 1099px) {
+  .s4-reader-side {
+    height: auto;
+  }
+
+  .s4-quote-grid {
+    flex: initial;
+  }
+}
+
+@media (max-width: 680px) {
+  .s4-quote-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+
+    gap: 10px;
+  }
+
+  .s4-quote-card,
+  .s4-quote-card.is-featured {
+    grid-column: auto;
+
+    min-height: 0;
+    height: auto;
+
+    padding:
+      1rem;
+  }
+
+  .s4-quote-card.quote-fit--very-long
+  blockquote,
+  .s4-quote-card.quote-fit--long
+  blockquote {
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  .s4-quote-card.quote-fit--medium
+  blockquote {
+    font-size: 1rem;
+  }
+
+  .s4-quote-card.quote-fit--short
+  blockquote {
+    font-size: 1.2rem;
+  }
+}
+
+
+/* ==========================================================================
+   MOMENTS — THREE PER READER WITH SPOILER REVEALS
+   ========================================================================== */
+
+.s4-moment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.s4-moment-card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.s4-moment-card.is-featured {
+  grid-column: 1 / -1;
+}
+
+.s4-moment-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition:
+    filter 260ms ease,
+    transform 260ms ease,
+    opacity 260ms ease;
+}
+
+.s4-moment-media {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: rgba(124, 140, 255, 0.08);
+  border-bottom: 1px solid rgba(184, 192, 255, 0.14);
+}
+
+.s4-moment-card.is-landscape .s4-moment-media {
+  aspect-ratio: 4 / 3;
+}
+
+.s4-moment-card.is-featured.is-landscape .s4-moment-media {
+  aspect-ratio: 16 / 7;
+}
+
+.s4-moment-card.is-portrait .s4-moment-media {
+  aspect-ratio: 3 / 4;
+}
+
+.s4-moment-media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.s4-moment-card:hover .s4-moment-media img {
+  transform: scale(1.025);
+}
+
+.s4-moment-copy {
+  padding: 0.85rem 0.9rem 0.95rem;
+}
+
+.s4-moment-copy h5,
+.s4-note-card h5,
+.s4-note-empty h5 {
+  margin: 0.42rem 0 0;
+  color: var(--s4-text-primary);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.s4-moment-copy p,
+.s4-note-card p,
+.s4-note-empty p {
+  margin: 0.48rem 0 0;
+  color: var(--s4-text-secondary);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+.s4-moment-card.is-spoiler .s4-moment-content {
+  filter: blur(15px) saturate(0.55) brightness(0.58);
+  transform: scale(1.035);
+  opacity: 0.78;
+  pointer-events: none;
+  user-select: none;
+}
+
+.s4-moment-card.is-spoiler.is-revealed .s4-moment-content {
+  filter: none;
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+  user-select: auto;
+}
+
+.s4-spoiler-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.72rem;
+  padding: 1rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(124, 140, 255, 0.2), transparent 42%),
+    rgba(4, 8, 20, 0.48);
+  transition:
+    opacity 240ms ease,
+    visibility 240ms ease;
+}
+
+.s4-moment-card.is-revealed .s4-spoiler-cover {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.s4-spoiler-label {
+  color: #f4f1ff;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.64rem;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+}
+
+.s4-spoiler-button {
+  min-height: 36px;
+  padding: 0 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  color: #ffffff;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.62rem;
+  font-weight: 850;
+  border: 1px solid rgba(215, 222, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(10, 16, 36, 0.78);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.s4-spoiler-button svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+.s4-spoiler-button:hover {
+  transform: translateY(-1px) scale(1.02);
+  border-color: rgba(255, 255, 255, 0.82);
+  background: rgba(27, 37, 75, 0.92);
+}
+
+.s4-spoiler-button:focus-visible {
+  outline: 2px solid rgba(190, 200, 255, 0.82);
+  outline-offset: 4px;
+}
+
+
+/* ==========================================================================
+   NOTES — POPULATED AND EMPTY STATES
+   ========================================================================== */
+
+.s4-note-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.s4-note-card {
+  min-height: 150px;
+  padding: 1rem;
+}
+
+.s4-note-number {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: rgba(232, 235, 255, 0.9);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.58rem;
+  font-weight: 900;
+  border: 1px solid rgba(184, 192, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(124, 140, 255, 0.1);
+}
+
+.s4-note-empty {
+  min-height: 310px;
+  padding: 2rem;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  border: 1px dashed rgba(184, 192, 255, 0.22);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 36%, rgba(124, 140, 255, 0.09), transparent 42%),
+    rgba(7, 12, 27, 0.64);
+}
+
+.s4-note-empty-mark {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: rgba(211, 217, 255, 0.72);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.5rem;
+  border: 1px solid rgba(184, 192, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(124, 140, 255, 0.08);
+}
+
+.s4-note-empty p {
+  max-width: 330px;
+  font-size: 0.75rem;
+}
+
+
+/* ==========================================================================
+   LONG CHARACTER / REFLECTION WINDOWS — COMPACT, SCROLLABLE READING
+   ========================================================================== */
+
+.s4-detail-dialog {
+  width: min(760px, calc(100vw - 28px));
+  max-height: min(86svh, 780px);
+}
+
+.s4-detail-window {
+  display: flex;
+  flex-direction: column;
+  max-height: min(86svh, 780px);
+}
+
+.s4-detail-toolbar {
+  flex: 0 0 auto;
+}
+
+.s4-detail-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  padding: clamp(1.05rem, 2.4vw, 1.65rem);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.s4-detail-dialog h3 {
+  font-size: clamp(1.45rem, 3.2vw, 2.2rem);
+  line-height: 1.06;
+}
+
+.s4-detail-body {
+  max-width: 68ch;
+  margin-top: 0.95rem;
+  font-size: clamp(0.82rem, 1.15vw, 0.9rem);
+  line-height: 1.68;
+  overflow-wrap: anywhere;
+}
+
+.s4-detail-character {
+  grid-template-columns: minmax(120px, 168px) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.s4-detail-character-copy p {
+  font-size: 0.86rem;
+  line-height: 1.66;
+}
+
+@media (max-width: 680px) {
+  .s4-moment-grid,
+  .s4-note-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .s4-moment-card.is-featured {
+    grid-column: auto;
+  }
+
+  .s4-moment-card.is-featured.is-landscape .s4-moment-media,
+  .s4-moment-card.is-landscape .s4-moment-media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .s4-moment-card.is-portrait .s4-moment-media {
+    aspect-ratio: 4 / 5;
+  }
+
+  .s4-note-card {
+    min-height: 0;
+  }
+
+  .s4-note-empty {
+    min-height: 240px;
+  }
+
+  .s4-detail-window,
+  .s4-detail-dialog {
+    max-height: 88svh;
+  }
+
+  .s4-detail-scroll {
+    max-height: none;
+  }
+}
+
+/* ==========================================================================
+   MODAL SCROLL LOCK + REUSABLE LONG-CONTENT CONTAINER
+   ========================================================================== */
+
+html.s4-modal-open,
+body.s4-modal-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.s4-detail-window {
+  width: 100%;
+}
+
+.long-content-container {
+  width: 100%;
+  max-height: calc(min(86svh, 780px) - 52px);
+  overflow-y: auto;
+  padding: clamp(1.05rem, 2.4vw, 1.65rem);
+}
+
+.s4-detail-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.s4-detail-body p + p,
+.s4-detail-character-copy p + p {
+  margin-top: 0.95rem;
+}
+
+.s4-moment-card {
+  position: relative;
+}
+
+.s4-spoiler-cover[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 680px) {
+  .long-content-container {
+    max-height: calc(88svh - 52px);
+  }
+}
+
+/* ==========================================================================
+   FULL REFLECTION ESSAYS — HTML TEMPLATES
+   ========================================================================== */
+
+.s4-reflection-article {
+  max-width: 68ch;
+  margin-inline: auto;
+  color: var(--s4-text-secondary);
+}
+
+.s4-reflection-article > p {
+  margin: 0;
+  color: var(--s4-text-secondary);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: clamp(0.88rem, 1.15vw, 0.96rem);
+  line-height: 1.78;
+  text-wrap: pretty;
+}
+
+.s4-reflection-article > p + p,
+.s4-reflection-quote + p,
+.s4-reflection-article > p + .s4-reflection-quote {
+  margin-top: 1.05rem;
+}
+
+.s4-reflection-lead {
+  color: #d9ddf1 !important;
+}
+
+.s4-reflection-spoiler {
+  width: fit-content;
+  padding: 0.62rem 0.8rem;
+  color: #f6f2ff !important;
+  font-size: 0.76rem !important;
+  font-weight: 850;
+  line-height: 1.35 !important;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(201, 209, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(124, 140, 255, 0.12);
+}
+
+.s4-reflection-section-title {
+  margin: 2.5rem 0 0.82rem;
+  color: var(--s4-text-primary);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.18rem, 2vw, 1.55rem);
+  font-weight: 780;
+  line-height: 1.18;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.s4-reflection-section-title:first-child {
+  margin-top: 0;
+}
+
+.s4-reflection-article strong {
+  color: #f7f5ff;
+  font-weight: 850;
+  text-shadow: 0 0 20px rgba(155, 124, 255, 0.12);
+}
+
+.s4-reflection-quote {
+  margin: 1.35rem 0 0;
+  padding: 1rem 1.05rem;
+  border: 1px solid rgba(184, 192, 255, 0.2);
+  border-left: 3px solid rgba(155, 124, 255, 0.62);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(155, 124, 255, 0.12), transparent 34%),
+    rgba(255, 255, 255, 0.025);
+}
+
+.s4-reflection-quote p {
+  margin: 0;
+  color: #e6e8f6;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  font-weight: 650;
+  line-height: 1.65;
+}
+
+.s4-reflection-quote cite {
+  display: block;
+  margin-top: 0.75rem;
+  color: var(--s4-text-muted);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+  .s4-reflection-article > p {
+    font-size: 0.9rem;
+    line-height: 1.72;
+  }
+
+  .s4-reflection-section-title {
+    margin-top: 2.15rem;
+    font-size: clamp(1.12rem, 6vw, 1.38rem);
+  }
+
+  .s4-reflection-quote {
+    padding: 0.9rem;
+  }
+}
+
+
+/* ==========================================================================
+   MOMENT CAROUSEL — FOUR IMAGE SLOTS, ONE VISIBLE AT A TIME
+   ========================================================================== */
+
+.s4-moment-grid {
+  display: block;
+}
+
+.s4-moment-carousel {
+  width: 100%;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.s4-moment-stage {
+  width: 100%;
+  min-height: 430px;
+  display: grid;
+  place-items: start center;
+}
+
+.s4-moment-card {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.s4-moment-card.is-landscape {
+  max-width: none;
+}
+
+.s4-moment-card.is-portrait {
+  width: min(76%, 390px);
+}
+
+.s4-moment-card.is-featured {
+  grid-column: auto;
+}
+
+.s4-moment-card.is-landscape .s4-moment-media,
+.s4-moment-card.is-featured.is-landscape .s4-moment-media {
+  aspect-ratio: 16 / 8.6;
+}
+
+.s4-moment-card.is-portrait .s4-moment-media {
+  aspect-ratio: 3 / 4;
+}
+
+.s4-moment-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.s4-moment-orientation {
+  color: var(--s4-text-muted);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.56rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.s4-moment-controls {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.42rem 0.5rem;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid rgba(184, 192, 255, 0.18);
+  border-radius: 14px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(20, 28, 53, 0.84),
+      rgba(8, 13, 29, 0.88)
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.s4-moment-nav {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  color: #f5f3ff;
+  border: 1px solid rgba(201, 209, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(124, 140, 255, 0.12);
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.s4-moment-nav svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.s4-moment-nav:hover {
+  transform: translateY(-1px);
+  border-color: rgba(226, 231, 255, 0.7);
+  background: rgba(124, 140, 255, 0.22);
+}
+
+.s4-moment-nav:focus-visible,
+.s4-moment-dot:focus-visible {
+  outline: 2px solid rgba(190, 200, 255, 0.82);
+  outline-offset: 3px;
+}
+
+.s4-moment-progress {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.36rem;
+}
+
+.s4-moment-counter {
+  color: var(--s4-text-secondary);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.66rem;
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.s4-moment-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+}
+
+.s4-moment-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 1px solid rgba(205, 213, 255, 0.44);
+  border-radius: 999px;
+  background: rgba(205, 213, 255, 0.12);
+  cursor: pointer;
+  transition:
+    width 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.s4-moment-dot:hover {
+  transform: scale(1.12);
+  border-color: rgba(235, 238, 255, 0.78);
+}
+
+.s4-moment-dot.is-active {
+  width: 26px;
+  border-color: rgba(215, 222, 255, 0.7);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(155, 124, 255, 0.9),
+      rgba(103, 201, 232, 0.9)
+    );
+}
+
+.s4-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+
+/* ==========================================================================
+   THOUGHT PREVIEWS — LONGER TEXT, SMALLER TYPE, LARGER CARDS
+   ========================================================================== */
+
+.s4-thought-card {
+  min-height: 470px;
+  padding: 1.08rem 1.15rem 1rem;
+}
+
+.s4-thought-card h4 {
+  max-width: 34ch;
+  font-size: clamp(1.02rem, 1.28vw, 1.3rem);
+  line-height: 1.12;
+  letter-spacing: -0.032em;
+}
+
+.s4-thought-copy {
+  flex: 1 1 auto;
+  margin-top: 0.72rem;
+}
+
+.s4-thought-copy p {
+  max-width: none;
+  font-size: clamp(0.64rem, 0.76vw, 0.72rem);
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+
+.s4-thought-card .s4-card-actions {
+  margin-top: 1rem;
+}
+
+
+/* Lower the docked shared-story card slightly so its top edge is not clipped. */
+
+.section-cover-rain.is-static .s4-stage {
+  padding-top: calc(var(--s4-nav-height) + 20px);
+}
+
+@media (max-width: 680px) {
+  .s4-moment-stage {
+    min-height: 0;
+  }
+
+  .s4-moment-card.is-landscape,
+  .s4-moment-card.is-portrait {
+    width: 100%;
+    max-width: none;
+  }
+
+  .s4-moment-card.is-landscape .s4-moment-media,
+  .s4-moment-card.is-featured.is-landscape .s4-moment-media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .s4-moment-card.is-portrait .s4-moment-media {
+    aspect-ratio: 4 / 5;
+  }
+
+  .s4-thought-card {
+    min-height: 0;
+  }
+
+  .s4-thought-copy p {
+    font-size: 0.72rem;
+    line-height: 1.62;
+  }
+}
+
+
+/* ==========================================================================
+   FINAL LAYOUT REFINEMENTS
+   Moments, characters, thoughts, compare controls, and accent colours
+   ========================================================================== */
+
+/*
+ * Give the comparison area more horizontal room.
+ * It still keeps space between the content and the sides of the screen.
+ */
+.section-cover-rain {
+  --s4-layout-width:
+    min(
+      1380px,
+      calc(100vw - 48px)
+    );
+}
+
+
+/* ==========================================================================
+   READER PANELS
+   Add more space along the sides and bottom.
+   ========================================================================== */
+
+.s4-reader-side {
+  padding:
+    12px
+    12px
+    16px;
+}
+
+.s4-reader-content {
+  padding-bottom:
+    0.35rem;
+}
+
+
+/* ==========================================================================
+   MOMENT CAROUSEL
+   Prevent horizontal and vertical images from leaving the screen.
+   ========================================================================== */
+
+.s4-moment-carousel {
+  width:
+    100%;
+
+  max-width:
+    100%;
+
+  margin-inline:
+    auto;
+}
+
+.s4-moment-stage {
+  width:
+    100%;
+
+  min-height:
+    0;
+
+  height:
+    auto;
+
+  display:
+    grid;
+
+  place-items:
+    start center;
+}
+
+
+/*
+ * Horizontal cards stop at 520px.
+ * This prevents them from becoming too large inside each reader panel.
+ */
+.s4-moment-card.is-landscape {
+  width:
+    min(
+      100%,
+      520px
+    );
+
+  max-width:
+    520px;
+}
+
+
+/*
+ * Vertical cards are narrower so their height stays inside the screen.
+ */
+.s4-moment-card.is-portrait {
+  width:
+    min(
+      68%,
+      280px
+    );
+
+  max-width:
+    280px;
+}
+
+
+/*
+ * Horizontal image shape.
+ */
+.s4-moment-card.is-landscape
+.s4-moment-media,
+.s4-moment-card.is-featured.is-landscape
+.s4-moment-media {
+  width:
+    100%;
+
+  aspect-ratio:
+    16 / 9;
+
+  max-height:
+    292px;
+}
+
+
+/*
+ * Vertical image shape.
+ */
+.s4-moment-card.is-portrait
+.s4-moment-media {
+  width:
+    100%;
+
+  aspect-ratio:
+    4 / 5;
+
+  max-height:
+    350px;
+}
+
+
+/*
+ * Images fill the available frame without stretching.
+ */
+.s4-moment-media img {
+  width:
+    100%;
+
+  height:
+    100%;
+
+  display:
+    block;
+
+  object-fit:
+    cover;
+}
+
+
+/*
+ * Slightly reduce the copy area so the complete carousel fits.
+ */
+.s4-moment-copy {
+  padding:
+    0.82rem
+    0.92rem
+    0.88rem;
+}
+
+.s4-moment-copy h5 {
+  font-size:
+    clamp(
+      0.98rem,
+      1.12vw,
+      1.2rem
+    );
+}
+
+.s4-moment-copy p {
+  font-size:
+    0.68rem;
+
+  line-height:
+    1.5;
+}
+
+
+/*
+ * Keep the navigation controls aligned with the image card.
+ */
+.s4-moment-controls {
+  width:
+    min(
+      100%,
+      520px
+    );
+
+  margin-inline:
+    auto;
+}
+
+
+/* ==========================================================================
+   CHARACTER CARDS
+   Make the cards wider and more horizontal.
+   ========================================================================== */
+
+/*
+ * Every character now gets one full-width row.
+ * This removes the narrow vertical cards.
+ */
+.s4-character-grid {
+  display:
+    grid;
+
+  grid-template-columns:
+    1fr;
+
+  gap:
+    11px;
+
+  padding:
+    0 2px 5px;
+}
+
+
+/*
+ * Normal character cards.
+ */
+.s4-character-card,
+.s4-character-card.is-featured {
+  grid-column:
+    auto;
+
+  min-height:
+    128px;
+
+  padding:
+    12px 14px;
+
+  display:
+    grid;
+
+  grid-template-columns:
+    86px
+    minmax(0, 1fr);
+
+  gap:
+    0.86rem;
+
+  align-items:
+    stretch;
+}
+
+
+/*
+ * The first character remains slightly larger.
+ */
+.s4-character-card.is-featured {
+  min-height:
+    146px;
+
+  grid-template-columns:
+    98px
+    minmax(0, 1fr);
+}
+
+.s4-character-copy h5 {
+  margin-top:
+    0.28rem;
+
+  font-size:
+    clamp(
+      1.02rem,
+      1.22vw,
+      1.3rem
+    );
+}
+
+.s4-character-copy p {
+  max-width:
+    72ch;
+
+  margin-top:
+    0.38rem;
+
+  font-size:
+    0.69rem;
+
+  line-height:
+    1.52;
+}
+
+.s4-character-card
+.s4-card-actions {
+  padding-top:
+    0.42rem;
+}
+
+
+/* ==========================================================================
+   THOUGHT PREVIEW CARDS
+   Increase the title and paragraph size to use the available space.
+   ========================================================================== */
+
+.s4-thought-card {
+  min-height:
+    500px;
+
+  padding:
+    1.28rem
+    1.35rem
+    1.15rem;
+}
+
+.s4-thought-card h4 {
+  max-width:
+    32ch;
+
+  font-size:
+    clamp(
+      1.22rem,
+      1.5vw,
+      1.58rem
+    );
+
+  line-height:
+    1.1;
+
+  letter-spacing:
+    -0.038em;
+}
+
+.s4-thought-copy {
+  flex:
+    1 1 auto;
+
+  margin-top:
+    0.86rem;
+}
+
+.s4-thought-copy p {
+  max-width:
+    none;
+
+  font-size:
+    clamp(
+      0.76rem,
+      0.82vw,
+      0.84rem
+    );
+
+  line-height:
+    1.62;
+
+  text-wrap:
+    pretty;
+}
+
+.s4-thought-card
+.s4-card-actions {
+  margin-top:
+    1.15rem;
+}
+
+
+/* ==========================================================================
+   PURPLE-BLUE ACCENT
+   Matches the logo and Sign up button.
+   ========================================================================== */
+
+/*
+ * Selected layer button.
+ */
+.s4-layer-button.is-active,
+.s4-layer-button:hover {
+  color:
+    #ffffff;
+
+  border-color:
+    rgba(
+      164,
+      174,
+      255,
+      0.82
+    );
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(
+        127,
+        102,
+        255,
+        0.92
+      ),
+      rgba(
+        95,
+        141,
+        255,
+        0.88
+      )
+    );
+
+  box-shadow:
+    0 9px 22px
+      rgba(
+        46,
+        60,
+        145,
+        0.34
+      ),
+    0 0 26px
+      rgba(
+        112,
+        120,
+        255,
+        0.24
+      ),
+    inset 0 1px 0
+      rgba(
+        255,
+        255,
+        255,
+        0.22
+      );
+
+  transform:
+    translateY(-1px);
+}
+
+
+/*
+ * Focused reader card.
+ */
+.s4-profile-card:hover,
+.s4-profile-card[aria-pressed="true"] {
+  border-color:
+    rgba(
+      137,
+      153,
+      255,
+      0.74
+    );
+
+  box-shadow:
+    0 18px 42px
+      rgba(
+        0,
+        0,
+        0,
+        0.34
+      ),
+    0 0 30px
+      rgba(
+        94,
+        111,
+        255,
+        0.18
+      ),
+    inset 0 1px 0
+      rgba(
+        255,
+        255,
+        255,
+        0.1
+      );
+}
+
+
+/*
+ * Focus label animation.
+ */
+.s4-profile-command {
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+
+/*
+ * Focus label selected and hover colour.
+ */
+.s4-profile-card:hover
+.s4-profile-command,
+.s4-profile-card[aria-pressed="true"]
+.s4-profile-command {
+  color:
+    #ffffff;
+
+  border-color:
+    rgba(
+      188,
+      198,
+      255,
+      0.78
+    );
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(
+        127,
+        102,
+        255,
+        0.96
+      ),
+      rgba(
+        95,
+        141,
+        255,
+        0.92
+      )
+    );
+
+  box-shadow:
+    0 7px 16px
+      rgba(
+        44,
+        56,
+        140,
+        0.34
+      ),
+    0 0 18px
+      rgba(
+        112,
+        120,
+        255,
+        0.22
+      );
+
+  transform:
+    translateY(-1px);
+}
+
+
+/* ==========================================================================
+   COMPARE BOTH BUTTON
+   Correct the two-line text alignment.
+   ========================================================================== */
+
+.s4-compare-both {
+  width:
+    58px;
+
+  min-height:
+    58px;
+
+  padding:
+    0.52rem
+    0.35rem;
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  gap:
+    0.06rem;
+
+  color:
+    var(--s4-text-secondary);
+
+  font-size:
+    0.48rem;
+
+  font-weight:
+    900;
+
+  line-height:
+    0.96;
+
+  letter-spacing:
+    0.045em;
+
+  text-align:
+    center;
+
+  text-transform:
+    uppercase;
+
+  white-space:
+    nowrap;
+}
+
+.s4-compare-both span {
+  display:
+    block;
+
+  width:
+    100%;
+
+  text-align:
+    center;
+}
+
+.s4-compare-both:hover,
+.s4-compare-both[aria-pressed="true"] {
+  color:
+    #ffffff;
+
+  border-color:
+    rgba(
+      183,
+      194,
+      255,
+      0.88
+    );
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(
+        127,
+        102,
+        255,
+        0.98
+      ),
+      rgba(
+        95,
+        141,
+        255,
+        0.94
+      )
+    );
+
+  box-shadow:
+    0 10px 24px
+      rgba(
+        42,
+        53,
+        138,
+        0.38
+      ),
+    0 0 30px
+      rgba(
+        112,
+        120,
+        255,
+        0.28
+      ),
+    inset 0 1px 0
+      rgba(
+        255,
+        255,
+        255,
+        0.24
+      );
+
+  transform:
+    scale(1.04);
+}
+
+
+/* ==========================================================================
+   OTHER BUTTON HOVER COLOURS
+   ========================================================================== */
+
+.s4-moment-nav:hover,
+.s4-detail-button:hover,
+.s4-spoiler-button:hover {
+  color:
+    #ffffff;
+
+  border-color:
+    rgba(
+      181,
+      193,
+      255,
+      0.82
+    );
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(
+        127,
+        102,
+        255,
+        0.9
+      ),
+      rgba(
+        95,
+        141,
+        255,
+        0.86
+      )
+    );
+
+  box-shadow:
+    0 8px 20px
+      rgba(
+        44,
+        56,
+        140,
+        0.3
+      ),
+    0 0 22px
+      rgba(
+        112,
+        120,
+        255,
+        0.2
+      );
+
+  transform:
+    translateY(-1px);
+}
+
+
+/* ==========================================================================
+   TABLET AND SHORT-SCREEN FALLBACK
+   ========================================================================== */
+
+@media
+  (max-width: 1099px),
+  (max-height: 759px) {
+
+  .section-cover-rain {
+    --s4-layout-width:
+      min(
+        1280px,
+        calc(100vw - 28px)
+      );
+  }
+
+  .s4-moment-card.is-landscape {
+    width:
+      min(
+        100%,
+        640px
+      );
+
+    max-width:
+      640px;
+  }
+
+  .s4-moment-card.is-portrait {
+    width:
+      min(
+        76%,
+        340px
+      );
+
+    max-width:
+      340px;
+  }
+
+  .s4-moment-controls {
+    width:
+      min(
+        100%,
+        640px
+      );
+  }
+
+  .s4-thought-card {
+    min-height:
+      0;
+  }
+}
+
+
+/* ==========================================================================
+   PHONE LAYOUT
+   ========================================================================== */
+
+@media
+  (max-width: 680px) {
+
+  .s4-reader-side {
+    padding:
+      10px
+      10px
+      14px;
+  }
+
+  .s4-moment-card.is-landscape,
+  .s4-moment-card.is-portrait {
+    width:
+      100%;
+
+    max-width:
+      none;
+  }
+
+  .s4-moment-card.is-landscape
+  .s4-moment-media,
+  .s4-moment-card.is-featured.is-landscape
+  .s4-moment-media {
+    aspect-ratio:
+      16 / 10;
+
+    max-height:
+      none;
+  }
+
+  .s4-moment-card.is-portrait
+  .s4-moment-media {
+    aspect-ratio:
+      4 / 5;
+
+    max-height:
+      none;
+  }
+
+  .s4-character-card,
+  .s4-character-card.is-featured {
+    min-height:
+      118px;
+
+    padding:
+      10px;
+
+    grid-template-columns:
+      72px
+      minmax(0, 1fr);
+
+    gap:
+      0.68rem;
+  }
+
+  .s4-character-copy p {
+    font-size:
+      0.67rem;
+  }
+
+  .s4-thought-card {
+    min-height:
+      0;
+
+    padding:
+      1.05rem;
+  }
+
+  .s4-thought-card h4 {
+    font-size:
+      clamp(
+        1.12rem,
+        6.2vw,
+        1.42rem
+      );
+  }
+
+  .s4-thought-copy p {
+    font-size:
+      0.78rem;
+
+    line-height:
+      1.6;
+  }
+}
+
+/* ==========================================================================
+   PORTRAIT MOMENT SIDE CONTROLS
+   Landscape controls stay underneath.
+   Portrait controls move to the right side.
+   ========================================================================== */
+
+.s4-moment-carousel {
+  position:
+    relative;
+}
+
+
+/*
+ * Give portrait images room for the vertical control column.
+ */
+.s4-moment-carousel.is-portrait {
+  width:
+    min(
+      100%,
+      390px
+    );
+
+  padding-right:
+    64px;
+
+  margin-inline:
+    auto;
+}
+
+
+/*
+ * Keep the portrait card centered in the remaining space.
+ */
+.s4-moment-carousel.is-portrait
+.s4-moment-stage {
+  width:
+    100%;
+
+  display:
+    grid;
+
+  place-items:
+    center;
+}
+
+.s4-moment-carousel.is-portrait
+.s4-moment-card.is-portrait {
+  width:
+    min(
+      100%,
+      280px
+    );
+
+  max-width:
+    280px;
+}
+
+
+/*
+ * Move the complete navigation control to the right side.
+ */
+.s4-moment-carousel.is-portrait
+.s4-moment-controls {
+  position:
+    absolute;
+
+  top:
+    50%;
+
+  right:
+    4px;
+
+  width:
+    48px;
+
+  margin:
+    0;
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  gap:
+    0.6rem;
+
+  transform:
+    translateY(-50%);
+}
+
+
+/*
+ * Place the counter and dots vertically.
+ */
+.s4-moment-carousel.is-portrait
+.s4-moment-progress {
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  gap:
+    0.45rem;
+}
+
+.s4-moment-carousel.is-portrait
+.s4-moment-dots {
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  align-items:
+    center;
+
+  gap:
+    0.38rem;
+}
+
+.s4-moment-carousel.is-portrait
+.s4-moment-counter {
+  font-size:
+    0.56rem;
+
+  white-space:
+    nowrap;
+}
+
+
+/*
+ * Convert the left and right arrows into up and down arrows.
+ *
+ * Previous becomes up.
+ * Next becomes down.
+ */
+.s4-moment-carousel.is-portrait
+.s4-moment-nav svg {
+  transform:
+    rotate(90deg);
+}
+
+
+/*
+ * Give the side buttons the purple-blue accent.
+ */
+.s4-moment-carousel.is-portrait
+.s4-moment-nav {
+  width:
+    38px;
+
+  height:
+    38px;
+
+  flex:
+    0 0 38px;
+
+  border-color:
+    rgba(
+      137,
+      153,
+      255,
+      0.38
+    );
+
+  background:
+    rgba(
+      86,
+      101,
+      190,
+      0.12
+    );
+
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.s4-moment-carousel.is-portrait
+.s4-moment-nav:hover,
+.s4-moment-carousel.is-portrait
+.s4-moment-nav:focus-visible {
+  color:
+    #ffffff;
+
+  border-color:
+    rgba(
+      185,
+      195,
+      255,
+      0.9
+    );
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(
+        127,
+        102,
+        255,
+        0.96
+      ),
+      rgba(
+        95,
+        141,
+        255,
+        0.92
+      )
+    );
+
+  box-shadow:
+    0 8px 20px
+      rgba(
+        48,
+        59,
+        148,
+        0.34
+      ),
+    0 0 24px
+      rgba(
+        112,
+        120,
+        255,
+        0.24
+      );
+
+  transform:
+    scale(1.06);
+}
+
+
+/*
+ * Highlight the currently selected portrait dot.
+ */
+.s4-moment-carousel.is-portrait
+.s4-moment-dot.is-active {
+  border-color:
+    rgba(
+      198,
+      205,
+      255,
+      0.94
+    );
+
+  background:
+    linear-gradient(
+      135deg,
+      #8a72ff,
+      #6591ff
+    );
+
+  box-shadow:
+    0 0 15px
+      rgba(
+        117,
+        128,
+        255,
+        0.48
+      );
+}
+
+
+/* ==========================================================================
+   MOBILE FALLBACK
+   On small screens the controls return underneath because there is not
+   enough side space.
+   ========================================================================== */
+
+@media
+  (max-width: 680px) {
+
+  .s4-moment-carousel.is-portrait {
+    width:
+      100%;
+
+    padding-right:
+      0;
+  }
+
+  .s4-moment-carousel.is-portrait
+  .s4-moment-card.is-portrait {
+    width:
+      100%;
+
+    max-width:
+      none;
+  }
+
+  .s4-moment-carousel.is-portrait
+  .s4-moment-controls {
+    position:
+      static;
+
+    width:
+      100%;
+
+    margin-top:
+      0.75rem;
+
+    flex-direction:
+      row;
+
+    transform:
+      none;
+  }
+
+  .s4-moment-carousel.is-portrait
+  .s4-moment-progress {
+    flex-direction:
+      row;
+  }
+
+  .s4-moment-carousel.is-portrait
+  .s4-moment-dots {
+    flex-direction:
+      row;
+  }
+
+  .s4-moment-carousel.is-portrait
+  .s4-moment-nav svg {
+    transform:
+      none;
+  }
+}
+
+/* ==========================================================================
+   FINAL MOMENT SIZE FIX
+   Keeps the complete card visible, including its rounded bottom edge.
+   ========================================================================== */
+
+/*
+ * Do not allow the carousel or card to stretch outside its reader panel.
+ */
+.s4-moment-carousel,
+.s4-moment-stage,
+.s4-moment-card {
+  max-width:
+    100%;
+
+  box-sizing:
+    border-box;
+}
+
+
+/*
+ * Keep the complete moment card clipped to its rounded shape.
+ */
+.s4-moment-card {
+  overflow:
+    hidden;
+
+  border-radius:
+    16px;
+}
+
+
+/* ==========================================================================
+   HORIZONTAL MOMENTS
+   ========================================================================== */
+
+.s4-moment-carousel.is-landscape {
+  width:
+    min(
+      100%,
+      540px
+    );
+
+  margin-inline:
+    auto;
+}
+
+.s4-moment-carousel.is-landscape
+.s4-moment-card {
+  width:
+    100%;
+
+  max-width:
+    540px;
+
+  height:
+    auto;
+
+  max-height:
+    min(
+      58svh,
+      470px
+    );
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+}
+
+.s4-moment-carousel.is-landscape
+.s4-moment-media {
+  width:
+    100%;
+
+  height:
+    clamp(
+      190px,
+      29svh,
+      285px
+    );
+
+  min-height:
+    0;
+
+  aspect-ratio:
+    auto;
+
+  flex:
+    0 0 auto;
+
+  overflow:
+    hidden;
+}
+
+.s4-moment-carousel.is-landscape
+.s4-moment-media img {
+  width:
+    100%;
+
+  height:
+    100%;
+
+  object-fit:
+    cover;
+
+  object-position:
+    center;
+}
+
+
+/* ==========================================================================
+   VERTICAL MOMENTS
+   Keep the card short enough for the bottom to remain visible.
+   ========================================================================== */
+
+.s4-moment-carousel.is-portrait {
+  width:
+    min(
+      100%,
+      390px
+    );
+
+  margin-inline:
+    auto;
+
+  padding-right:
+    62px;
+}
+
+.s4-moment-carousel.is-portrait
+.s4-moment-stage {
+  width:
+    100%;
+
+  min-height:
+    0;
+
+  display:
+    grid;
+
+  place-items:
+    center;
+}
+
+.s4-moment-carousel.is-portrait
+.s4-moment-card {
+  width:
+    min(
+      100%,
+      290px
+    );
+
+  max-width:
+    290px;
+
+  height:
+    auto;
+
+  max-height:
+    min(
+      58svh,
+      490px
+    );
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  overflow:
+    hidden;
+}
+
+.s4-moment-carousel.is-portrait
+.s4-moment-media {
+  width:
+    100%;
+
+  height:
+    clamp(
+      230px,
+      36svh,
+      340px
+    );
+
+  min-height:
+    0;
+
+  aspect-ratio:
+    auto;
+
+  flex:
+    0 0 auto;
+
+  overflow:
+    hidden;
+}
+
+.s4-moment-carousel.is-portrait
+.s4-moment-media img {
+  width:
+    100%;
+
+  height:
+    100%;
+
+  display:
+    block;
+
+  object-fit:
+    cover;
+
+  object-position:
+    center;
+}
+
+
+/*
+ * Keep the title and description inside the remaining card space.
+ */
+.s4-moment-carousel
+.s4-moment-copy {
+  min-height:
+    0;
+
+  padding:
+    0.72rem
+    0.82rem
+    0.8rem;
+
+  flex:
+    1 1 auto;
+
+  overflow:
+    hidden;
+}
+
+.s4-moment-carousel
+.s4-moment-copy h5 {
+  margin:
+    0.3rem 0 0;
+
+  font-size:
+    clamp(
+      0.92rem,
+      1.1vw,
+      1.08rem
+    );
+
+  line-height:
+    1.18;
+}
+
+.s4-moment-carousel
+.s4-moment-copy p {
+  margin-top:
+    0.34rem;
+
+  font-size:
+    0.66rem;
+
+  line-height:
+    1.42;
+}
+
+
+/* ==========================================================================
+   PORTRAIT SIDE CONTROLS
+   ========================================================================== */
+
+.s4-moment-carousel.is-portrait
+.s4-moment-controls {
+  position:
+    absolute;
+
+  top:
+    50%;
+
+  right:
+    3px;
+
+  width:
+    48px;
+
+  margin:
+    0;
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  gap:
+    0.52rem;
+
+  transform:
+    translateY(-50%);
+}
+
+.s4-moment-carousel.is-portrait
+.s4-moment-progress {
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  align-items:
+    center;
+
+  gap:
+    0.4rem;
+}
+
+.s4-moment-carousel.is-portrait
+.s4-moment-dots {
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  align-items:
+    center;
+
+  gap:
+    0.34rem;
+}
+
+.s4-moment-carousel.is-portrait
+.s4-moment-nav {
+  width:
+    36px;
+
+  height:
+    36px;
+
+  min-width:
+    36px;
+
+  flex:
+    0 0 36px;
+}
+
+.s4-moment-carousel.is-portrait
+.s4-moment-nav svg {
+  transform:
+    rotate(90deg);
+}
+
+
+/* ==========================================================================
+   SPOILER OVERLAY
+   Ensure the filter follows the complete card shape.
+   ========================================================================== */
+
+.s4-moment-card
+.s4-spoiler-cover {
+  position:
+    absolute;
+
+  inset:
+    0;
+
+  width:
+    100%;
+
+  height:
+    100%;
+
+  border-radius:
+    inherit;
+
+  overflow:
+    hidden;
+}
+
+.s4-moment-card.is-spoiler:not(.is-revealed)
+.s4-moment-content {
+  filter:
+    blur(16px);
+
+  transform:
+    scale(1.025);
+}
+
+.s4-moment-card.is-spoiler.is-revealed
+.s4-moment-content {
+  filter:
+    none;
+
+  transform:
+    none;
+}
+
+
+/* ==========================================================================
+   SHORT LAPTOP SCREENS
+   Reduce the image height further when little vertical room is available.
+   ========================================================================== */
+
+@media
+  (min-width: 681px)
+  and
+  (max-height: 820px) {
+
+  .s4-moment-carousel.is-landscape
+  .s4-moment-card {
+    max-height:
+      420px;
+  }
+
+  .s4-moment-carousel.is-landscape
+  .s4-moment-media {
+    height:
+      clamp(
+        175px,
+        25svh,
+        245px
+      );
+  }
+
+  .s4-moment-carousel.is-portrait
+  .s4-moment-card {
+    width:
+      min(
+        100%,
+        260px
+      );
+
+    max-width:
+      260px;
+
+    max-height:
+      430px;
+  }
+
+  .s4-moment-carousel.is-portrait
+  .s4-moment-media {
+    height:
+      clamp(
+        205px,
+        31svh,
+        285px
+      );
+  }
+}
+
+
+/* ==========================================================================
+   PHONE LAYOUT
+   Return portrait controls underneath the card.
+   ========================================================================== */
+
+@media
+  (max-width: 680px) {
+
+  .s4-moment-carousel.is-landscape,
+  .s4-moment-carousel.is-portrait {
+    width:
+      100%;
+
+    padding-right:
+      0;
+  }
+
+  .s4-moment-carousel.is-landscape
+  .s4-moment-card,
+  .s4-moment-carousel.is-portrait
+  .s4-moment-card {
+    width:
+      100%;
+
+    max-width:
+      none;
+
+    max-height:
+      none;
+  }
+
+  .s4-moment-carousel.is-landscape
+  .s4-moment-media {
+    height:
+      auto;
+
+    aspect-ratio:
+      16 / 10;
+  }
+
+  .s4-moment-carousel.is-portrait
+  .s4-moment-media {
+    height:
+      auto;
+
+    aspect-ratio:
+      4 / 5;
+  }
+
+  .s4-moment-carousel.is-portrait
+  .s4-moment-controls {
+    position:
+      static;
+
+    width:
+      100%;
+
+    margin-top:
+      0.72rem;
+
+    flex-direction:
+      row;
+
+    transform:
+      none;
+  }
+
+  .s4-moment-carousel.is-portrait
+  .s4-moment-progress {
+    flex-direction:
+      row;
+  }
+
+  .s4-moment-carousel.is-portrait
+  .s4-moment-dots {
+    flex-direction:
+      row;
+  }
+
+  .s4-moment-carousel.is-portrait
+  .s4-moment-nav svg {
+    transform:
+      none;
+  }
+}
+
+/* ========================================================================== 
+   FINAL SECTION 4 ENDING LAYOUT
+
+   The reader layer is wider, the centre divider has real breathing room, and
+   the thought/reflection cards use the available height instead of inheriting
+   a stale scale calculated for a different layer.
+   ========================================================================== */
+
+@media (min-width: 1100px) and (min-height: 700px) {
+  .section-cover-rain {
+    --s4-layout-width: min(1450px, calc(100vw - 64px));
+  }
+
+  .s4-compare-stage,
+  .s4-compare-stage[data-focus="left"],
+  .s4-compare-stage[data-focus="right"] {
+    grid-template-columns:
+      minmax(0, 1fr)
+      64px
+      minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .s4-reader-side {
+    min-height: clamp(440px, 52vh, 520px);
+    padding: 12px 14px 16px;
+  }
+
+  .s4-reader-side-left {
+    justify-self: stretch;
+  }
+
+  .s4-reader-side-right {
+    justify-self: stretch;
+  }
+
+  .s4-compare-divider {
+    width: 64px;
+  }
+
+  .s4-compare-both {
+    width: 58px;
+    min-height: 58px;
+  }
+
+  /* The last layer should read as two substantial parallel cards. */
+  .s4-thought-card {
+    min-height: clamp(410px, 48vh, 470px);
+    padding: clamp(1.22rem, 1.45vw, 1.5rem);
+  }
+
+  .s4-thought-card h4 {
+    max-width: 34ch;
+    font-size: clamp(1.28rem, 1.48vw, 1.58rem);
+  }
+
+  .s4-thought-copy {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .s4-thought-copy p {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    font-size: clamp(0.78rem, 0.8vw, 0.84rem);
+    line-height: 1.62;
+  }
+
+  .s4-thought-copy::after {
+    display: none;
+  }
+
+  .s4-thought-card .s4-card-actions {
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+}
+
+@media (min-width: 1100px) and (min-height: 700px) and (max-height: 820px) {
+  .s4-reader-side {
+    min-height: 400px;
+  }
+
+  .s4-thought-card {
+    min-height: 370px;
+  }
+}
+
+
+/* ========================================================================== 
+   FINAL ATMOSPHERE + CONTENT-FIT PASS — SECTION 4
+
+   The background uses separate violet, blue, cyan, and pink light fields.
+   Reader surfaces stay opaque enough for long-form text, and every layer is
+   measured as content-led so the lower border remains visible.
+   ========================================================================== */
+
+.section-cover-rain {
+  --s4-surface-strong: rgba(11, 17, 39, 0.97);
+  --s4-surface-mid: rgba(18, 27, 59, 0.94);
+  --s4-surface-violet: rgba(39, 28, 78, 0.92);
+
+  background:
+    radial-gradient(
+      ellipse 1080px 680px at 15% 34%,
+      rgba(178, 94, 255, 0.24) 0%,
+      rgba(178, 94, 255, 0.075) 51%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 1080px 700px at 85% 35%,
+      rgba(69, 175, 255, 0.24) 0%,
+      rgba(69, 175, 255, 0.075) 52%,
+      transparent 77%
+    ),
+    radial-gradient(
+      ellipse 920px 510px at 50% 9%,
+      rgba(108, 142, 255, 0.25) 0%,
+      rgba(108, 142, 255, 0.065) 54%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 900px 480px at 52% 96%,
+      rgba(239, 104, 193, 0.13) 0%,
+      transparent 73%
+    ),
+    linear-gradient(
+      180deg,
+      #070a19 0%,
+      #0c1430 34%,
+      #161b46 58%,
+      #0b1028 80%,
+      #060916 100%
+    );
+}
+
+.section-cover-rain::before {
+  opacity: 0.28;
+  background-size: 48px 48px;
+}
+
+.section-cover-rain::after {
+  opacity: 0.12;
+  background-size: 5px 5px;
+}
+
+.s4-stage::before {
+  background:
+    radial-gradient(
+      ellipse 860px 360px at 50% 13%,
+      rgba(120, 153, 255, 0.20),
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 720px 520px at 19% 67%,
+      rgba(203, 99, 255, 0.115),
+      transparent 73%
+    ),
+    radial-gradient(
+      ellipse 720px 520px at 81% 67%,
+      rgba(70, 195, 255, 0.105),
+      transparent 73%
+    );
+}
+
+.s4-shared-card-wrap::before {
+  width: min(1080px, 94vw);
+  height: 350px;
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(91, 183, 255, 0.27) 0%,
+      rgba(123, 133, 255, 0.18) 34%,
+      rgba(206, 98, 255, 0.10) 55%,
+      transparent 76%
+    );
+  filter: blur(32px);
+}
+
+.s4-shared-card {
+  border-color: rgba(188, 208, 255, 0.48);
+  background:
+    radial-gradient(
+      circle at 10% 7%,
+      rgba(255, 255, 255, 0.14),
+      transparent 27%
+    ),
+    radial-gradient(
+      circle at 88% 13%,
+      rgba(111, 160, 255, 0.22),
+      transparent 39%
+    ),
+    linear-gradient(
+      137deg,
+      rgba(32, 43, 87, 0.97),
+      rgba(12, 21, 49, 0.98) 54%,
+      rgba(43, 29, 81, 0.96)
+    );
+  box-shadow:
+    0 36px 90px rgba(0, 0, 0, 0.38),
+    0 0 0 1px rgba(221, 228, 255, 0.065),
+    0 0 72px rgba(94, 156, 255, 0.19),
+    0 0 96px rgba(195, 95, 255, 0.085),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.s4-shared-card::after,
+.s4-reader-side::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 0;
+  z-index: 3;
+  height: 2px;
+  pointer-events: none;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(96, 220, 255, 0.84) 16%,
+      rgba(112, 142, 255, 0.98) 43%,
+      rgba(177, 107, 255, 0.92) 69%,
+      rgba(239, 112, 199, 0.64) 84%,
+      transparent
+    );
+  box-shadow:
+    0 0 14px rgba(100, 166, 255, 0.50),
+    0 0 30px rgba(180, 103, 255, 0.18);
+}
+
+.s4-compare-stage {
+  padding-bottom: 12px;
+  border-color: rgba(178, 202, 255, 0.24);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(106, 73, 190, 0.035),
+      transparent 36%,
+      transparent 64%,
+      rgba(55, 145, 207, 0.035)
+    );
+  box-shadow:
+    0 32px 92px rgba(0, 0, 0, 0.27),
+    0 0 86px rgba(96, 135, 255, 0.105);
+}
+
+.s4-compare-stage::before {
+  inset: -80px -110px;
+  background:
+    radial-gradient(
+      ellipse 620px 560px at 23% 48%,
+      rgba(188, 91, 255, 0.20),
+      transparent 73%
+    ),
+    radial-gradient(
+      ellipse 620px 560px at 77% 48%,
+      rgba(63, 190, 255, 0.18),
+      transparent 73%
+    ),
+    radial-gradient(
+      ellipse 760px 390px at 50% 5%,
+      rgba(113, 146, 255, 0.17),
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 760px 300px at 50% 100%,
+      rgba(231, 104, 192, 0.075),
+      transparent 76%
+    );
+}
+
+.s4-reader-side {
+  min-height: 0;
+  padding: 12px 14px 16px;
+  overflow: hidden;
+  border-color: rgba(183, 203, 255, 0.30);
+  box-shadow:
+    0 22px 58px rgba(0, 0, 0, 0.25),
+    0 0 34px rgba(101, 136, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    inset 0 -1px 0 rgba(128, 153, 225, 0.10);
+}
+
+.s4-reader-side-left {
+  background:
+    radial-gradient(
+      circle at 14% 7%,
+      rgba(221, 112, 255, 0.16),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 88% 90%,
+      rgba(113, 137, 255, 0.12),
+      transparent 43%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(30, 27, 69, 0.97),
+      rgba(9, 15, 36, 0.97)
+    );
+}
+
+.s4-reader-side-right {
+  background:
+    radial-gradient(
+      circle at 86% 7%,
+      rgba(74, 205, 255, 0.16),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 12% 90%,
+      rgba(114, 138, 255, 0.12),
+      transparent 43%
+    ),
+    linear-gradient(
+      215deg,
+      rgba(20, 43, 78, 0.97),
+      rgba(9, 15, 36, 0.97)
+    );
+}
+
+.s4-profile-card,
+.s4-evidence-card {
+  border-color: rgba(187, 205, 255, 0.31);
+  background:
+    radial-gradient(
+      circle at 10% 6%,
+      rgba(255, 255, 255, 0.085),
+      transparent 31%
+    ),
+    radial-gradient(
+      circle at 92% 10%,
+      rgba(112, 150, 255, 0.10),
+      transparent 35%
+    ),
+    linear-gradient(
+      148deg,
+      rgba(29, 39, 79, 0.92),
+      rgba(8, 14, 33, 0.97) 62%,
+      rgba(23, 20, 51, 0.94)
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    inset 0 -1px 0 rgba(133, 158, 229, 0.075),
+    0 13px 30px rgba(0, 0, 0, 0.19);
+}
+
+.s4-evidence-header {
+  border-bottom-color: rgba(174, 197, 255, 0.17);
+}
+
+.s4-evidence-header h4 {
+  text-shadow: 0 0 26px rgba(126, 151, 255, 0.10);
+}
+
+.s4-card-theme,
+.s4-evidence-header span,
+.s4-character-rank,
+.s4-detail-eyebrow {
+  color: #aebcf0;
+}
+
+/* Detail language borrowed from Section 2 notes: numbered markers, restrained
+   accent edges, and a soft local glow rather than a flat empty rectangle. */
+.s4-note-card {
+  min-height: 128px;
+  padding: 0.9rem;
+  box-shadow:
+    inset 3px 0 0 rgba(111, 177, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 13px 30px rgba(0, 0, 0, 0.18);
+}
+
+.s4-note-number {
+  color: #f3f5ff;
+  border-color: rgba(178, 196, 255, 0.38);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(130, 106, 255, 0.28),
+      rgba(72, 155, 232, 0.18)
+    );
+  box-shadow:
+    0 0 20px rgba(112, 145, 255, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.s4-note-empty {
+  min-height: 260px;
+  border-color: rgba(178, 198, 255, 0.26);
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(95, 181, 255, 0.15),
+      rgba(170, 105, 255, 0.07) 42%,
+      transparent 70%
+    ),
+    linear-gradient(
+      150deg,
+      rgba(21, 31, 65, 0.82),
+      rgba(7, 13, 31, 0.92)
+    );
+}
+
+.s4-note-empty-mark {
+  color: #d9e4ff;
+  border-color: rgba(180, 201, 255, 0.32);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(130, 105, 255, 0.23),
+      rgba(69, 174, 238, 0.16)
+    );
+  box-shadow:
+    0 0 28px rgba(99, 169, 255, 0.18),
+    0 0 42px rgba(183, 103, 255, 0.09);
+}
+
+/* --------------------------------------------------------------------------
+   CONTENT FIT — MOMENTS
+   One card and one control bar remain fully visible inside each reader panel.
+   -------------------------------------------------------------------------- */
+
+.s4-moment-carousel.is-landscape,
+.s4-moment-carousel.is-portrait {
+  width: min(100%, 540px);
+  max-width: 540px;
+  margin-inline: auto;
+  padding-right: 0;
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 0.68rem;
+}
+
+.s4-moment-carousel.is-landscape .s4-moment-stage,
+.s4-moment-carousel.is-portrait .s4-moment-stage {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.s4-moment-carousel.is-landscape .s4-moment-card,
+.s4-moment-carousel.is-portrait .s4-moment-card {
+  height: auto;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.s4-moment-carousel.is-landscape .s4-moment-card {
+  width: min(100%, 520px);
+  max-width: 520px;
+}
+
+.s4-moment-carousel.is-portrait .s4-moment-card {
+  width: min(100%, 250px);
+  max-width: 250px;
+}
+
+.s4-moment-carousel.is-landscape .s4-moment-media,
+.s4-moment-carousel.is-landscape .s4-moment-card.is-featured .s4-moment-media {
+  height: clamp(190px, 25svh, 242px);
+  max-height: 242px;
+  aspect-ratio: auto;
+}
+
+.s4-moment-carousel.is-portrait .s4-moment-media {
+  height: clamp(220px, 29svh, 270px);
+  max-height: 270px;
+  aspect-ratio: auto;
+}
+
+.s4-moment-carousel .s4-moment-copy {
+  min-height: 0;
+  padding: 0.7rem 0.82rem 0.76rem;
+  overflow: visible;
+}
+
+.s4-moment-carousel .s4-moment-copy p {
+  font-size: 0.65rem;
+  line-height: 1.42;
+}
+
+.s4-moment-carousel.is-landscape .s4-moment-controls,
+.s4-moment-carousel.is-portrait .s4-moment-controls {
+  position: static;
+  width: 100%;
+  min-height: 50px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  transform: none;
+}
+
+.s4-moment-carousel.is-portrait .s4-moment-progress,
+.s4-moment-carousel.is-landscape .s4-moment-progress {
+  display: grid;
+  grid-auto-flow: row;
+  justify-items: center;
+}
+
+.s4-moment-carousel.is-portrait .s4-moment-dots,
+.s4-moment-carousel.is-landscape .s4-moment-dots {
+  flex-direction: row;
+}
+
+.s4-moment-carousel.is-portrait .s4-moment-nav svg {
+  transform: none;
+}
+
+.s4-moment-carousel:focus-visible {
+  outline: 2px solid rgba(186, 202, 255, 0.76);
+  outline-offset: 5px;
+  border-radius: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   CONTENT FIT — CHARACTERS AND THOUGHTS
+   -------------------------------------------------------------------------- */
+
+.s4-character-grid {
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding-bottom: 2px;
+}
+
+.s4-character-card,
+.s4-character-card.is-featured {
+  grid-column: auto;
+  min-height: 108px;
+  padding: 10px 12px;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 0.72rem;
+}
+
+.s4-character-card.is-featured {
+  min-height: 122px;
+  grid-template-columns: 82px minmax(0, 1fr);
+}
+
+.s4-character-copy p {
+  margin-top: 0.3rem;
+  font-size: 0.66rem;
+  line-height: 1.45;
+}
+
+.s4-character-card .s4-card-actions {
+  padding-top: 0.3rem;
+}
+
+.s4-thought-card {
+  min-height: 0;
+  height: clamp(330px, 40vh, 380px);
+  padding: clamp(1rem, 1.25vw, 1.22rem);
+}
+
+.s4-thought-card h4 {
+  max-width: 34ch;
+  font-size: clamp(1.18rem, 1.36vw, 1.46rem);
+}
+
+.s4-thought-copy {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+}
+
+.s4-thought-copy p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 12;
+  overflow: hidden;
+  font-size: clamp(0.72rem, 0.77vw, 0.8rem);
+  line-height: 1.56;
+}
+
+.s4-thought-copy::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2.8rem;
+  pointer-events: none;
+  display: block;
+  background:
+    linear-gradient(
+      180deg,
+      transparent,
+      rgba(9, 15, 35, 0.97)
+    );
+}
+
+.s4-thought-card .s4-card-actions {
+  margin-top: auto;
+  padding-top: 0.72rem;
+}
+
+@media (min-width: 1100px) and (min-height: 700px) {
+  .s4-reader-side {
+    min-height: 0;
+  }
+
+  .s4-compare-stage,
+  .s4-compare-stage[data-focus="left"],
+  .s4-compare-stage[data-focus="right"] {
+    grid-template-columns:
+      minmax(0, 1fr)
+      70px
+      minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .s4-compare-divider {
+    width: 70px;
+  }
+}
+
+@media (min-width: 681px) and (max-height: 820px) {
+  .s4-moment-carousel.is-landscape .s4-moment-media {
+    height: 180px;
+    max-height: 180px;
+  }
+
+  .s4-moment-carousel.is-portrait .s4-moment-media {
+    height: 210px;
+    max-height: 210px;
+  }
+
+  .s4-character-card,
+  .s4-character-card.is-featured {
+    min-height: 96px;
+  }
+
+  .s4-thought-card {
+    height: 320px;
+  }
+}
+
+@media (max-width: 680px) {
+  .s4-moment-carousel.is-landscape,
+  .s4-moment-carousel.is-portrait,
+  .s4-moment-carousel.is-landscape .s4-moment-card,
+  .s4-moment-carousel.is-portrait .s4-moment-card {
+    width: 100%;
+    max-width: none;
+  }
+
+  .s4-moment-carousel.is-landscape .s4-moment-media {
+    height: auto;
+    max-height: none;
+    aspect-ratio: 16 / 10;
+  }
+
+  .s4-moment-carousel.is-portrait .s4-moment-media {
+    height: auto;
+    max-height: none;
+    aspect-ratio: 4 / 5;
+  }
+
+  .s4-thought-card {
+    height: auto;
+  }
+
+  .s4-thought-copy p {
+    display: block;
+    overflow: visible;
+  }
+
+  .s4-thought-copy::after {
+    display: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .s4-shared-card,
+  .s4-reader-side,
+  .s4-profile-card,
+  .s4-evidence-card {
+    border-color: rgba(218, 227, 255, 0.62);
+  }
+}
+
+/* ==========================================================================
+   READER FOCUS TRANSITION — SINGLE CENTRED READER
+
+   Focus mode is a true single-reader view:
+   - the inactive reader leaves the layout and becomes inaccessible;
+   - the centre divider and Compare Both control disappear;
+   - the chosen panel is centred and enlarged;
+   - the panel bottom remains inside the available Section 4 stage;
+   - long layer content scrolls inside the chosen panel instead of extending
+     below the viewport.
+   ========================================================================== */
+
+@media (min-width: 1100px) and (min-height: 700px) {
+  .s4-compare-stage {
+    isolation: isolate;
+
+    transition:
+      width 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      grid-template-columns 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      gap 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .s4-reader-side {
+    transform-origin: center top;
+
+    transition:
+      opacity 260ms ease,
+      visibility 0s linear 420ms,
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 420ms ease,
+      box-shadow 520ms ease;
+  }
+
+  /* Both-reader comparison remains the normal three-column layout. */
+  .s4-compare-stage[data-focus="both"] {
+    width: min(1380px, calc(100vw - 48px)) !important;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      70px
+      minmax(0, 1fr) !important;
+
+    gap: 20px !important;
+  }
+
+  .s4-compare-stage[data-focus="both"] .s4-reader-side {
+    position: relative;
+    inset: auto;
+
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: none;
+
+    display: block;
+    justify-self: stretch;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+
+    transform: translate3d(0, 0, 0) scale(1) !important;
+
+    pointer-events: auto;
+  }
+
+  .s4-compare-stage[data-focus="both"] .s4-compare-divider {
+    position: relative;
+
+    opacity: 1;
+    visibility: visible;
+
+    pointer-events: auto;
+
+    transition:
+      opacity 240ms ease 140ms,
+      visibility 0s linear 0s;
+  }
+
+  /* A focused comparison becomes one centred column. */
+  .s4-compare-stage[data-focus="left"],
+  .s4-compare-stage[data-focus="right"] {
+    width: min(1160px, calc(100vw - 96px)) !important;
+
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+
+    justify-items: center;
+  }
+
+  .s4-compare-stage[data-focus="left"] .s4-compare-divider,
+  .s4-compare-stage[data-focus="right"] .s4-compare-divider {
+    position: absolute !important;
+    inset: 50% auto auto 50%;
+
+    width: 0;
+    height: 0;
+
+    overflow: hidden;
+
+    opacity: 0 !important;
+    visibility: hidden !important;
+
+    transform: translate(-50%, -50%) scale(0.7);
+
+    pointer-events: none !important;
+
+    transition:
+      opacity 180ms ease,
+      visibility 0s linear 180ms;
+  }
+
+  /* The selected reader fills the available stage without passing its bottom. */
+  .s4-compare-stage[data-focus="left"] .s4-reader-side-left,
+  .s4-compare-stage[data-focus="right"] .s4-reader-side-right {
+    position: relative;
+    inset: auto;
+    z-index: 5;
+
+    grid-column: 1;
+    grid-row: 1;
+
+    width: min(100%, 1100px);
+    max-width: 1100px;
+
+    height: min(
+      var(--s4-reader-available-height, 590px),
+      590px
+    );
+
+    max-height: var(--s4-reader-available-height, 590px);
+    min-height: 0;
+
+    padding: 14px 16px 18px;
+
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+
+    justify-self: center;
+
+    overflow: hidden;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+
+    transform: translate3d(0, 0, 0) scale(1.018) !important;
+
+    pointer-events: auto;
+
+    transition:
+      opacity 260ms ease,
+      visibility 0s linear 0s,
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 420ms ease,
+      box-shadow 520ms ease;
+  }
+
+  .s4-compare-stage[data-focus="left"] .s4-reader-side-left {
+    border-color: rgba(198, 178, 255, 0.68);
+
+    box-shadow:
+      0 36px 92px rgba(0, 0, 0, 0.36),
+      0 0 76px rgba(174, 104, 255, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
+
+  .s4-compare-stage[data-focus="right"] .s4-reader-side-right {
+    border-color: rgba(126, 214, 255, 0.68);
+
+    box-shadow:
+      0 36px 92px rgba(0, 0, 0, 0.36),
+      0 0 76px rgba(67, 190, 255, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
+
+  /* The unselected reader is fully removed instead of remaining as a ghost. */
+  .s4-compare-stage[data-focus="left"] .s4-reader-side-right,
+  .s4-compare-stage[data-focus="right"] .s4-reader-side-left {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0;
+
+    width: 100%;
+    max-width: none;
+
+    opacity: 0 !important;
+    visibility: hidden !important;
+    filter: none !important;
+
+    transform: translate3d(0, 22px, 0) scale(0.96) !important;
+
+    pointer-events: none !important;
+  }
+
+  /* The selected profile stays fixed; only its evidence area scrolls. */
+  .s4-compare-stage[data-focus="left"]
+  .s4-reader-side-left
+  .s4-reader-content,
+  .s4-compare-stage[data-focus="right"]
+  .s4-reader-side-right
+  .s4-reader-content {
+    min-height: 0;
+    max-height: none;
+
+    margin-top: 0.7rem;
+    padding-right: 8px;
+    padding-bottom: 10px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color:
+      rgba(128, 185, 255, 0.82)
+      rgba(255, 255, 255, 0.055);
+  }
+
+  .s4-compare-stage[data-focus="left"]
+  .s4-reader-side-left
+  .s4-reader-content::-webkit-scrollbar,
+  .s4-compare-stage[data-focus="right"]
+  .s4-reader-side-right
+  .s4-reader-content::-webkit-scrollbar {
+    width: 9px;
+  }
+
+  .s4-compare-stage[data-focus="left"]
+  .s4-reader-side-left
+  .s4-reader-content::-webkit-scrollbar-track,
+  .s4-compare-stage[data-focus="right"]
+  .s4-reader-side-right
+  .s4-reader-content::-webkit-scrollbar-track {
+    margin-block: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .s4-compare-stage[data-focus="left"]
+  .s4-reader-side-left
+  .s4-reader-content::-webkit-scrollbar-thumb,
+  .s4-compare-stage[data-focus="right"]
+  .s4-reader-side-right
+  .s4-reader-content::-webkit-scrollbar-thumb {
+    border: 2px solid rgba(8, 13, 31, 0.84);
+    border-radius: 999px;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(116, 215, 255, 0.90),
+        rgba(123, 142, 255, 0.88) 54%,
+        rgba(194, 122, 255, 0.82)
+      );
+  }
+
+  /* Use the new width on every layer without oversized empty quote cards. */
+  .s4-compare-stage[data-focus="left"] .s4-quote-grid,
+  .s4-compare-stage[data-focus="right"] .s4-quote-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    align-items: start;
+  }
+
+  .s4-compare-stage[data-focus="left"] .s4-character-grid,
+  .s4-compare-stage[data-focus="right"] .s4-character-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .s4-compare-stage[data-focus="left"] .s4-note-grid,
+  .s4-compare-stage[data-focus="right"] .s4-note-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .s4-compare-stage[data-focus="left"] .s4-thought-card,
+  .s4-compare-stage[data-focus="right"] .s4-thought-card {
+    height: auto;
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 1099px), (max-height: 699px) {
+  .s4-compare-stage[data-focus="left"],
+  .s4-compare-stage[data-focus="right"],
+  .s4-compare-stage[data-focus="both"] {
+    width: min(100%, calc(100vw - 24px)) !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .s4-compare-stage .s4-compare-divider {
+    display: none !important;
+  }
+
+  .s4-compare-stage[data-focus="left"] .s4-reader-side-right,
+  .s4-compare-stage[data-focus="right"] .s4-reader-side-left {
+    display: none !important;
+  }
+
+  .s4-compare-stage[data-focus="left"] .s4-reader-side-left,
+  .s4-compare-stage[data-focus="right"] .s4-reader-side-right,
+  .s4-compare-stage[data-focus="both"] .s4-reader-side {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    height: auto;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s4-compare-stage,
+  .s4-reader-side,
+  .s4-compare-divider {
+    transition-duration: 0.001ms !important;
+  }
+}
+
+
+/* ========================================================================== 
+   FINAL READER FOCUS — DIRECTIONAL, CENTRED, CONTENT-PRESERVING
+
+   JavaScript performs a FLIP translation from the reader's current side to
+   the centred slot. The focused panel keeps its original width and each layer
+   keeps the same internal composition it uses in the two-reader view.
+   ========================================================================== */
+
+@media (min-width: 1100px) and (min-height: 700px) {
+  .s4-compare-stage {
+    transition: none !important;
+  }
+
+  .s4-compare-stage[data-focus="both"] {
+    width: min(1380px, calc(100vw - 48px)) !important;
+    grid-template-columns:
+      minmax(0, 1fr)
+      70px
+      minmax(0, 1fr) !important;
+    gap: 20px !important;
+    justify-items: stretch !important;
+  }
+
+  .s4-compare-stage[data-focus="both"] .s4-reader-side {
+    position: relative !important;
+    inset: auto !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+    transform: none !important;
+    translate: 0 0;
+    pointer-events: auto !important;
+    transition: none !important;
+  }
+
+  .s4-compare-stage[data-focus="both"] .s4-compare-divider {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transition: opacity 180ms ease !important;
+  }
+
+  .s4-compare-stage[data-focus="left"],
+  .s4-compare-stage[data-focus="right"] {
+    width: min(1380px, calc(100vw - 48px)) !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+    justify-items: center !important;
+  }
+
+  .s4-compare-stage[data-focus="left"] .s4-compare-divider,
+  .s4-compare-stage[data-focus="right"] .s4-compare-divider {
+    display: none !important;
+  }
+
+  .s4-compare-stage[data-focus="left"] .s4-reader-side-left,
+  .s4-compare-stage[data-focus="right"] .s4-reader-side-right {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 5 !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: min(var(--s4-focus-panel-width, 650px), 100%) !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: var(--s4-reader-available-height, 590px) !important;
+    padding: 12px 14px 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-self: center !important;
+    overflow: hidden !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+    transform: none !important;
+    translate: 0 0;
+    pointer-events: auto !important;
+    transition: none !important;
+  }
+
+  .s4-compare-stage[data-focus="left"] .s4-reader-side-right,
+  .s4-compare-stage[data-focus="right"] .s4-reader-side-left {
+    display: none !important;
+  }
+
+  .s4-compare-stage[data-focus="left"]
+  .s4-reader-side-left
+  .s4-reader-content,
+  .s4-compare-stage[data-focus="right"]
+  .s4-reader-side-right
+  .s4-reader-content {
+    flex: 0 1 auto !important;
+    min-height: 0 !important;
+    max-height: calc(var(--s4-reader-available-height, 590px) - 82px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  /* Preserve the layer layouts instead of widening or restacking them. */
+  .s4-compare-stage[data-focus="left"] .s4-quote-grid,
+  .s4-compare-stage[data-focus="right"] .s4-quote-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows:
+      minmax(205px, auto)
+      minmax(218px, auto) !important;
+    align-items: stretch !important;
+  }
+
+  .s4-compare-stage[data-focus="left"] .s4-character-grid,
+  .s4-compare-stage[data-focus="right"] .s4-character-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  .s4-compare-stage[data-focus="left"] .s4-note-grid,
+  .s4-compare-stage[data-focus="right"] .s4-note-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .s4-compare-stage[data-focus="left"] .s4-thought-card,
+  .s4-compare-stage[data-focus="right"] .s4-thought-card {
+    height: clamp(330px, 40vh, 380px) !important;
+    min-height: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s4-compare-stage,
+  .s4-reader-side {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ========================================================================== 
+   SECTION 4 — SINGLE-COVER HANDOFF POLISH (V11)
+   ========================================================================== */
+
+/* Keep the empty destination card legible while the one handoff cover moves
+   into place, but do not reveal its cover image or metadata early. */
+#section-4 .s4-shared-card-wrap {
+  will-change: top, transform, opacity;
+}
+
+#section-4 .s4-cover-handoff {
+  z-index: 46;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
